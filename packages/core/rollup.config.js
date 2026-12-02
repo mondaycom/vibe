@@ -11,6 +11,7 @@ import { sha256 } from "js-sha256";
 import * as fs from "fs";
 import ejs from "ejs";
 import copy from "rollup-plugin-copy";
+import { rewriteDeclarationExtensions } from "../config/scripts/rewriteDeclarationExtensions.mjs";
 
 const EXTENSIONS = [".js", ".jsx", ".ts", ".tsx"];
 const ROOT_PATH = path.join(__dirname);
@@ -134,6 +135,7 @@ export default {
         exclude: ["**/__tests__", "**/__stories__", path.join(SRC_PATH, "storybook")]
       }
     }),
+    rewriteDeclarationExtensions(),
     babel({
       babelHelpers: "bundled",
       extensions: EXTENSIONS

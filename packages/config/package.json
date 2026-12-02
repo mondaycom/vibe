@@ -18,9 +18,13 @@
   "exports": {
     "./package.json": "./package.json",
     "./rollup.config": "./rollup.config.mjs",
+    "./rewriteDeclarationExtensions": "./scripts/rewriteDeclarationExtensions.mjs",
     "./eslint.config": "./eslint.config.cjs",
     "./tsconfig": "./tsconfig.json",
     "./vitest.config": "./vitest.config.mjs"
+  },
+  "scripts": {
+    "test": "node --test scripts/__tests__"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

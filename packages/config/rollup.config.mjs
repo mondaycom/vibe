@@ -10,6 +10,7 @@ import postCssImport from "postcss-import";
 import autoprefixer from "autoprefixer";
 import { sha256 } from "js-sha256";
 import ejs from "ejs";
+import { rewriteDeclarationExtensions } from "./scripts/rewriteDeclarationExtensions.mjs";
 
 const EXTENSIONS = [".js", ".jsx", ".ts", ".tsx"];
 const ROOT_PATH = process.cwd();
@@ -77,6 +78,7 @@ export default {
         exclude: ["**/__tests__", "**/__stories__", path.join(SRC_PATH, "storybook")]
       }
     }),
+    rewriteDeclarationExtensions(),
     babel({
       babelHelpers: "bundled",
       extensions: EXTENSIONS
