@@ -1,0 +1,48 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ListGroup > renders correctly inside a list 1`] = `
+<ul
+  className="list"
+  data-testid="list_list"
+  data-vibe="List"
+  id="list"
+  role="listbox"
+  tabIndex={-1}
+>
+  <li
+    className="listGroup"
+    data-testid="list-group_list-group-0"
+    data-vibe="ListGroup"
+    role="none"
+  >
+    <ul
+      aria-labelledby="list-group-0-title"
+      className="items"
+      id="list-group-0"
+      role="group"
+    >
+      <li
+        className="typography primary start singleLineEllipsis text text1Medium listTitle"
+        data-testid="text_list-group-0-title"
+        id="list-group-0-title"
+        role="none"
+      >
+        Group
+      </li>
+      <li
+        aria-disabled={false}
+        className="typography primary start singleLineEllipsis text text2Normal listItem small"
+        data-testid="list-item-0"
+        id="list-item-0"
+        onClick={[Function]}
+        onFocus={[Function]}
+        onMouseEnter={[Function]}
+        role="option"
+        tabIndex={0}
+      >
+        1
+      </li>
+    </ul>
+  </li>
+</ul>
+`;

@@ -9,6 +9,7 @@ export const generateListId = () => {
 };
 
 const VALID_ROLES = ["option", "listitem", "menuitem", "tab", "treeitem"];
+const LINK_ROLE = "link";
 
 export const useListId = (id: string) => {
   const [listId, setListId] = useState<string>();
@@ -38,24 +39,36 @@ export const getListItemComponentType = (listComponent: ListElement): ListItemEl
   }
 };
 
-export const isListItem = (element: HTMLElement) => {
-  return element && element instanceof HTMLElement && VALID_ROLES.includes(element.getAttribute("role"));
+export const isListItem = (element: HTMLElement, allowLinkRole = false) => {
+  if (!element || !(element instanceof HTMLElement)) {
+    return false;
+  }
+  const role = element.getAttribute("role");
+  return VALID_ROLES.includes(role) || (allowLinkRole && role === LINK_ROLE);
 };
 
-export const getNextListItemIndex = (currentIndex: number, childrenRefs: MutableRefObject<HTMLElement[]>) => {
+export const getNextListItemIndex = (
+  currentIndex: number,
+  childrenRefs: MutableRefObject<HTMLElement[]>,
+  allowLinkRole = false
+) => {
   while (currentIndex < childrenRefs.current.length - 1) {
     const child = childrenRefs.current[++currentIndex];
-    if (isListItem(child)) {
+    if (isListItem(child, allowLinkRole)) {
       return currentIndex;
     }
   }
   return undefined;
 };
 
-export const getPrevListItemIndex = (currentIndex: number, childrenRefs: MutableRefObject<HTMLElement[]>) => {
+export const getPrevListItemIndex = (
+  currentIndex: number,
+  childrenRefs: MutableRefObject<HTMLElement[]>,
+  allowLinkRole = false
+) => {
   while (currentIndex > 0) {
     const child = childrenRefs.current[--currentIndex];
-    if (isListItem(child)) {
+    if (isListItem(child, allowLinkRole)) {
       return currentIndex;
     }
   }

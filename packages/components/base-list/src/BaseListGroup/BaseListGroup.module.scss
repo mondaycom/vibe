@@ -1,0 +1,25 @@
+.group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Matches ListTitle so a group title looks like a list title
+.title {
+  border-radius: var(--border-radius-small);
+
+  &.small {
+    padding: var(--space-16) var(--space-8) var(--space-8);
+  }
+
+  &.medium,
+  &.large {
+    padding: var(--space-16) 12px var(--space-8);
+  }
+}

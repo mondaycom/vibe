@@ -66,6 +66,7 @@
     "@testing-library/user-event": "^13.5.0",
     "@vibe/config": "4.0.2",
     "@vibe/icons": "4.2.0",
+    "jest-axe": "^8.0.0",
     "react": "^16.13.0",
     "react-dom": "^16.13.0",
     "react-test-renderer": "16",
