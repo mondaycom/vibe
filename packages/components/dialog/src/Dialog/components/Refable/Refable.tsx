@@ -18,7 +18,7 @@ export interface RefableProps extends React.PropsWithChildren<HTMLProps<HTMLElem
  * This allows Dialog to get a reference to the trigger element for positioning.
  */
 export const Refable = React.forwardRef<HTMLElement, RefableProps>(
-  ({ children, wrapperElement = "span", ...rest }, ref) => {
+  ({ children, wrapperElement = "span", "aria-describedby": ariaDescribedBy, ...rest }, ref) => {
     return React.Children.map(children, child => {
       if (!React.isValidElement(child)) return null;
 
@@ -28,7 +28,12 @@ export const Refable = React.forwardRef<HTMLElement, RefableProps>(
         return (
           // @ts-expect-error - TypeScript can't infer the correct ref type when using a variable as JSX tag
           <WrapperElement ref={ref} {...rest}>
-            {child}
+            {/* The wrapper only holds the ref and is never focusable, so a description must go to the child instead */}
+            {ariaDescribedBy
+              ? React.cloneElement(child as React.ReactElement<React.HTMLProps<HTMLElement>>, {
+                  "aria-describedby": mergeDescribedBy(child.props as React.HTMLProps<HTMLElement>, ariaDescribedBy)
+                })
+              : child}
           </WrapperElement>
         );
       }
@@ -39,6 +44,7 @@ export const Refable = React.forwardRef<HTMLElement, RefableProps>(
       return React.cloneElement(child, {
         ...rest,
         ...childProps,
+        ...(ariaDescribedBy && { "aria-describedby": mergeDescribedBy(childProps, ariaDescribedBy) }),
         // Chain all event handlers to preserve both parent and child handlers
         onClick: getChainedFunction("onClick", childProps, rest),
         onBlur: getChainedFunction("onBlur", childProps, rest),
@@ -53,6 +59,11 @@ export const Refable = React.forwardRef<HTMLElement, RefableProps>(
     }) as any;
   }
 );
+
+function mergeDescribedBy(childProps: React.HTMLProps<HTMLElement>, ariaDescribedBy: string) {
+  const existing = childProps["aria-describedby"];
+  return existing ? `${existing} ${ariaDescribedBy}` : ariaDescribedBy;
+}
 
 function getChainedFunction(
   name: keyof React.HTMLProps<unknown>,

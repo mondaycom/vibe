@@ -163,6 +163,18 @@ export const DefinitionTooltip = () => (
   </Tooltip>
 );
 
+export const AccessibleDescription = () => (
+  <Tooltip id="accessible-description-tooltip" hasAccessibleDescription content="Hidden columns">
+    <IconButton
+      id="accessible-description-trigger"
+      aria-label="Hide columns"
+      kind="secondary"
+      size="small"
+      icon={Hide}
+    />
+  </Tooltip>
+);
+
 export const ImmediateTooltips = () => (
   <Flex gap="small">
     <Tooltip id="immediate-tooltip-1" hideWhenReferenceHidden immediateShowDelay={0} content="I'm a tooltip">

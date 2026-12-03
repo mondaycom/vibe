@@ -215,6 +215,12 @@ Immediately show when another is shown. The two left tooltips uses the immediate
 
 <Canvas of={TooltipStories.ImmediateTooltips} />
 
+### Accessible description
+
+Pass `hasAccessibleDescription` to expose the tooltip to assistive technologies: the tooltip container is given `role="tooltip"` along with the `id` prop, and a visually hidden copy of the content is referenced from the trigger via `aria-describedby`, so screen reader users hear the description as soon as the trigger receives focus. Without it the tooltip content is only painted on screen and never announced.
+
+<Canvas of={TooltipStories.AccessibleDescription} />
+
 ## Related components
 
 <RelatedComponents componentsNames={["Chips", "Label", "Tipseen"]} />

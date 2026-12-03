@@ -103,9 +103,22 @@ interface TooltipBaseProps extends Omit<DialogProps, "position" | "content" | "c
    * The text direction of the tooltip: "ltr", "rtl", or "auto".
    */
   dir?: "ltr" | "rtl" | "auto";
+  /**
+   * If true, exposes the tooltip to assistive technologies: the tooltip container is given
+   * `role="tooltip"` along with the `id` prop, and a visually hidden copy of the content is kept in
+   * the DOM and referenced from the trigger via `aria-describedby`. Because the visible tooltip is
+   * portaled only while shown, the hidden copy is what lets the description be announced the moment
+   * the trigger is focused.
+   *
+   * Defaults to `false`, which leaves the rendered markup and screen reader announcements unchanged.
+   */
+  hasAccessibleDescription?: boolean;
 }
 // When last tooltip was shown in the last 1.5 second - the next tooltip will be shown immediately
 const IMMEDIATE_SHOW_THRESHOLD_MS = 1500;
+
+// Fallback source of unique ids for tooltips rendered without an explicit `id`
+let tooltipIdCounter = 0;
 
 // Shared state across multiple tooltip instances (i.e last tooltip shown time)
 const globalState: { lastTooltipHideTS: number; openTooltipsCount: number } = {
@@ -115,6 +128,7 @@ const globalState: { lastTooltipHideTS: number; openTooltipsCount: number } = {
 
 export default class Tooltip extends PureComponent<TooltipProps> {
   wasShown: boolean;
+  fallbackId: string;
   /* eslint-disable react/default-props-match-prop-types -- props inherited from DialogProps via Omit<> */
   static defaultProps = {
     moveBy: { main: 4, secondary: 0 },
@@ -143,25 +157,38 @@ export default class Tooltip extends PureComponent<TooltipProps> {
     this.onTooltipHide = this.onTooltipHide.bind(this);
 
     this.wasShown = false;
+    this.fallbackId = `vibe-tooltip-${++tooltipIdCounter}`;
   }
 
-  renderTooltipContent() {
-    const { theme, content, className, style, maxWidth, title, image, icon, dir } = this.props;
+  getTooltipId() {
+    return this.props.id || this.fallbackId;
+  }
+
+  getContentValue() {
+    const { content } = this.props;
     if (!content) {
       // don't render empty tooltip
       return null;
     }
-    let contentValue;
     if (isFunction(content)) {
-      contentValue = content();
-    } else if (isValidElement(content)) {
-      contentValue = content;
-    } else if (typeof content === "string" && content) {
-      contentValue = content;
-    } else if (Array.isArray(content) && content.length > 0) {
-      // allow array of elements
-      contentValue = content;
+      return content();
     }
+    if (isValidElement(content)) {
+      return content;
+    }
+    if (typeof content === "string" && content) {
+      return content;
+    }
+    if (Array.isArray(content) && content.length > 0) {
+      // allow array of elements
+      return content;
+    }
+    return null;
+  }
+
+  renderTooltipContent() {
+    const { theme, className, style, maxWidth, title, image, icon, dir, hasAccessibleDescription } = this.props;
+    const contentValue = this.getContentValue();
 
     if (!contentValue) {
       return null;
@@ -169,6 +196,8 @@ export default class Tooltip extends PureComponent<TooltipProps> {
 
     return (
       <div
+        id={hasAccessibleDescription ? this.getTooltipId() : undefined}
+        role={hasAccessibleDescription ? "tooltip" : undefined}
         style={maxWidth ? ({ ...style, "--tooltip-max-width": `${maxWidth}px` } as CSSProperties) : style}
         className={cx(styles.tooltip, getStyle(styles, camelCase(theme)), className)}
         dir={dir}
@@ -239,7 +268,10 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       arrowClassName,
       id,
       "data-testid": dataTestId,
-      position
+      position,
+      title,
+      hasAccessibleDescription,
+      "aria-describedby": ariaDescribedBy
     } = this.props;
 
     if (!children && !forceRenderWithoutChildren) {
@@ -254,6 +286,9 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       return <>{children}</>;
     }
 
+    const descriptionId = `${this.getTooltipId()}-description`;
+    const description = hasAccessibleDescription ? this.getContentValue() : null;
+
     const content = this.renderTooltipContent;
     const dialogProps = {
       ...this.props,
@@ -264,12 +299,23 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       tooltipClassName: cx(styles.arrow, getStyle(styles, theme), arrowClassName),
       onDialogDidHide: this.onTooltipHide,
       onDialogDidShow: this.onTooltipShow,
-      getDynamicShowDelay: this.getShowDelay
+      getDynamicShowDelay: this.getShowDelay,
+      ...(description && {
+        "aria-describedby": ariaDescribedBy ? `${ariaDescribedBy} ${descriptionId}` : descriptionId
+      })
     };
     return (
-      <Dialog {...dialogProps} animationType="expand">
-        {children}
-      </Dialog>
+      <>
+        <Dialog {...dialogProps} animationType="expand">
+          {children}
+        </Dialog>
+        {description && (
+          <span id={descriptionId} className={styles.hiddenDescription}>
+            {title ? `${title} ` : null}
+            {description}
+          </span>
+        )}
+      </>
     );
   }
 }

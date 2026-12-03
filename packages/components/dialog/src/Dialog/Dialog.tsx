@@ -33,6 +33,7 @@ function Dialog({
   // Core props
   id,
   "data-testid": dataTestId,
+  "aria-describedby": ariaDescribedBy,
   children,
   content,
   position = "top",
@@ -525,6 +526,7 @@ function Dialog({
       <Refable
         className={cx(referenceWrapperClassName)}
         wrapperElement={referenceWrapperElement}
+        aria-describedby={ariaDescribedBy}
         ref={setReferenceElement}
         onBlur={chainedOnBlur}
         onKeyDown={chainedOnKeyDown}
