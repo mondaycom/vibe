@@ -66,6 +66,11 @@ import { Avatar } from "@vibe/core";
     <>
       For avatars with badges (status indicators), ensure the <code>ariaLabel</code> includes relevant status
       information (e.g., "John Smith (Away)", "Design Team (3 members online)").
+    </>,
+    <>
+      Set <code>ariaTarget="focusableElement"</code> so the <code>ariaLabel</code> and <code>role</code> are placed on
+      the element that receives keyboard focus. By default they are placed on the inner content element, which leaves
+      the focused element an unnamed generic.
     </>
   ]}
 />

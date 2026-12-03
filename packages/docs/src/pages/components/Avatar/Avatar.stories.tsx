@@ -259,6 +259,41 @@ export const AvatarWithTooltip = {
   }
 };
 
+export const AvatarWithAccessibleFocusTarget = {
+  render: () => (
+    <Flex direction="row" gap="large" align="start">
+      <StoryDescription
+        description="Default: the name is on the inner content, the focused element is an unnamed generic"
+        vertical
+        align={StoryDescription.align.START}
+      >
+        <Avatar id="aria-target-content" size="large" type="img" src={person1} aria-label="Julia Martinez" />
+      </StoryDescription>
+      <StoryDescription
+        description='ariaTarget="focusableElement": the focused element is announced as "Julia Martinez, button"'
+        vertical
+        align={StoryDescription.align.START}
+      >
+        <Avatar
+          id="aria-target-focusable-element"
+          size="large"
+          type="img"
+          src={person1}
+          aria-label="Julia Martinez"
+          ariaTarget="focusableElement"
+        />
+      </StoryDescription>
+    </Flex>
+  ),
+  parameters: {
+    docs: {
+      liveEdit: {
+        scope: { StoryDescription }
+      }
+    }
+  }
+};
+
 export const ClickableAvatar = {
   render: () => {
     const [count, setCount] = useState(0);

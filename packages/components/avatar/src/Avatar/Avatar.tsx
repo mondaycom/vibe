@@ -10,7 +10,7 @@ import {
 } from "@vibe/shared";
 import cx from "classnames";
 import React, { type AriaRole, useCallback, useMemo } from "react";
-import { type AvatarSize, type AvatarType } from "./Avatar.types";
+import { type AvatarAriaTarget, type AvatarSize, type AvatarType } from "./Avatar.types";
 import AvatarBadge, { type AvatarBadgeProps } from "./AvatarBadge";
 import AvatarContent from "./AvatarContent";
 import { Tooltip, type TooltipProps } from "@vibe/tooltip";
@@ -67,6 +67,17 @@ export interface AvatarProps extends VibeComponentProps {
    * The ARIA role of the avatar.
    */
   role?: AriaRole;
+  /**
+   * Determines which element exposes the avatar's accessible name (`aria-label`) and `role`.
+   *
+   * `"content"` (default) applies them to the inner content element (image, icon or text), which leaves the
+   * element that actually receives keyboard focus an unnamed generic.
+   * `"focusableElement"` applies them to the focusable element itself, so assistive technology announces a
+   * name and a role when the avatar is focused (WCAG 2.1 AA, 4.1.2 Name, Role, Value). When no `role` is
+   * supplied and the avatar is focusable without an `onClick`, `role="button"` is used, since such an avatar
+   * is focusable only to reveal its tooltip.
+   */
+  ariaTarget?: AvatarAriaTarget;
   /**
    * The size of the avatar.
    */
@@ -131,6 +142,7 @@ const Avatar = ({
   "aria-label": ariaLabel,
   withoutTooltip = false,
   role,
+  ariaTarget = "content",
   backgroundColor = "chili-blue",
   square,
   disabled,
@@ -207,6 +219,13 @@ const Avatar = ({
 
   const overrideTabIndex = tabIndex ?? defaultTabIndex;
 
+  const isAriaTargetFocusableElement = ariaTarget === "focusableElement";
+  // A clickable avatar is already wrapped in a ClickableWrapper that renders role="button", so synthesising a
+  // role here would nest one button inside another.
+  const focusableElementRole = isAriaTargetFocusableElement
+    ? role ?? (overrideTabIndex >= 0 && !onClick ? "button" : undefined)
+    : undefined;
+
   const clickHandler = useCallback(
     (event: React.MouseEvent | React.KeyboardEvent) => {
       event.preventDefault();
@@ -246,6 +265,8 @@ const Avatar = ({
               avatarContentWrapperClassName
             )}
             aria-hidden={ariaHidden}
+            aria-label={isAriaTargetFocusableElement ? ariaLabel : undefined}
+            role={focusableElementRole}
             tabIndex={overrideTabIndex}
             style={{ ...backgroundColorStyle }}
           >
@@ -255,8 +276,10 @@ const Avatar = ({
               src={src}
               icon={icon}
               text={text}
-              aria-label={ariaLabel}
-              role={role}
+              // an image still needs its `alt`; on the other types the label would duplicate the name already
+              // exposed by the focusable element
+              aria-label={isAriaTargetFocusableElement && type !== "img" ? undefined : ariaLabel}
+              role={isAriaTargetFocusableElement ? undefined : role}
               textClassName={textClassName}
             />
           </div>
