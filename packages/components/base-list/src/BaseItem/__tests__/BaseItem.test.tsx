@@ -101,6 +101,36 @@ describe("BaseItem", () => {
       expect(getByRole("option")).toBeInTheDocument();
     });
   });
+
+  describe("aria-selected", () => {
+    it.each([false, true])("should not set aria-selected when no role is set (selected=%s)", selected => {
+      const { getByText } = renderBaseItem({
+        item: { label, value: "item1" },
+        component: "div",
+        selected
+      });
+      expect(getByText(label).parentNode).not.toHaveAttribute("aria-selected");
+    });
+
+    it("should not set aria-selected on a role-less read-only item", () => {
+      const { getByText } = renderBaseItem({
+        item: { label, value: "" },
+        component: "div",
+        readOnly: true
+      });
+      expect(getByText(label).parentNode).not.toHaveAttribute("aria-selected");
+    });
+
+    it("should set aria-selected=false on an unselected option", () => {
+      const { getByRole } = renderBaseItem({ item: { label, value: "item1" }, role: "option" });
+      expect(getByRole("option")).toHaveAttribute("aria-selected", "false");
+    });
+
+    it("should set aria-selected=true on a selected option", () => {
+      const { getByRole } = renderBaseItem({ item: { label, value: "item1" }, role: "option", selected: true });
+      expect(getByRole("option")).toHaveAttribute("aria-selected", "true");
+    });
+  });
 });
 
 describe("with custom type", () => {

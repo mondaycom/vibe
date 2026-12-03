@@ -70,7 +70,8 @@ const BaseItem = forwardRef(
           ref={mergedRef}
           className={listItemClassNames}
           role={listItemProps.role}
-          aria-selected={selected}
+          // aria-selected is invalid on an element with no role (generic div / implicit listitem)
+          aria-selected={listItemProps.role ? selected : undefined}
           aria-disabled={disabled || undefined}
           {...listItemProps.itemProps}
         >

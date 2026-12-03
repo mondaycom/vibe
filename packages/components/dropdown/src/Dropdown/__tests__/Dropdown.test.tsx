@@ -950,6 +950,37 @@ describe("DropdownNew", () => {
       expect(unselectedOption).toHaveAttribute("aria-selected", "false");
     });
 
+    it("should not set aria-selected on the empty-state message", () => {
+      const { baseElement, getByPlaceholderText, getByText } = renderDropdown({
+        options: [],
+        noOptionsMessage: "No items available"
+      });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      expect(getByText("No items available")).toBeInTheDocument();
+      expect(baseElement.querySelectorAll("[aria-selected]")).toHaveLength(0);
+    });
+
+    it("should only set aria-selected on options when a single value is selected", () => {
+      const { baseElement, getByRole, getByText } = renderDropdown({
+        defaultValue: { label: "Option 1", value: "opt1", index: 0 }
+      });
+
+      expect(getByText("Option 1")).toBeInTheDocument();
+      expect(baseElement.querySelectorAll("[aria-selected]")).toHaveLength(0);
+
+      fireEvent.click(getByRole("combobox"));
+
+      const withAriaSelected = Array.from(baseElement.querySelectorAll("[aria-selected]"));
+      expect(withAriaSelected.length).toBeGreaterThan(0);
+      withAriaSelected.forEach(element => expect(element).toHaveAttribute("role", "option"));
+      expect(within(getByRole("listbox")).getByText("Option 1").closest('[role="option"]')).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+    });
+
     it('should expose the chips wrapper as a group labelled "selected items"', () => {
       const { getByRole, getByPlaceholderText, getByText } = renderDropdown({ multi: true });
 
