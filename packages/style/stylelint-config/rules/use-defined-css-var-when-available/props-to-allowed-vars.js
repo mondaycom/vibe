@@ -78,7 +78,11 @@ const ANIMATION_TIMING = [
   "--motion-timing-exit",
   "--motion-timing-transition",
   "--motion-timing-emphasize",
-  "--expand-animation-timing"
+  "--expand-animation-timing",
+  "--motion-ease-enter",
+  "--motion-ease-exit",
+  "--motion-ease-transition",
+  "--motion-ease-linear"
 ];
 
 const ANIMATION_DURATION = [
@@ -86,7 +90,19 @@ const ANIMATION_DURATION = [
   "--motion-productive-medium",
   "--motion-productive-long",
   "--motion-expressive-short",
-  "--motion-expressive-long"
+  "--motion-expressive-long",
+  "--motion-duration-short-20",
+  "--motion-duration-short-50",
+  "--motion-duration-short-70",
+  "--motion-duration-short-100",
+  "--motion-duration-medium-150",
+  "--motion-duration-medium-200",
+  "--motion-duration-long-250",
+  "--motion-duration-long-300",
+  "--motion-duration-soft-350",
+  "--motion-duration-soft-400",
+  "--motion-duration-attention-450",
+  "--motion-duration-attention-500"
 ];
 
 const SPACING_PROPS = [
@@ -172,8 +188,17 @@ const PROPS_TO_ALLOWED_VARS = {
   ...mapPropsToAllowedVars(BORDER_WIDTHS_PROPS, BORDER_WIDTHS),
   ...mapPropsToAllowedVars(BORDER_STYLES_PROPS, BORDER_STYLES),
   ...mapPropsToAllowedVars(FONT_FAMILIES_PROPS, FONT_FAMILIES, ["--title-font-family"]),
-  ...mapPropsToAllowedVars(TIMING_FUNCTION_PROPS, ANIMATION_TIMING, ["--expand-animation-timing"]),
-  ...mapPropsToAllowedVars(DURATION_FUNCTION_PROPS, ANIMATION_DURATION, ["--animation-expressive-short"]),
+  ...mapPropsToAllowedVars(TIMING_FUNCTION_PROPS, ANIMATION_TIMING, [
+    "--expand-animation-timing",
+    "--motion-ease-transition"
+  ]),
+  ...mapPropsToAllowedVars(DURATION_FUNCTION_PROPS, ANIMATION_DURATION, [
+    "--motion-duration-short-70",
+    "--motion-duration-short-100",
+    "--motion-duration-medium-150",
+    "--motion-duration-long-250",
+    "--motion-duration-soft-400"
+  ]),
   ...mapPropsToAllowedVars(OPACITY_PROPS, "--disabled-component-opacity"),
   "-webkit-font-smoothing": { allowedVars: ["--font-smoothing-webkit"] },
   "-moz-osx-font-smoothing": { allowedVars: ["--font-smoothing-moz"] }

@@ -1,4 +1,9 @@
 :root {
+  /*
+  Deprecated motion tokens.
+  These are kept for backward compatibility and will be removed in the next major version.
+  Please use the new --motion-ease-* and --motion-duration-* tokens below.
+  */
   --motion-productive-short: 70ms;
   --motion-productive-medium: 100ms;
   --motion-productive-long: 150ms;
@@ -9,4 +14,24 @@
   --motion-timing-transition: cubic-bezier(0.4, 0, 0.2, 1);
   --motion-timing-emphasize: cubic-bezier(0, 0, 0.2, 1.4);
   --expand-animation-timing: var(--motion-timing-enter);
+
+  /* Easings */
+  --motion-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --motion-ease-exit: cubic-bezier(0.6, 0, 1, 1);
+  --motion-ease-transition: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-linear: linear;
+
+  /* Durations */
+  --motion-duration-short-20: 20ms;
+  --motion-duration-short-50: 50ms;
+  --motion-duration-short-70: 70ms;
+  --motion-duration-short-100: 100ms;
+  --motion-duration-medium-150: 150ms;
+  --motion-duration-medium-200: 200ms;
+  --motion-duration-long-250: 250ms;
+  --motion-duration-long-300: 300ms;
+  --motion-duration-soft-350: 350ms;
+  --motion-duration-soft-400: 400ms;
+  --motion-duration-attention-450: 450ms;
+  --motion-duration-attention-500: 500ms;
 }
