@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import React from "react";
 import renderer from "react-test-renderer";
-import { fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "@testing-library/react";
+import { createEvent, fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "@testing-library/react";
 import MenuButton from "../MenuButton";
 import { Bolt } from "@vibe/icons";
 import { Button } from "@vibe/button";
@@ -169,5 +169,106 @@ describe("MenuButton", () => {
         }
       }
     );
+  });
+  describe("Tab key", () => {
+    const renderWithSurroundings = (props: Partial<React.ComponentProps<typeof MenuButton>> = {}) =>
+      render(
+        <>
+          <button type="button">Before</button>
+          <MenuButton aria-label="Menu Button" hideWhenReferenceHidden={false} {...props}>
+            <Menu>
+              <MenuItem title="First Item" />
+              <MenuItem title="Second Item" />
+            </Menu>
+          </MenuButton>
+          <button type="button">After</button>
+        </>
+      );
+
+    const openMenu = async () => {
+      fireEvent.click(screen.getByLabelText("Menu Button"));
+      await screen.findByText("First Item");
+      const menu = screen.getByRole("menu");
+      await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true));
+      return menu;
+    };
+
+    const pressTab = (shiftKey = false) => {
+      const target = document.activeElement || document.body;
+      fireEvent.keyDown(target, { key: "Tab", shiftKey });
+      fireEvent.keyUp(document.activeElement || document.body, { key: "Tab", shiftKey });
+    };
+
+    it("should return focus to the trigger on Tab by default", async () => {
+      renderWithSurroundings();
+      await openMenu();
+      pressTab();
+      await waitFor(() => expect(screen.queryByText("First Item")).toBeFalsy());
+      await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText("Menu Button")));
+    });
+
+    describe("with shouldTabMoveFocus", () => {
+      it("should close the menu and move focus to the element after the trigger on Tab", async () => {
+        renderWithSurroundings({ shouldTabMoveFocus: true });
+        await openMenu();
+        pressTab();
+        await waitFor(() => expect(screen.queryByText("First Item")).toBeFalsy());
+        expect(document.activeElement).toBe(screen.getByText("After"));
+        expect(screen.getByLabelText("Menu Button")).toHaveAttribute("aria-expanded", "false");
+      });
+
+      it("should not move focus back to the trigger after closing on Tab", async () => {
+        renderWithSurroundings({ shouldTabMoveFocus: true });
+        await openMenu();
+        pressTab();
+        await waitFor(() => expect(screen.queryByText("First Item")).toBeFalsy());
+        await new Promise(resolve => window.requestAnimationFrame(resolve));
+        expect(document.activeElement).toBe(screen.getByText("After"));
+      });
+
+      it("should close the menu and move focus to the trigger on Shift+Tab", async () => {
+        renderWithSurroundings({ shouldTabMoveFocus: true });
+        await openMenu();
+        pressTab(true);
+        await waitFor(() => expect(screen.queryByText("First Item")).toBeFalsy());
+        expect(document.activeElement).toBe(screen.getByLabelText("Menu Button"));
+      });
+
+      it("should still return focus to the trigger on Escape", async () => {
+        renderWithSurroundings({ shouldTabMoveFocus: true });
+        await openMenu();
+        fireEvent.keyDown(document.activeElement, { key: "Escape" });
+        fireEvent.keyUp(document.activeElement, { key: "Escape" });
+        await waitFor(() => expect(screen.queryByText("First Item")).toBeFalsy());
+        await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText("Menu Button")));
+      });
+
+      it("should let Tab move between focusable elements of a non-menu content", async () => {
+        render(
+          <>
+            <MenuButton aria-label="Menu Button" hideWhenReferenceHidden={false} shouldTabMoveFocus>
+              <div>
+                <input aria-label="First Input" />
+                <input aria-label="Second Input" />
+              </div>
+            </MenuButton>
+            <button type="button">After</button>
+          </>
+        );
+        fireEvent.click(screen.getByLabelText("Menu Button"));
+        const firstInput = await screen.findByLabelText("First Input");
+        firstInput.focus();
+        const event = createEvent.keyDown(firstInput, { key: "Tab" });
+        fireEvent(firstInput, event);
+        expect(event.defaultPrevented).toBe(false);
+        expect(screen.getByLabelText("Menu Button")).toHaveAttribute("aria-expanded", "true");
+
+        const secondInput = screen.getByLabelText("Second Input");
+        secondInput.focus();
+        pressTab();
+        await waitFor(() => expect(screen.queryByLabelText("Second Input")).toBeFalsy());
+        expect(document.activeElement).toBe(screen.getByText("After"));
+      });
+    });
   });
 });

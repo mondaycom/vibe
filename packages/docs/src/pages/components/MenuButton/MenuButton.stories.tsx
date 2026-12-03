@@ -206,3 +206,25 @@ export const CustomTriggerElement: Story = {
     }
   }
 };
+
+export const TabMovesFocus: Story = {
+  render: () => (
+    <>
+      <MenuButton id="tab-moves-focus-menu-button" aria-label="Tab moves focus menu button" shouldTabMoveFocus>
+        <Menu id="tab-moves-focus-menu" size="medium">
+          <MenuItem icon={Sun} onClick={NOOP} type="svg" title="The sun" />
+          <MenuItem icon={Moon} onClick={NOOP} type="svg" title="The moon" />
+          <MenuItem icon={Favorite} onClick={NOOP} type="svg" title="And the stars" />
+        </Menu>
+      </MenuButton>
+      <Button kind="tertiary">Next focusable element</Button>
+    </>
+  ),
+  parameters: {
+    docs: {
+      liveEdit: {
+        scope: { NOOP, Sun, Moon, Favorite }
+      }
+    }
+  }
+};
