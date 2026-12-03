@@ -100,6 +100,30 @@ describe("BaseList", () => {
       expect(getByText("Option 1").parentNode).toHaveClass("highlighted");
     });
 
+    it("should apply the highlighted class to a highlighted disabled item", () => {
+      const { getByText } = renderBaseList({
+        options,
+        highlightedIndex: 1
+      });
+
+      const item = getByText("Option 2").parentNode;
+      expect(item).toHaveClass("highlighted");
+      expect(item).toHaveClass("disabled");
+      expect(item).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("should highlight a disabled selected item without applying the selected class", () => {
+      const { getByText } = renderBaseList({
+        options,
+        highlightedIndex: 1,
+        selectedItems: [{ label: "Option 2", value: "opt2", index: 1, disabled: true }]
+      });
+
+      const item = getByText("Option 2").parentNode;
+      expect(item).toHaveClass("highlighted");
+      expect(item).not.toHaveClass("selected");
+    });
+
     it("should apply the disabled class when an option is disabled", () => {
       const { getByText } = renderBaseList({ options });
 

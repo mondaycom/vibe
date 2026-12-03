@@ -66,6 +66,18 @@ function useDropdownSelect<T extends BaseItemData<Record<string, unknown>>>(
     },
     onIsOpenChange: ({ isOpen }) => {
       isOpen ? onMenuOpen?.() : onMenuClose?.();
+    },
+    stateReducer: (state, { type, changes }) => {
+      // downshift highlights the selected item on open even when it is disabled, and its Enter/Space
+      // handlers select whatever is highlighted. Ignore them on a disabled option, as a click on one is ignored.
+      if (
+        (type === useSelect.stateChangeTypes.ToggleButtonKeyDownEnter ||
+          type === useSelect.stateChangeTypes.ToggleButtonKeyDownSpaceButton) &&
+        flatOptions[state.highlightedIndex]?.disabled
+      ) {
+        return state;
+      }
+      return changes;
     }
   });
 

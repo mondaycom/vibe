@@ -118,6 +118,11 @@ function useDropdownCombobox<T extends BaseItemData<Record<string, unknown>>>(
     ),
     stateReducer: (state, actionAndChanges) => {
       const { type, changes } = actionAndChanges;
+      // downshift highlights the selected item on open even when it is disabled, and its Enter handler
+      // selects whatever is highlighted. Ignore Enter on a disabled option, as a click on one is ignored.
+      if (type === useCombobox.stateChangeTypes.InputKeyDownEnter && flatOptions[state.highlightedIndex]?.disabled) {
+        return state;
+      }
       switch (type) {
         // FunctionSelectItem (Space selecting the highlighted option, see getInputProps below) is
         // handled the same as Enter/click selection.

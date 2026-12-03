@@ -351,6 +351,107 @@ describe("DropdownNew", () => {
       expect(onOptionSelect).not.toHaveBeenCalled();
     });
 
+    // Disabled and also the current value: downshift makes it the active descendant on keyboard open.
+    const disabledSelectedOption = { label: "Option 2", value: "opt2", index: 1, disabled: true };
+
+    it("should highlight a disabled selected option that becomes the active descendant on keyboard open", () => {
+      const { getByRole } = renderDropdown({
+        searchable: false,
+        value: disabledSelectedOption
+      });
+
+      const combobox = getByRole("combobox");
+      // downshift highlights the selected item on open even when it is disabled.
+      fireEvent.keyDown(combobox, { key: "ArrowDown" });
+
+      const option = getByRole("option", { name: "Option 2" });
+      expect(combobox).toHaveAttribute("aria-activedescendant", option.id);
+      expect(option).toHaveClass("highlighted");
+      expect(option).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("should highlight a disabled selected option on keyboard open in a searchable dropdown", () => {
+      const { getByRole } = renderDropdown({
+        value: disabledSelectedOption
+      });
+
+      const combobox = getByRole("combobox");
+      fireEvent.keyDown(combobox, { key: "ArrowDown" });
+
+      const option = getByRole("option", { name: "Option 2" });
+      expect(combobox).toHaveAttribute("aria-activedescendant", option.id);
+      expect(option).toHaveClass("highlighted");
+    });
+
+    it("should not select a highlighted disabled option with Space in a searchable dropdown", () => {
+      const onChange = vi.fn();
+      const onOptionSelect = vi.fn();
+      const { getByRole } = renderDropdown({
+        onChange,
+        onOptionSelect,
+        value: disabledSelectedOption
+      });
+
+      const combobox = getByRole("combobox");
+      fireEvent.keyDown(combobox, { key: "ArrowDown" });
+      expect(getByRole("option", { name: "Option 2" })).toHaveClass("highlighted");
+      fireEvent.keyDown(combobox, { key: " " });
+
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onOptionSelect).not.toHaveBeenCalled();
+    });
+
+    it("should not select a highlighted disabled option with Enter in a searchable dropdown", () => {
+      const onChange = vi.fn();
+      const onOptionSelect = vi.fn();
+      const { getByRole } = renderDropdown({
+        onChange,
+        onOptionSelect,
+        value: disabledSelectedOption
+      });
+
+      const combobox = getByRole("combobox");
+      fireEvent.keyDown(combobox, { key: "ArrowDown" });
+      expect(getByRole("option", { name: "Option 2" })).toHaveClass("highlighted");
+      fireEvent.keyDown(combobox, { key: "Enter" });
+
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onOptionSelect).not.toHaveBeenCalled();
+    });
+
+    it.each(["Enter", " "])(
+      "should not select a highlighted disabled option with %j in a non-searchable dropdown",
+      key => {
+        const onChange = vi.fn();
+        const onOptionSelect = vi.fn();
+        const { getByRole } = renderDropdown({
+          searchable: false,
+          onChange,
+          onOptionSelect,
+          value: disabledSelectedOption
+        });
+
+        const combobox = getByRole("combobox");
+        fireEvent.keyDown(combobox, { key: "ArrowDown" });
+        expect(getByRole("option", { name: "Option 2" })).toHaveClass("highlighted");
+        fireEvent.keyDown(combobox, { key });
+
+        expect(onChange).not.toHaveBeenCalled();
+        expect(onOptionSelect).not.toHaveBeenCalled();
+      }
+    );
+
+    it("should still select an enabled highlighted option with Enter in a non-searchable dropdown", () => {
+      const onChange = vi.fn();
+      const { getByRole } = renderDropdown({ searchable: false, onChange });
+
+      const combobox = getByRole("combobox");
+      fireEvent.keyDown(combobox, { key: "ArrowDown" });
+      fireEvent.keyDown(combobox, { key: "Enter" });
+
+      expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ value: "opt1" }));
+    });
+
     it("should reset selection when clicking the clear button", () => {
       const { getByPlaceholderText, getByText, queryByRole } = renderDropdown({
         placeholder: "Select an option"

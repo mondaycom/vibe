@@ -58,8 +58,10 @@ const DropdownBaseList = forwardRef(
               // (derived from the full selectedItems list below) is authoritative.
               const { "aria-selected": _downshiftAriaSelected, ...itemProps } =
                 getItemProps?.({ item: option, index: option.index }) ?? {};
-              const isHighlighted =
-                highlightedIndex !== undefined && highlightedIndex === option.index && !option.disabled;
+              // Not guarded on disabled: downshift can make a disabled option the active descendant
+              // (e.g. a disabled selected value on open), and it must still look highlighted. Selection
+              // of disabled options is blocked by the hooks, not by this flag.
+              const isHighlighted = highlightedIndex !== undefined && highlightedIndex === option.index;
               const isSelected =
                 selectedItems?.some(selectedItem => selectedItem?.value === option.value) && !option.disabled;
 
