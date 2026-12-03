@@ -52,8 +52,12 @@ jobs:
     needs: [build, test]
     if: ${{ needs.build.outputs.has_changes == 'true' }}
     runs-on: ubuntu-latest
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.npm_token }}
+    # npm trusted publishing (OIDC): no npm token is stored. npm matches this workflow's file name and the
+    # environment name below against the trusted publisher configured on npmjs.com for every published package.
+    environment: release
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,11 +72,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.VIBE_GITHUB_TOKEN }}
       - run: yarn config set registry https://registry.npmjs.org/
-      - name: Setup .npmrc for publish
-        id: setup-npmrc
-        run: echo "//registry.npmjs.org/:_authToken=$NODE_AUTH_TOKEN" > .npmrc
       - name: Publish to npm
         run: yarn lerna publish from-package -y
-      - name: Remove .npmrc
-        if: steps.setup-npmrc.outcome == 'success'
-        run: rm .npmrc
