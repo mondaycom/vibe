@@ -15,6 +15,11 @@ export interface DropdownBaseListProps<Item = Record<string, unknown>>
    */
   selectedItems?: BaseItemData<Item>[] | null;
   /**
+   * If true, the list allows multiple selection: every option exposes aria-selected (true or false).
+   * Otherwise only the selected option exposes aria-selected="true".
+   */
+  multi?: boolean;
+  /**
    * The index of the highlighted item in the list.
    */
   highlightedIndex?: number;

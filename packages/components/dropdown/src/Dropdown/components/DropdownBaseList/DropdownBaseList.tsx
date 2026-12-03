@@ -12,6 +12,7 @@ const DropdownBaseList = forwardRef(
     {
       options,
       selectedItems,
+      multi = false,
       highlightedIndex,
       menuAriaLabel,
       getMenuProps,
@@ -54,18 +55,22 @@ const DropdownBaseList = forwardRef(
             )}
             {group.options.map((option, itemIndex) => {
               // downshift's useCombobox sets aria-selected to mark a single item (the tracked
-              // selectedItem), which is wrong for multi-select. Drop it so BaseItem's aria-selected
-              // (derived from the full selectedItems list below) is authoritative.
+              // selectedItem), which is wrong for multi-select. Drop it so the aria-selected derived
+              // from the full selectedItems list below is authoritative.
               const { "aria-selected": _downshiftAriaSelected, ...itemProps } =
                 getItemProps?.({ item: option, index: option.index }) ?? {};
               const isHighlighted =
                 highlightedIndex !== undefined && highlightedIndex === option.index && !option.disabled;
               const isSelected =
                 selectedItems?.some(selectedItem => selectedItem?.value === option.value) && !option.disabled;
+              // A multiselectable listbox needs an explicit "false" on every unselected option; a
+              // single-select one marks only the selected option, so screen readers don't announce
+              // "not selected" on each of the others.
+              const ariaSelected = multi ? Boolean(isSelected) : isSelected || undefined;
 
               return (
                 <BaseItem<Item>
-                  itemProps={itemProps}
+                  itemProps={{ ...itemProps, "aria-selected": ariaSelected }}
                   key={typeof option.value === "string" ? option.value : itemIndex}
                   size={size}
                   highlighted={isHighlighted}

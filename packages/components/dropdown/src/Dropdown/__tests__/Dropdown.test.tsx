@@ -1433,4 +1433,54 @@ describe("DropdownNew", () => {
       expect(chevronButton).not.toBeInTheDocument();
     });
   });
+
+  describe("single-select aria-selected", () => {
+    it("should not set aria-selected on any option when nothing is selected", () => {
+      const { getByRole, getAllByRole } = renderDropdown();
+
+      fireEvent.click(getByRole("combobox"));
+
+      const options = getAllByRole("option");
+      expect(options).toHaveLength(4);
+      options.forEach(option => expect(option).not.toHaveAttribute("aria-selected"));
+    });
+
+    it("should set aria-selected only on the selected option", () => {
+      const { getByRole, getAllByRole } = renderDropdown({
+        defaultValue: { label: "Option 3", value: "opt3", index: 2 }
+      });
+
+      fireEvent.click(getByRole("combobox"));
+
+      expect(getByRole("option", { name: "Option 3" })).toHaveAttribute("aria-selected", "true");
+      getAllByRole("option")
+        .filter(option => option.textContent !== "Option 3")
+        .forEach(option => expect(option).not.toHaveAttribute("aria-selected"));
+    });
+
+    it("should move aria-selected to the newly selected option", () => {
+      const { getByRole, getAllByRole } = renderDropdown({
+        defaultValue: { label: "Option 1", value: "opt1", index: 0 }
+      });
+
+      fireEvent.click(getByRole("combobox"));
+      fireEvent.click(getByRole("option", { name: "Option 4" }));
+      fireEvent.click(getByRole("combobox"));
+
+      const selected = getAllByRole("option").filter(option => option.hasAttribute("aria-selected"));
+      expect(selected).toHaveLength(1);
+      expect(selected[0]).toHaveTextContent("Option 4");
+      expect(selected[0]).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("should keep aria-selected=false on every unselected option in multi-select mode", () => {
+      const { getByRole, getAllByRole } = renderDropdown({ multi: true });
+
+      fireEvent.click(getByRole("combobox"));
+
+      const options = getAllByRole("option");
+      expect(options).toHaveLength(4);
+      options.forEach(option => expect(option).toHaveAttribute("aria-selected", "false"));
+    });
+  });
 });

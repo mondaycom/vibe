@@ -38,6 +38,7 @@ const MenuList = <Item extends BaseItemData<Record<string, unknown>>>() => {
       size={size}
       options={filteredOptions}
       selectedItems={currentSelection}
+      multi={multi}
       highlightedIndex={highlightedIndex}
       menuAriaLabel={menuAriaLabel}
       getMenuProps={enhancedGetMenuProps}
