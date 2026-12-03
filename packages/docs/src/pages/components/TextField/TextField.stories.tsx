@@ -34,6 +34,7 @@ export const Overview: Story = {
     },
 
     showCharCount: true,
+    maxLength: 50,
     placeholder: "Placeholder text here"
   },
   parameters: {

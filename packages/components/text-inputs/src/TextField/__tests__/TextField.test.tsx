@@ -153,7 +153,7 @@ describe("TextField Tests", () => {
 
   describe("char count and limit", () => {
     it("should display char count on initial", () => {
-      const { rerender, queryByLabelText } = inputComponent;
+      const { rerender, container } = inputComponent;
       const value = "hello";
       act(() => {
         rerender(
@@ -167,8 +167,8 @@ describe("TextField Tests", () => {
         );
       });
 
-      const charCount = queryByLabelText(TextFieldAriaLabel.CHAR);
-      expect(parseInt(charCount.innerHTML, 10)).toBe(value.length);
+      const charCount = container.querySelector(".counter");
+      expect(parseInt(charCount.textContent, 10)).toBe(value.length);
     });
 
     it("should display char count and max length on initial", () => {
@@ -191,7 +191,7 @@ describe("TextField Tests", () => {
     });
 
     it("char count should display correctly after changing value", () => {
-      const { rerender, queryByLabelText } = inputComponent;
+      const { rerender, container } = inputComponent;
       let value = "hello";
       act(() => {
         rerender(
@@ -211,8 +211,8 @@ describe("TextField Tests", () => {
         fireEvent.change(input, { target: { value } });
       });
 
-      const charCount = queryByLabelText(TextFieldAriaLabel.CHAR);
-      expect(parseInt(charCount.innerHTML, 10)).toEqual(value.length);
+      const charCount = container.querySelector(".counter");
+      expect(parseInt(charCount.textContent, 10)).toEqual(value.length);
     });
 
     it("should prevent typing when character limit is reached and allowExceedingMaxLength is false", () => {
@@ -363,7 +363,7 @@ describe("TextField Tests", () => {
       expect(container.querySelector("#described-validation-text").textContent).toBe("This field is required");
     });
 
-    it("should compose the validation text id with the max length hint id", () => {
+    it("should compose the validation text id with the char count text id", () => {
       const { container } = render(
         <TextField
           onChange={onChangeStub}
@@ -376,8 +376,57 @@ describe("TextField Tests", () => {
       );
 
       expect(container.querySelector("#described").getAttribute("aria-describedby")).toBe(
-        "described-validation-text described-allow-exceeding-max-length-text"
+        "described-validation-text described-char-count-text"
       );
+    });
+
+    it("should describe the input with the char count and limit, updating as the user types", () => {
+      const { container } = render(<TextField id="described" showCharCount maxLength={20} value="hello" />);
+      const input = container.querySelector("#described");
+
+      expect(input.getAttribute("aria-describedby")).toBe("described-char-count-text");
+      expect(container.querySelector("#described-char-count-text").textContent).toBe("5 out of 20");
+
+      act(() => {
+        fireEvent.change(input, { target: { value: "hello world" } });
+      });
+
+      expect(input).toHaveAccessibleDescription("11 out of 20");
+    });
+
+    it("should describe the input with the char count when allowExceedingMaxLength is set", () => {
+      const { container } = render(
+        <TextField id="described" showCharCount maxLength={5} allowExceedingMaxLength value="too long" />
+      );
+
+      expect(container.querySelector("#described").getAttribute("aria-describedby")).toBe("described-char-count-text");
+      expect(container.querySelector("#described-char-count-text").textContent).toBe("8 out of 5");
+    });
+
+    it("should state the character limit only once in the input's description", () => {
+      const { container } = render(<TextField id="described" showCharCount maxLength={255} value="abc" />);
+      const input = container.querySelector("#described");
+
+      expect(input).toHaveAccessibleDescription("3 out of 255");
+    });
+
+    it("should not give the char counter an accessible name", () => {
+      const { container } = render(<TextField id="described" showCharCount maxLength={5} />);
+
+      expect(container.querySelector(".counter").hasAttribute("aria-label")).toBe(false);
+    });
+
+    it("should not reference a char count description when there is no maxLength", () => {
+      const { container } = render(<TextField id="described" showCharCount value="hello" />);
+
+      expect(container.querySelector("#described").hasAttribute("aria-describedby")).toBe(false);
+      expect(container.querySelector(".counter").textContent).toBe("5");
+    });
+
+    it("should not reference a missing element when allowExceedingMaxLength is set without showCharCount", () => {
+      const { container } = render(<TextField id="described" maxLength={5} allowExceedingMaxLength />);
+
+      expect(container.querySelector("#described").hasAttribute("aria-describedby")).toBe(false);
     });
 
     it("should not set aria-describedby when there is no validation text", () => {

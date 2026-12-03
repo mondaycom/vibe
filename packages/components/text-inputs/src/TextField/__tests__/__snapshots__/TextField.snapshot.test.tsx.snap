@@ -772,17 +772,9 @@ exports[`TextField renders correctly > with showCharCount 1`] = `
       data-testid="text"
     >
       <span
-        aria-label="Input char count"
         className="counter"
       >
         0
-        <span
-          className="hiddenTextWrapper"
-          data-testid="hidden-text_hiddenText"
-          id="hiddenText"
-        >
-          Maximum of null characters
-        </span>
       </span>
     </div>
   </div>
