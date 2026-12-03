@@ -123,6 +123,39 @@ export const ListWithAvatars = {
   }
 };
 
+export const NavigationListOfLinks = {
+  render: () => (
+    <List component="nav" role="navigation" aria-label="Boards" isLinkNavigable>
+      <ListItem component="a" role="link" aria-label="Marketing board">
+        <ListItemIcon icon={Board} />
+        Marketing
+      </ListItem>
+      <ListItem component="a" role="link" aria-label="Design board">
+        <ListItemIcon icon={Board} />
+        Design
+      </ListItem>
+      <ListItem component="a" role="link" aria-label="Engineering board">
+        <ListItemIcon icon={Board} />
+        Engineering
+      </ListItem>
+    </List>
+  ),
+
+  name: "Navigation list of links",
+
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Opt into `isLinkNavigable` to build a navigation list whose rows are links. Link items then keep their place in the roving tabindex and preserve their own `component`, and each item takes an `aria-label` so it has an accessible name even though its content is an icon plus text."
+      },
+      liveEdit: {
+        scope: { Board }
+      }
+    }
+  }
+};
+
 export const ListWithVirtualizationOptimization = {
   render: () => (
     <Flex
