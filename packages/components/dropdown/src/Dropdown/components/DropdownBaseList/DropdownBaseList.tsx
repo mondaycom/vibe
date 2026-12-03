@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { BaseItem } from "@vibe/base-list";
 import styles from "./DropdownBaseList.module.scss";
 import { type DropdownBaseListProps } from "./DropdownBaseList.types";
@@ -6,6 +6,9 @@ import { Flex } from "@vibe/layout";
 import { Text, type TextType } from "@vibe/typography";
 import cx from "classnames";
 import { Divider } from "@vibe/divider";
+
+// Lets the empty live region reach the accessibility tree (e.g. after the popup turns visible) before text lands in it.
+const NO_OPTIONS_ANNOUNCEMENT_DELAY = 100;
 
 const DropdownBaseList = forwardRef(
   <Item extends Record<string, unknown>>(
@@ -25,15 +28,39 @@ const DropdownBaseList = forwardRef(
       stickyGroupTitle = false,
       renderOptions = true,
       onScroll,
-      maxMenuHeight = 300
+      maxMenuHeight = 300,
+      isNoOptionsMessageAnnounced = false
     }: DropdownBaseListProps<Item>,
     ref: React.Ref<HTMLUListElement>
   ) => {
     const textVariant: TextType = size === "small" ? "text2" : "text1";
 
+    const isEmpty = renderOptions && options.every(group => group.options?.length === 0);
+    const noOptionsMessageRef = useRef<HTMLDivElement>(null);
+    const [noOptionsAnnouncement, setNoOptionsAnnouncement] = useState("");
+
+    useEffect(() => {
+      if (!isNoOptionsMessageAnnounced || !isEmpty) {
+        setNoOptionsAnnouncement("");
+        return;
+      }
+      const timer = setTimeout(() => {
+        setNoOptionsAnnouncement(
+          typeof noOptionsMessage === "string"
+            ? noOptionsMessage
+            : noOptionsMessageRef.current?.textContent?.trim() ?? ""
+        );
+      }, NO_OPTIONS_ANNOUNCEMENT_DELAY);
+      return () => clearTimeout(timer);
+    }, [isNoOptionsMessageAnnounced, isEmpty, noOptionsMessage]);
+
+    const noOptionsMessageA11yProps = isNoOptionsMessageAnnounced
+      ? { "aria-hidden": typeof noOptionsMessage === "string" ? true : undefined }
+      : { role: "status" };
+
     const defaultContent = renderOptions ? (
-      options.every(group => group.options?.length === 0) ? (
-        <div role="status">
+      isEmpty ? (
+        <div ref={noOptionsMessageRef} {...noOptionsMessageA11yProps}>
           {typeof noOptionsMessage === "string" ? (
             <Flex justify="center">
               <BaseItem component="div" item={{ label: noOptionsMessage, value: "" }} size={size} readOnly />
@@ -82,7 +109,7 @@ const DropdownBaseList = forwardRef(
       )
     ) : null;
 
-    return (
+    const list = (
       <ul
         ref={ref}
         dir={dir}
@@ -100,6 +127,19 @@ const DropdownBaseList = forwardRef(
             })
           : defaultContent}
       </ul>
+    );
+
+    if (!isNoOptionsMessageAnnounced) {
+      return list;
+    }
+
+    return (
+      <>
+        {list}
+        <div role="status" className={styles.visuallyHidden}>
+          {noOptionsAnnouncement}
+        </div>
+      </>
     );
   }
 );

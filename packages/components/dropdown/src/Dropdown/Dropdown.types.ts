@@ -164,6 +164,12 @@ export type BaseDropdownProps<Item extends BaseItemData<Record<string, unknown>>
      */
     noOptionsMessage?: string | React.ReactNode;
     /**
+     * If true, the no-options message is announced to screen readers (WCAG 4.1.3) through a persistent polite
+     * live region rendered next to the listbox, and the visible message is no longer a `role="status"` element
+     * inside the listbox. Defaults to false, which keeps today's markup.
+     */
+    isNoOptionsMessageAnnounced?: boolean;
+    /**
      * The placeholder to display when the dropdown is empty.
      */
     placeholder?: string;

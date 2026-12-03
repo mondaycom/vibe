@@ -64,6 +64,11 @@ export interface DropdownBaseListProps<Item = Record<string, unknown>>
    */
   noOptionsMessage?: string | ReactNode;
   /**
+   * If true, the no-options message is announced through a persistent polite live region rendered next to the
+   * listbox, instead of the default `role="status"` element mounted inside it together with its text.
+   */
+  isNoOptionsMessageAnnounced?: boolean;
+  /**
    * If true, the options are rendered.
    */
   renderOptions?: boolean;

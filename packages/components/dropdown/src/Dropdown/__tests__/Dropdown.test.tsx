@@ -1,6 +1,6 @@
 import { vi, describe, it, expect } from "vitest";
 import React from "react";
-import { render, fireEvent, within } from "@testing-library/react";
+import { render, fireEvent, within, waitFor } from "@testing-library/react";
 import Dropdown from "../Dropdown";
 import { type BaseDropdownProps } from "../Dropdown.types";
 import { type BaseItemData } from "@vibe/base-list";
@@ -555,6 +555,40 @@ describe("DropdownNew", () => {
       fireEvent.click(option1);
 
       expect(onChange).toHaveBeenCalledWith({ label: "Option 1", value: "opt1", index: 0 });
+    });
+  });
+
+  describe("isNoOptionsMessageAnnounced", () => {
+    it("should announce the no-options message outside the listbox when the menu opens empty", async () => {
+      const { getByPlaceholderText, getByRole } = renderDropdown({
+        options: [],
+        noOptionsMessage: "No items available",
+        isNoOptionsMessageAnnounced: true
+      });
+
+      const listbox = getByRole("listbox", { hidden: true });
+      const liveRegion = listbox.parentElement?.querySelector(':scope > [role="status"]');
+      expect(liveRegion).not.toBeNull();
+      expect(liveRegion).toBeEmptyDOMElement();
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      expect(listbox.querySelector('[role="status"]')).toBeNull();
+      await waitFor(() => expect(liveRegion).toHaveTextContent("No items available"));
+      expect(document.querySelectorAll('[role="status"]')).toHaveLength(1);
+    });
+
+    it("should keep the default role=status inside the listbox when not set", () => {
+      const { getByPlaceholderText, getByRole } = renderDropdown({
+        options: [],
+        noOptionsMessage: "No items available"
+      });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      const listbox = getByRole("listbox", { hidden: true });
+      expect(within(listbox).getByRole("status", { hidden: true })).toHaveTextContent("No items available");
+      expect(listbox.parentElement?.querySelector(':scope > [role="status"]')).toBeNull();
     });
   });
 
