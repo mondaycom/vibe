@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import renderer from "react-test-renderer";
 import { fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "@testing-library/react";
@@ -137,6 +137,55 @@ describe("MenuButton", () => {
       });
       const menu = await screen.findByText("Menu");
       expect(menu).toBeTruthy();
+    });
+  });
+
+  describe("hasKeyboardClickParity", () => {
+    it.each(["{Enter}", " "])("should not call onClick on %s by default", async key => {
+      const onClick = vi.fn();
+      render(
+        <MenuButton aria-label="Menu Button" onClick={onClick}>
+          <div>Menu</div>
+        </MenuButton>
+      );
+      screen.getByLabelText("Menu Button").focus();
+      await userEvent.keyboard(key);
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it.each(["{Enter}", " "])("should call onClick on %s when opted in", async key => {
+      const onClick = vi.fn();
+      render(
+        <MenuButton aria-label="Menu Button" onClick={onClick} hasKeyboardClickParity>
+          <div>Menu</div>
+        </MenuButton>
+      );
+      screen.getByLabelText("Menu Button").focus();
+      await userEvent.keyboard(key);
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("should still show the menu on Enter when opted in", async () => {
+      render(
+        <MenuButton aria-label="Menu Button" hasKeyboardClickParity>
+          <div>Menu</div>
+        </MenuButton>
+      );
+      screen.getByLabelText("Menu Button").focus();
+      await userEvent.keyboard("{Enter}");
+      expect(await screen.findByText("Menu")).toBeTruthy();
+    });
+
+    it("should not call onClick on keyboard activation when disabled", async () => {
+      const onClick = vi.fn();
+      render(
+        <MenuButton aria-label="Menu Button" onClick={onClick} hasKeyboardClickParity disabled>
+          <div>Menu</div>
+        </MenuButton>
+      );
+      screen.getByLabelText("Menu Button").focus();
+      await userEvent.keyboard("{Enter}");
+      expect(onClick).not.toHaveBeenCalled();
     });
   });
 
