@@ -59,7 +59,9 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.6",
     "@testing-library/react": "^12.1.2",
+    "@types/jest-axe": "^3.5.9",
     "@vibe/config": "4.0.2",
+    "jest-axe": "^8.0.0",
     "react": "^16.13.0",
     "react-dom": "^16.13.0",
     "react-test-renderer": "16",

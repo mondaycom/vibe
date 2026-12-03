@@ -1,10 +1,13 @@
 import { vi, describe, it, expect } from "vitest";
 import React from "react";
 import { render, fireEvent, within } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
 import Dropdown from "../Dropdown";
 import { type BaseDropdownProps } from "../Dropdown.types";
 import { type BaseItemData } from "@vibe/base-list";
 import { type DropdownListGroup } from "../components/DropdownBaseList/DropdownBaseList.types";
+
+expect.extend(toHaveNoViolations);
 
 const defaultOptions = [
   {
@@ -806,6 +809,87 @@ describe("DropdownNew", () => {
       expect(getByTestId("dropdown-chip-opt3")).toBeInTheDocument();
     });
 
+    it("should deselect the option just selected when Enter is pressed on it again", () => {
+      const onChange = vi.fn();
+      const { getByRole, queryByTestId } = renderDropdown({ multi: true, onChange });
+      // The trigger re-renders its input once a chip is shown, so re-query it before each key press.
+      const input = () => getByRole("combobox");
+
+      fireEvent.click(input());
+      fireEvent.keyDown(input(), { key: "ArrowDown" });
+      fireEvent.keyDown(input(), { key: "Enter" });
+      expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ value: "opt1" })]);
+
+      fireEvent.keyDown(input(), { key: "Enter" });
+      expect(onChange).toHaveBeenLastCalledWith([]);
+      expect(queryByTestId("dropdown-chip-opt1")).not.toBeInTheDocument();
+      // The option stays in the list and keeps focus, with a selected state that reflects selection.
+      expect(within(getByRole("listbox")).getByRole("option", { name: "Option 1" })).toHaveAttribute(
+        "aria-selected",
+        "false"
+      );
+      expect(input()).toHaveAttribute("aria-activedescendant", expect.stringContaining("item-0"));
+
+      fireEvent.keyDown(input(), { key: "Enter" });
+      expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ value: "opt1" })]);
+    });
+
+    it("should deselect the option just selected when Space is pressed on it again", () => {
+      const onChange = vi.fn();
+      const { getByRole } = renderDropdown({ multi: true, onChange });
+      const input = () => getByRole("combobox");
+
+      fireEvent.click(input());
+      fireEvent.keyDown(input(), { key: "ArrowDown" });
+      fireEvent.keyDown(input(), { key: " " });
+      expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ value: "opt1" })]);
+
+      fireEvent.keyDown(input(), { key: " " });
+      expect(onChange).toHaveBeenLastCalledWith([]);
+    });
+
+    it("should deselect the option just selected when it is clicked again", () => {
+      const onChange = vi.fn();
+      const { getByPlaceholderText, getByRole } = renderDropdown({ multi: true, onChange });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+      const listbox = getByRole("listbox");
+      fireEvent.click(within(listbox).getByText("Option 1"));
+      fireEvent.click(within(listbox).getByText("Option 1"));
+
+      expect(onChange).toHaveBeenLastCalledWith([]);
+    });
+
+    it("should re-add an option with Enter after its chip was removed", () => {
+      const onChange = vi.fn();
+      const { getByRole, getByTestId } = renderDropdown({ multi: true, onChange });
+      const input = () => getByRole("combobox");
+
+      fireEvent.click(input());
+      fireEvent.keyDown(input(), { key: "ArrowDown" });
+      fireEvent.keyDown(input(), { key: "Enter" });
+      fireEvent.click(getByRole("button", { name: "Remove Option 1" }));
+      expect(onChange).toHaveBeenLastCalledWith([]);
+
+      fireEvent.keyDown(input(), { key: "Enter" });
+      expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ value: "opt1" })]);
+      expect(getByTestId("dropdown-chip-opt1")).toBeInTheDocument();
+    });
+
+    it("should keep the option just toggled selected when the input blurs", () => {
+      const onChange = vi.fn();
+      const { getByRole, getByTestId } = renderDropdown({ multi: true, onChange });
+      const input = () => getByRole("combobox");
+
+      fireEvent.click(input());
+      fireEvent.keyDown(input(), { key: "ArrowDown" });
+      fireEvent.keyDown(input(), { key: "Enter" });
+      fireEvent.blur(input());
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(getByTestId("dropdown-chip-opt1")).toBeInTheDocument();
+    });
+
     it("should call onOptionRemove when a chip's remove button is clicked", () => {
       const onOptionRemove = vi.fn();
       const { getByPlaceholderText, getByRole } = renderDropdown({
@@ -1387,6 +1471,48 @@ describe("DropdownNew", () => {
   });
 
   describe("Box Mode", () => {
+    const flatOptions: BaseItemData[] = [
+      { label: "Option 1", value: "opt1" },
+      { label: "Option 2", value: "opt2" },
+      { label: "Option 3", value: "opt3" }
+    ];
+
+    it("should toggle the focused option on and off with repeated Enter in multi box mode", () => {
+      const onChange = vi.fn();
+      const { getByRole } = renderDropdown({
+        boxMode: true,
+        multi: true,
+        searchable: true,
+        options: flatOptions,
+        onChange
+      });
+      const input = () => getByRole("combobox");
+      const option = () => within(getByRole("listbox")).getByRole("option", { name: "Option 1" });
+
+      fireEvent.keyDown(input(), { key: "ArrowDown" });
+      fireEvent.keyDown(input(), { key: "Enter" });
+      expect(option()).toHaveAttribute("aria-selected", "true");
+      fireEvent.keyDown(input(), { key: "Enter" });
+      expect(onChange).toHaveBeenLastCalledWith([]);
+      expect(option()).toHaveAttribute("aria-selected", "false");
+    });
+
+    it("should have no axe violations in multi box mode with a selected option", async () => {
+      const { container, getByRole } = renderDropdown({
+        boxMode: true,
+        multi: true,
+        searchable: true,
+        label: "People",
+        clearAriaLabel: "Clear",
+        options: flatOptions
+      });
+
+      fireEvent.keyDown(getByRole("combobox"), { key: "ArrowDown" });
+      fireEvent.keyDown(getByRole("combobox"), { key: "Enter" });
+
+      expect(await axe(container)).toHaveNoViolations();
+    });
+
     it("should render single select in box mode with input visible and menu always open", () => {
       const { getByRole, getByPlaceholderText, getByText } = renderDropdown({
         boxMode: true,

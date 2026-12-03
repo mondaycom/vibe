@@ -1,4 +1,4 @@
-import { useMemo, useCallback } from "react";
+import { useMemo, useCallback, useRef } from "react";
 import useDropdownFiltering from "./useDropdownFiltering";
 import { useMultipleSelection, useCombobox } from "downshift";
 import { type DropdownGroupOption } from "../Dropdown.types";
@@ -33,6 +33,9 @@ function useDropdownMultiCombobox<T extends BaseItemData<Record<string, unknown>
     currentSelectedItems
   );
   const flatOptions = useMemo(() => filteredOptions.flatMap(group => group.options), [filteredOptions]);
+  // The option downshift would still hold as its own selectedItem if we left it uncontrolled. Used to keep
+  // blur-driven selection a no-op when it lands on the option that was just toggled (see InputBlur below).
+  const lastSelectedItemRef = useRef<T | null>(null);
   const { getSelectedItemProps, getDropdownProps, addSelectedItem, removeSelectedItem } = useMultipleSelection<T>({
     selectedItems: currentSelectedItems,
     initialSelectedItems: defaultValue,
@@ -89,6 +92,9 @@ function useDropdownMultiCombobox<T extends BaseItemData<Record<string, unknown>
     itemToString: item => item?.label ?? "",
     itemToKey: item => (item?.value !== undefined ? String(item.value) : ""),
     isItemDisabled: item => Boolean(item.disabled),
+    // Selection lives in useMultipleSelection. Keeping downshift's selectedItem empty makes every Enter, Space
+    // or click a change, so re-toggling the option that was just toggled fires onSelectedItemChange.
+    selectedItem: null,
     isOpen: isMenuOpen,
     initialIsOpen: autoFocus,
     initialInputValue: inputValueProp ?? "",
@@ -132,6 +138,7 @@ function useDropdownMultiCombobox<T extends BaseItemData<Record<string, unknown>
         case useCombobox.stateChangeTypes.InputKeyDownEnter:
         case useCombobox.stateChangeTypes.ItemClick:
         case useCombobox.stateChangeTypes.FunctionSelectItem:
+          lastSelectedItemRef.current = changes.selectedItem ?? null;
           // Keep the menu open and clear the input to restore the placeholder.
           return {
             ...changes,
@@ -140,8 +147,21 @@ function useDropdownMultiCombobox<T extends BaseItemData<Record<string, unknown>
             highlightedIndex: (changes.selectedItem?.index as number) ?? 0
           };
         case useCombobox.stateChangeTypes.InputBlur:
+          // Blur selects the highlighted option, which stays pinned on the option just toggled. While
+          // selectedItem was uncontrolled that was a no-op (no change), so keep it one.
+          if (changes.selectedItem && changes.selectedItem === lastSelectedItemRef.current) {
+            return { ...changes, selectedItem: null, inputValue: null };
+          }
+          if (changes.selectedItem) lastSelectedItemRef.current = changes.selectedItem;
+          return { ...changes, inputValue: null };
         case useCombobox.stateChangeTypes.ControlledPropUpdatedSelectedItem:
           return { ...changes, inputValue: null };
+        case useCombobox.stateChangeTypes.InputKeyDownEscape:
+          if (!state.isOpen) lastSelectedItemRef.current = null;
+          return changes;
+        case useCombobox.stateChangeTypes.FunctionReset:
+          lastSelectedItemRef.current = null;
+          return changes;
         default:
           if (!changes.isOpen && state.isOpen) {
             return { ...changes, inputValue: null };
