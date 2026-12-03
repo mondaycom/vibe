@@ -77,3 +77,22 @@ export const WithLocale = {
 
   name: "With Locale"
 };
+
+export const WithDescriptiveSelectionLabels = {
+  render: () => {
+    const [date, setDate] = useState(new Date("2023-05-01"));
+
+    return (
+      <DialogContentContainer>
+        <DatePicker
+          id="descriptive-selection-labels-picker"
+          date={date}
+          onDateChange={setDate}
+          hasDescriptiveSelectionLabels
+        />
+      </DialogContentContainer>
+    );
+  },
+
+  name: "With Descriptive Selection Labels"
+};

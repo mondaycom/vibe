@@ -105,6 +105,79 @@ describe("DatePicker tests", () => {
     });
   });
 
+  describe("month and year dropdown accessible names", () => {
+    it("should name the dropdowns 'Month' and 'Year' by default", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17) });
+
+      expect(screen.getByRole("combobox", { name: "Month" })).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "Year" })).toBeInTheDocument();
+    });
+
+    it("should include the displayed month and year when hasDescriptiveSelectionLabels is set", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasDescriptiveSelectionLabels: true });
+
+      expect(screen.getByRole("combobox", { name: "Month, March 1992" })).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "Year, 1992" })).toBeInTheDocument();
+    });
+
+    it("should update the names after navigating with the Next and Previous buttons", () => {
+      renderDatePicker({ date: new Date(1992, 0, 17), hasDescriptiveSelectionLabels: true });
+
+      fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+      expect(screen.getByRole("combobox", { name: "Month, December 1991" })).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "Year, 1991" })).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+      expect(screen.getByRole("combobox", { name: "Month, February 1992" })).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "Year, 1992" })).toBeInTheDocument();
+    });
+
+    it("should update the names after selecting a month", async () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasDescriptiveSelectionLabels: true });
+
+      fireEvent.click(screen.getByRole("combobox", { name: "Month, March 1992" }));
+      fireEvent.click(await screen.findByRole("option", { name: "Apr" }));
+
+      expect(await screen.findByRole("combobox", { name: "Month, April 1992" })).toBeInTheDocument();
+    });
+
+    it("should update the names after selecting a year", async () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasDescriptiveSelectionLabels: true });
+
+      fireEvent.click(screen.getByRole("combobox", { name: "Year, 1992" }));
+      fireEvent.click(await screen.findByRole("option", { name: "1993" }));
+
+      expect(await screen.findByRole("combobox", { name: "Month, March 1993" })).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "Year, 1993" })).toBeInTheDocument();
+    });
+
+    it("should include the displayed month and year in range mode", () => {
+      renderDatePicker({
+        mode: "range",
+        date: new Date(1992, 2, 17),
+        endDate: new Date(1992, 2, 20),
+        hasDescriptiveSelectionLabels: true
+      });
+
+      expect(screen.getByRole("combobox", { name: "Month, March 1992" })).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "Year, 1992" })).toBeInTheDocument();
+    });
+
+    it("should localize the displayed month and keep custom selection labels as the prefix", () => {
+      renderDatePicker({
+        date: new Date(1992, 2, 17),
+        locale: ja,
+        monthSelectionAriaLabel: "月を選択",
+        yearSelectionAriaLabel: "年を選択",
+        hasDescriptiveSelectionLabels: true
+      });
+
+      expect(screen.getByRole("combobox", { name: "月を選択, 3月 1992" })).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: "年を選択, 1992" })).toBeInTheDocument();
+    });
+  });
+
   it("should support disabled days", () => {
     const date = new Date(1992, 2, 17);
     renderDatePicker({ date, isDateDisabled: d => d.getDate() === 18 });

@@ -52,6 +52,7 @@ const DatePicker: FC<DatePickerProps> = ({
   date,
   endDate,
   onDateChange,
+  hasDescriptiveSelectionLabels = false,
   firstDayOfWeek = 0,
   showWeekNumber,
   isDateDisabled,
@@ -111,6 +112,7 @@ const DatePicker: FC<DatePickerProps> = ({
       prevButtonAriaLabel,
       monthSelectionAriaLabel,
       yearSelectionAriaLabel,
+      hasDescriptiveSelectionLabels,
       dropdownsClassName,
       dialogContainerSelector
     }),
@@ -121,6 +123,7 @@ const DatePicker: FC<DatePickerProps> = ({
       setDisplayMonth,
       prevButtonAriaLabel,
       yearSelectionAriaLabel,
+      hasDescriptiveSelectionLabels,
       dropdownsClassName,
       dialogContainerSelector
     ]
