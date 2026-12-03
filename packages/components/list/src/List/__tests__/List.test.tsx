@@ -88,6 +88,16 @@ describe("List", () => {
       expect(getByRole("listbox")).toHaveAttribute("aria-activedescendant", "list-item-2");
     });
 
+    it("List aria-activedescendant points at the first item id on mount", () => {
+      const { getByRole } = render(
+        <List id="list">
+          <ListItem>1</ListItem>
+          <ListItem>2</ListItem>
+        </List>
+      );
+      expect(getByRole("listbox")).toHaveAttribute("aria-activedescendant", "list-item-0");
+    });
+
     it("List aria-activedescendant", () => {
       const { getByRole } = render(
         <List id="list">
