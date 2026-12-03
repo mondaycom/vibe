@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useCallback, useLayoutEffect, useRef } from "react";
 import { Flex } from "@vibe/layout";
 import MultiSelectedValues from "../MultiSelectedValues/MultiSelectedValues";
 import DropdownInput from "./DropdownInput";
@@ -32,11 +32,42 @@ const MultiSelectTrigger = () => {
 
   const showChips = selectedItems.length > 0;
   const overflowBadgeRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const removedFocusedElementRef = useRef<HTMLElement | null>(null);
+
+  // Selecting or removing an item re-parents the input (multiline renders it inside the last chip) or
+  // deletes the focused chip button, which drops focus to <body>. Move it back to the combobox.
+  const rememberFocusedElement = useCallback((element: HTMLElement) => {
+    removedFocusedElementRef.current = element;
+  }, []);
+
+  const removeOption = (item: BaseItemData) => {
+    const activeElement = document.activeElement;
+    if (activeElement instanceof HTMLElement && triggerRef.current?.contains(activeElement)) {
+      rememberFocusedElement(activeElement);
+    }
+    contextOnOptionRemove?.(item);
+  };
+
+  useLayoutEffect(() => {
+    const removedElement = removedFocusedElementRef.current;
+    if (!removedElement) return;
+    const activeElement = document.activeElement;
+    // Removal can span more than one commit; wait while the element is still mounted and focused.
+    if (removedElement.isConnected && activeElement === removedElement) return;
+    removedFocusedElementRef.current = null;
+    if (removedElement.isConnected || (activeElement && activeElement !== document.body)) return;
+    triggerRef.current?.querySelector<HTMLElement>('[role="combobox"]')?.focus();
+  });
+
+  const renderInput = (inputProps?: React.ComponentProps<typeof DropdownInput>) => (
+    <DropdownInput {...inputProps} onFocusedUnmount={rememberFocusedElement} />
+  );
 
   const renderTriggerContent = () => {
     if (interactiveChips && searchable && !readOnly) {
       if (selectedItems.length === 0) {
-        return <DropdownInput />;
+        return renderInput();
       }
       return (
         <div
@@ -56,8 +87,8 @@ const MultiSelectTrigger = () => {
             disabled={disabled}
             readOnly={readOnly}
             selectedItems={selectedItems}
-            onRemove={item => contextOnOptionRemove?.(item)}
-            renderInput={() => <DropdownInput inputSize="small" fullWidth />}
+            onRemove={removeOption}
+            renderInput={() => renderInput({ inputSize: "small", fullWidth: true })}
             getChipContainerProps={(item, index) => getSelectedItemProps?.({ selectedItem: item, index }) ?? {}}
             badgeRef={overflowBadgeRef}
             minVisibleCount={minVisibleCount}
@@ -75,10 +106,8 @@ const MultiSelectTrigger = () => {
               disabled={disabled}
               readOnly={readOnly}
               selectedItems={selectedItems}
-              onRemove={item => {
-                contextOnOptionRemove?.(item);
-              }}
-              renderInput={searchable ? () => <DropdownInput inputSize="small" fullWidth /> : undefined}
+              onRemove={removeOption}
+              renderInput={searchable ? () => renderInput({ inputSize: "small", fullWidth: true }) : undefined}
               minVisibleCount={minVisibleCount}
             />
           ) : (
@@ -88,15 +117,13 @@ const MultiSelectTrigger = () => {
                   <div className={styles.multilineChip}>
                     <DropdownChip
                       item={item}
-                      onDelete={() => {
-                        contextOnOptionRemove?.(item);
-                      }}
+                      onDelete={() => removeOption(item)}
                       readOnly={readOnly}
                       disabled={disabled}
                       className={styles.multilineChipRoot}
                     />
                   </div>
-                  {index === selectedItems.length - 1 && <DropdownInput inputSize="small" />}
+                  {index === selectedItems.length - 1 && renderInput({ inputSize: "small" })}
                 </Flex>
               ))}
             </Flex>
@@ -105,11 +132,11 @@ const MultiSelectTrigger = () => {
       );
     }
 
-    return <DropdownInput />;
+    return renderInput();
   };
 
   return (
-    <Flex justify="space-between" align="center">
+    <Flex ref={triggerRef} justify="space-between" align="center">
       <div
         className={cx(styles.triggerWrapper, getStyle(styles, size))}
         {...(!searchable

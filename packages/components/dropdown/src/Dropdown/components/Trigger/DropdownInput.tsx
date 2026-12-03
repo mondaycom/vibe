@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, type RefObject } from "react";
+import React, { useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import cx from "classnames";
 import { BaseInput } from "@vibe/base";
 import styles from "./Trigger.module.scss";
@@ -18,12 +18,14 @@ const DropdownInput = ({
   inputSize,
   fullWidth,
   onKeyDown: externalKeyDown,
-  inputRef: externalInputRef
+  inputRef: externalInputRef,
+  onFocusedUnmount
 }: {
   inputSize?: "small" | "medium" | "large";
   fullWidth?: boolean;
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
   inputRef?: RefObject<HTMLInputElement>;
+  onFocusedUnmount?: (input: HTMLInputElement) => void;
 }) => {
   const {
     inputValue,
@@ -51,11 +53,23 @@ const DropdownInput = ({
   const selectedValueText = useMemo(() => (multi ? getSelectedValueText(selectedItems) : ""), [multi, selectedItems]);
 
   const inputRef = externalInputRef ?? internalRef;
+
+  // Layout cleanup runs before React detaches the node, so it can still see that the input held focus.
+  const onFocusedUnmountRef = useRef(onFocusedUnmount);
+  onFocusedUnmountRef.current = onFocusedUnmount;
+  useLayoutEffect(() => {
+    const input = inputRef.current;
+    return () => {
+      if (input && input === document.activeElement) {
+        onFocusedUnmountRef.current?.(input);
+      }
+    };
+  }, [inputRef]);
   const hasSelection = multi ? selectedItems.length > 0 : !!selectedItem;
   // interactiveChips: suppress Backspace/Arrow chip-navigation only while the input has text (so those
   // keys edit the text); when the input is empty they reach the chips. Default multi gates it on isOpen.
   const preventKeyAction = interactiveChips ? !!(inputValue && inputValue.length > 0) : isOpen;
-  const multipleSelectionDropdownProps = getDropdownProps ? getDropdownProps({ preventKeyAction }) : {};
+  const multipleSelectionDropdownProps = getDropdownProps ? getDropdownProps({ preventKeyAction, ref: inputRef }) : {};
 
   // Id for the visually hidden element that announces the current selection (multi-select chips only;
   // single-select keeps the value inside the input). Derived from the downshift-generated label id so

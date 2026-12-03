@@ -970,6 +970,87 @@ describe("DropdownNew", () => {
       expect(getByRole("button", { name: "Remove Option 1" })).toBeInTheDocument();
     });
 
+    describe("focus retention", () => {
+      function openFocused(getByRole: (role: string) => HTMLElement) {
+        const input = getByRole("combobox");
+        input.focus();
+        fireEvent.click(input);
+        return within(getByRole("listbox"));
+      }
+
+      it.each([
+        ["multiline", { multiline: true }],
+        ["single line", {}],
+        ["interactiveChips", { interactiveChips: true }]
+      ])("should keep focus on the combobox across selections (%s)", (_, props) => {
+        const { getByRole } = renderDropdown({ multi: true, ...props });
+        const listbox = openFocused(getByRole);
+
+        fireEvent.click(listbox.getByText("Option 1"));
+        expect(getByRole("button", { name: "Remove Option 1" })).toBeInTheDocument();
+        expect(document.activeElement).toBe(getByRole("combobox"));
+
+        fireEvent.click(listbox.getByText("Option 3"));
+        expect(document.activeElement).toBe(getByRole("combobox"));
+        expect(document.activeElement).not.toBe(document.body);
+      });
+
+      it("should keep focus on the combobox when selecting with Enter (multiline)", () => {
+        const { getByRole, getAllByRole } = renderDropdown({ multi: true, multiline: true });
+        openFocused(getByRole);
+
+        fireEvent.keyDown(getByRole("combobox"), { key: "ArrowDown" });
+        fireEvent.keyDown(getByRole("combobox"), { key: "Enter" });
+        fireEvent.keyDown(getByRole("combobox"), { key: "ArrowDown" });
+        fireEvent.keyDown(getByRole("combobox"), { key: "Enter" });
+
+        expect(getAllByRole("button", { name: /^Remove / })).toHaveLength(2);
+        expect(document.activeElement).toBe(getByRole("combobox"));
+      });
+
+      it("should keep focus on the combobox when deselecting every chip from the menu (multiline)", () => {
+        const { getByRole, queryByRole } = renderDropdown({ multi: true, multiline: true });
+        const listbox = openFocused(getByRole);
+
+        fireEvent.click(listbox.getByText("Option 1"));
+        fireEvent.click(listbox.getByText("Option 3"));
+        fireEvent.click(listbox.getByText("Option 1"));
+        fireEvent.click(listbox.getByText("Option 3"));
+
+        expect(queryByRole("button", { name: /^Remove / })).not.toBeInTheDocument();
+        expect(document.activeElement).toBe(getByRole("combobox"));
+      });
+
+      it.each([
+        ["multiline", { multiline: true }],
+        ["single line", {}]
+      ])("should move focus to the combobox when a focused chip remove button is activated (%s)", (_, props) => {
+        const { getByRole, queryByRole } = renderDropdown({ multi: true, ...props });
+        const listbox = openFocused(getByRole);
+        fireEvent.click(listbox.getByText("Option 1"));
+        fireEvent.click(listbox.getByText("Option 3"));
+
+        const removeButton = getByRole("button", { name: "Remove Option 1" });
+        removeButton.focus();
+        fireEvent.click(removeButton);
+
+        expect(queryByRole("button", { name: "Remove Option 1" })).not.toBeInTheDocument();
+        expect(document.activeElement).toBe(getByRole("combobox"));
+      });
+
+      it("should not move focus into the dropdown when it did not hold focus", () => {
+        const { getByRole } = renderDropdown({ multi: true, multiline: true });
+        fireEvent.click(getByRole("combobox"));
+        fireEvent.click(within(getByRole("listbox")).getByText("Option 1"));
+        fireEvent.click(within(getByRole("listbox")).getByText("Option 3"));
+        (document.activeElement as HTMLElement)?.blur();
+
+        fireEvent.click(getByRole("button", { name: "Remove Option 1" }));
+
+        expect(document.activeElement).toBe(document.body);
+      });
+    });
+
     describe("interactiveChips", () => {
       it("should keep the input clear rather than stuffing the selection into its value", () => {
         const { getByRole } = renderDropdown({ multi: true, interactiveChips: true });
