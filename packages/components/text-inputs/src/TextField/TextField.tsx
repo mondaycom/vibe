@@ -402,7 +402,7 @@ const TextField = forwardRef(
               onKeyDown={onKeyDown}
               onWheel={onWheel}
               maxLength={typeof maxLength === "number" && !allowExceedingMaxLength ? maxLength : undefined}
-              role={searchResultsContainerId && "combobox"} // For voice reader
+              role={searchResultsContainerId ? "combobox" : undefined} // For voice reader
               aria-label={inputAriaLabel || placeholder}
               aria-invalid={(validation && validation.status === "error") || showRequiredError}
               aria-owns={searchResultsContainerId || undefined}

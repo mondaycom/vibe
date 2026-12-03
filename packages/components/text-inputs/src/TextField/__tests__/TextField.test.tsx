@@ -395,6 +395,22 @@ describe("TextField Tests", () => {
     });
   });
 
+  describe("input role", () => {
+    it("should not render an empty role attribute on the input when there is no search results container", () => {
+      const { container } = render(<TextField id="no-role" />);
+
+      expect(container.querySelector("#no-role").hasAttribute("role")).toBe(false);
+    });
+
+    it("should render the combobox role on the input when a search results container is given", () => {
+      const { container } = render(<TextField id="with-role" searchResultsContainerId="results" />);
+      const input = container.querySelector("#with-role");
+
+      expect(input.getAttribute("role")).toBe("combobox");
+      expect(input.getAttribute("aria-owns")).toBe("results");
+    });
+  });
+
   describe("controlled", () => {
     it("should call onChange with the new value when controlled is true", () => {
       const handleChange = vi.fn();
