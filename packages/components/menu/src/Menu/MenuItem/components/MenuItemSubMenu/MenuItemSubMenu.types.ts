@@ -3,7 +3,8 @@ import { type CloseMenuOption, type MenuChild } from "../../../Menu/MenuConstant
 import { type SubmenuPosition } from "../../MenuItem.types";
 import { type MenuItemProps } from "../../MenuItem";
 
-export interface MenuItemSubMenuProps extends Pick<MenuItemProps, "autoAdjustOnSubMenuContentResize"> {
+export interface MenuItemSubMenuProps
+  extends Pick<MenuItemProps, "autoAdjustOnSubMenuContentResize" | "shouldPortalSubMenu"> {
   /**
    * Reference to the anchor element that the submenu is related to.
    * This is used to position the submenu correctly relative to the parent menu item.

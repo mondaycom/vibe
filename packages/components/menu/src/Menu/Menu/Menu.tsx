@@ -21,7 +21,7 @@ import { useAdjacentSelectableMenuIndex } from "./hooks/useAdjacentSelectableMen
 import { useFocusWithin } from "../hooks/useFocusWithin";
 import { useFocusOnMount } from "./hooks/useFocusOnMount";
 import { useMenuId } from "./hooks/useMenuId";
-import { type CloseMenuOption, type MenuChild } from "./MenuConstants";
+import { type CloseMenuOption, type MenuChild, PORTALED_SUB_MENU_SELECTOR } from "./MenuConstants";
 import { generateMenuItemId } from "./utils/utils";
 import styles from "./Menu.module.scss";
 
@@ -163,7 +163,7 @@ const Menu = forwardRef(
       onClose
     });
 
-    useClickOutside({ ref, callback: () => onCloseMenu() });
+    useClickOutside({ ref, callback: () => onCloseMenu(), ignoreClasses: [PORTALED_SUB_MENU_SELECTOR] });
     useCloseMenuOnKeyEvent({ hasOpenSubMenu, onCloseMenu, ref, onClose, isSubMenu, useDocumentEventListeners });
 
     const { getNextSelectableIndex, getPreviousSelectableIndex } = useAdjacentSelectableMenuIndex({
@@ -214,7 +214,10 @@ const Menu = forwardRef(
     }, [ref, focusOnMount, useDocumentEventListeners]);
 
     const { focusWithinProps } = useFocusWithin({
-      onBlurWithin: () => {
+      onBlurWithin: event => {
+        // A portaled submenu is not a DOM descendant of this menu, so focus entering it reads as
+        // focus leaving the menu altogether and would close the menu that owns the submenu.
+        if ((event.relatedTarget as Element | null)?.closest?.(PORTALED_SUB_MENU_SELECTOR)) return;
         onCloseMenu && onCloseMenu();
       }
     });

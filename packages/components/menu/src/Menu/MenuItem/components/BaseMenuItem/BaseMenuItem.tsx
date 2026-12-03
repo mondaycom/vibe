@@ -39,7 +39,8 @@ const BaseMenuItem = forwardRef(
       splitMenuItem = false,
       children,
       submenuPosition = "right",
-      autoAdjustOnSubMenuContentResize
+      autoAdjustOnSubMenuContentResize,
+      shouldPortalSubMenu
     }: BaseMenuItemProps,
     ref: React.ForwardedRef<HTMLElement>
   ) => {
@@ -155,6 +156,7 @@ const BaseMenuItem = forwardRef(
               autoFocusOnMount={!useDocumentEventListeners}
               submenuPosition={submenuPosition}
               autoAdjustOnSubMenuContentResize={autoAdjustOnSubMenuContentResize}
+              shouldPortalSubMenu={shouldPortalSubMenu}
             >
               {subMenu}
             </MenuItemSubMenu>

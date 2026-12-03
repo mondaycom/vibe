@@ -1,6 +1,6 @@
 import { vi, describe, it, expect, beforeEach } from "vitest";
 import React from "react";
-import { render, fireEvent } from "@testing-library/react";
+import { render, fireEvent, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { autoUpdate } from "@floating-ui/react-dom";
 import MenuItemSubMenu from "../MenuItemSubMenu";
@@ -61,6 +61,37 @@ describe("MenuItemSubMenu", () => {
 
     fireEvent.click(getByTestId("close-button"));
     expect(onCloseMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("should render inline and positioned absolutely by default", () => {
+    const mockAnchor = document.createElement("div");
+    const { container } = render(
+      <MenuItemSubMenu anchorRef={{ current: mockAnchor }} open>
+        <MockMenuChild />
+      </MenuItemSubMenu>
+    );
+
+    const subMenu = container.firstChild as HTMLElement;
+    expect(subMenu).toHaveStyle("position: absolute");
+    expect(subMenu).not.toHaveAttribute("data-vibe-portaled-submenu");
+    expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeNull();
+  });
+
+  it("should portal to document.body and position fixed when shouldPortalSubMenu is true", () => {
+    const mockAnchor = document.createElement("div");
+    const { container } = render(
+      <MenuItemSubMenu anchorRef={{ current: mockAnchor }} open shouldPortalSubMenu>
+        <MockMenuChild />
+      </MenuItemSubMenu>
+    );
+
+    expect(container).toBeEmptyDOMElement();
+
+    const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
+    expect(subMenu).toBeInTheDocument();
+    expect(subMenu).toHaveStyle("position: fixed");
+    expect(container.contains(subMenu)).toBe(false);
+    expect(within(subMenu as HTMLElement).getByText("Items")).toBeInTheDocument();
   });
 
   it("should not crash if children are not valid menu items", () => {

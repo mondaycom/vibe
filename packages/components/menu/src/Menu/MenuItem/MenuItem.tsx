@@ -166,6 +166,22 @@ export interface MenuItemProps extends VibeComponentProps {
    * If true, automatically repositions the submenu when its content changes.
    */
   autoAdjustOnSubMenuContentResize?: boolean;
+  /**
+   * If true, the submenu is rendered in a portal on `document.body` and positioned with the `fixed`
+   * strategy instead of being rendered inline inside the menu item.
+   *
+   * Accessibility: an inline, absolutely positioned submenu is clipped by any ancestor that scrolls
+   * or hides its overflow, which makes the submenu's content unreachable once the menu itself is
+   * height-constrained — the constraint required to keep a tall menu usable at 200%/400% zoom
+   * (WCAG 2.1 AA 1.4.4 Resize Text, 1.4.10 Reflow). Portaling lifts the submenu out of that
+   * clipping ancestor so both can hold at once.
+   *
+   * Defaults to `false`, which keeps the existing inline rendering. Opting in moves the submenu
+   * outside the menu's DOM subtree, so styling that targets it through a menu-scoped selector, and
+   * stacking that relies on the menu's own stacking context, need to be re-checked; the portaled
+   * root carries a `data-vibe-portaled-submenu` attribute to style against.
+   */
+  shouldPortalSubMenu?: boolean;
 }
 
 export interface MenuItemTitleComponentProps extends Omit<MenuItemProps, "title"> {

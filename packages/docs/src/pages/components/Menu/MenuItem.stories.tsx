@@ -111,6 +111,30 @@ export const SubMenu: Story = {
   name: "Sub menu"
 };
 
+export const PortaledSubMenu: Story = {
+  render: () => (
+    <div style={{ width: 260, height: 160, overflow: "auto", border: "1px solid var(--ui-border-color)" }}>
+      <Menu>
+        <MenuItem title="Inline submenu — clipped by the scroll container">
+          <Menu tabIndex={0} id="inline-sub-menu">
+            <MenuItem title="Sub menu item 1" />
+            <MenuItem title="Sub menu item 2" />
+            <MenuItem title="Sub menu item 3" />
+          </Menu>
+        </MenuItem>
+        <MenuItem title="Portaled submenu — escapes the scroll container" shouldPortalSubMenu>
+          <Menu tabIndex={0} id="portaled-sub-menu">
+            <MenuItem title="Sub menu item 1" />
+            <MenuItem title="Sub menu item 2" />
+            <MenuItem title="Sub menu item 3" />
+          </Menu>
+        </MenuItem>
+      </Menu>
+    </div>
+  ),
+  name: "Portaled sub menu"
+};
+
 export const Overflow: Story = {
   render: () => (
     <Menu>

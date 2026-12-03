@@ -133,6 +133,84 @@ describe("<MenuItem />", () => {
     expect(labelTextElement).toHaveClass("kindLine");
   });
 
+  describe("shouldPortalSubMenu", () => {
+    const renderMenuWithSubMenu = (shouldPortalSubMenu?: boolean) => {
+      const onClose = vi.fn();
+      const { container } = render(
+        <Menu onClose={onClose}>
+          <MenuItem title="Main Item" isParentMenuVisible hasOpenSubMenu shouldPortalSubMenu={shouldPortalSubMenu}>
+            <Menu tabIndex={0}>
+              <MenuItem title="Sub Item" />
+            </Menu>
+          </MenuItem>
+        </Menu>
+      );
+      return { container, onClose, menuElement: container.querySelector('[role="menu"]') };
+    };
+
+    it("should keep the submenu inside the menu by default", async () => {
+      const { container } = renderMenuWithSubMenu();
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(container.querySelector("[data-popper-placement]")).toBeInTheDocument());
+      expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeNull();
+    });
+
+    it("should move the submenu out of the menu subtree when opted in", async () => {
+      const { container, menuElement } = renderMenuWithSubMenu(true);
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeInTheDocument());
+      const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
+      // The point of the fix: the submenu is no longer inside an ancestor that can clip it.
+      expect(menuElement.contains(subMenu)).toBe(false);
+      expect(container.querySelector("[data-popper-placement]")).toBeNull();
+    });
+
+    it("should not close the owning menu when focus moves into a portaled submenu", async () => {
+      const { container, onClose, menuElement } = renderMenuWithSubMenu(true);
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeInTheDocument());
+      const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
+
+      await act(async () => {
+        fireEvent.focus(menuItemElement);
+        fireEvent.blur(menuElement, { relatedTarget: subMenu });
+      });
+
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it("should still close the owning menu when focus moves outside it entirely", async () => {
+      const outside = document.createElement("button");
+      document.body.appendChild(outside);
+
+      try {
+        const { container, onClose, menuElement } = renderMenuWithSubMenu(true);
+        const menuItemElement = container.querySelector('[role="menuitem"]');
+
+        await act(async () => {
+          fireEvent.focus(menuItemElement);
+          fireEvent.blur(menuElement, { relatedTarget: outside });
+        });
+
+        expect(onClose).toHaveBeenCalled();
+      } finally {
+        outside.remove();
+      }
+    });
+  });
+
   describe.skip("click", () => {
     it("should call the callback on click", async () => {
       const onClick = vi.fn();

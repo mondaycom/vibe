@@ -1,9 +1,10 @@
 import React, { useMemo, useRef } from "react";
+import { createPortal } from "react-dom";
 import { DialogContentContainer } from "@vibe/dialog";
 import { useFloating, flip, shift, autoUpdate, type Placement } from "@floating-ui/react-dom";
-import { type MenuChild } from "../../../Menu/MenuConstants";
+import { type MenuChild, PORTALED_SUB_MENU_ATTRIBUTE } from "../../../Menu/MenuConstants";
 import { type MenuItemSubMenuProps } from "./MenuItemSubMenu.types";
-import { useIsomorphicLayoutEffect } from "@vibe/shared";
+import { useIsomorphicLayoutEffect, isClient } from "@vibe/shared";
 
 const DEFAULT_FALLBACK_PLACEMENTS: Placement[] = ["right-end", "left-start", "left-end"];
 
@@ -14,9 +15,11 @@ const MenuItemSubMenu = ({
   onClose,
   children,
   submenuPosition,
-  autoAdjustOnSubMenuContentResize
+  autoAdjustOnSubMenuContentResize,
+  shouldPortalSubMenu = false
 }: MenuItemSubMenuProps) => {
   const childRef = useRef<HTMLDivElement>(null);
+  const shouldPortal = shouldPortalSubMenu && isClient();
 
   useIsomorphicLayoutEffect(() => {
     if (!autoFocusOnMount || !open || !childRef?.current) {
@@ -38,6 +41,7 @@ const MenuItemSubMenu = ({
     placement: actualPlacement
   } = useFloating({
     placement,
+    strategy: shouldPortal ? "fixed" : "absolute",
     middleware: [flip({ fallbackPlacements: DEFAULT_FALLBACK_PLACEMENTS }), shift()],
     open,
     elements: {
@@ -58,11 +62,12 @@ const MenuItemSubMenu = ({
     return null;
   }
 
-  return (
+  const floatingSubMenu = (
     <div
       style={{ ...floatingStyles, visibility: open ? "visible" : "hidden" }}
       ref={refs.setFloating}
       data-popper-placement={actualPlacement}
+      {...(shouldPortal ? { [PORTALED_SUB_MENU_ATTRIBUTE]: "" } : undefined)}
     >
       {subMenu && open && (
         <DialogContentContainer>
@@ -78,6 +83,8 @@ const MenuItemSubMenu = ({
       )}
     </div>
   );
+
+  return shouldPortal ? createPortal(floatingSubMenu, document.body) : floatingSubMenu;
 };
 
 export default MenuItemSubMenu;
