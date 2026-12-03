@@ -57,6 +57,12 @@ import { BreadcrumbsBar } from "@vibe/core";
     <>
       Use the <code>isCurrent</code> prop on BreadcrumbItem to mark the current page. This ensures screen readers
       understand the user's current location in the navigation hierarchy.
+    </>,
+    <>
+      Set <code>separatorPlacement="list-item"</code> to wrap the decorative separator chevron in its own{" "}
+      <code>aria-hidden</code> list item. An ordered list permits only list items as children, so this is what lets
+      assistive technology expose the breadcrumb list relationship and keeps the announced item count equal to the
+      number of visible breadcrumbs.
     </>
   ]}
 />
@@ -75,6 +81,10 @@ import { BreadcrumbsBar } from "@vibe/core";
 ### With Breadcrumb Menu
 
 <Canvas of={BreadcrumbsBarStories.WithBreadcrumbMenu} />
+
+### With separators as list items
+
+<Canvas of={BreadcrumbsBarStories.WithSeparatorsAsListItems} />
 
 ## Do’s and Don’ts
 

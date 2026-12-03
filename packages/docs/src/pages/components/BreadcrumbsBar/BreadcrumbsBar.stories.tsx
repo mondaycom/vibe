@@ -165,3 +165,22 @@ export const WithBreadcrumbMenu = {
     </BreadcrumbsBar>
   )
 };
+
+export const WithSeparatorsAsListItems = {
+  render: () => (
+    <BreadcrumbsBar type="navigation" separatorPlacement="list-item">
+      <BreadcrumbItem text="Workspace" icon={Workspace} />
+      <BreadcrumbItem text="Folder" icon={Folder} />
+      <BreadcrumbItem text="Board" icon={Board} isCurrent />
+    </BreadcrumbsBar>
+  ),
+  parameters: {
+    docs: {
+      liveEdit: {
+        scope: { Workspace, Folder }
+      }
+    }
+  },
+
+  name: "With separators as list items"
+};
