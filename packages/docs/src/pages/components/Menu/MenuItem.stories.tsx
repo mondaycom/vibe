@@ -111,6 +111,16 @@ export const SubMenu: Story = {
   name: "Sub menu"
 };
 
+export const OpensDialog: Story = {
+  render: () => (
+    <Menu>
+      <MenuItem title="Change icon" aria-haspopup="dialog" onClick={() => alert("opens a dialog")} />
+      <MenuItem title="Rename" />
+    </Menu>
+  ),
+  name: "Opens a dialog"
+};
+
 export const Overflow: Story = {
   render: () => (
     <Menu>

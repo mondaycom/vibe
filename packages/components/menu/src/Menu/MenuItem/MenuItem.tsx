@@ -159,6 +159,13 @@ export interface MenuItemProps extends VibeComponentProps {
    */
   "aria-label"?: AriaAttributes["aria-label"];
   /**
+   * The type of popup the menu item opens, for assistive technologies.
+   * Defaults to `true` (a menu) when a `Menu` submenu is passed as children, and is omitted otherwise.
+   * Set to `"dialog"` (or another popup type) when the item opens something other than a menu,
+   * or to `false` to suppress it.
+   */
+  "aria-haspopup"?: AriaAttributes["aria-haspopup"];
+  /**
    * The position of a submenu relative to the menu item.
    */
   submenuPosition?: SubmenuPosition;
