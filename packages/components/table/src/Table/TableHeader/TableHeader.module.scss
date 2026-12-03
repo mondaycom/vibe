@@ -12,6 +12,22 @@
     background-color: inherit;
   }
 
+  &.hasHeaderRow {
+    display: block;
+  }
+
+  .headerRow {
+    display: grid;
+    grid-template-columns: var(--table-grid-template-columns);
+    min-width: 100%;
+    width: fit-content;
+    background-color: inherit;
+
+    > [role="columnheader"] {
+      background-color: inherit;
+    }
+  }
+
   &.virtualized {
     overflow: auto;
     width: auto;

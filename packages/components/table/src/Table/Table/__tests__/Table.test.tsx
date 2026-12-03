@@ -250,6 +250,47 @@ describe("Table", () => {
       ]);
     });
 
+    it("Should wrap header cells in a row when hasHeaderRow is set", () => {
+      const { baseElement } = render(
+        <Table {...tableBoilerplate}>
+          <TableHeader hasHeaderRow>
+            <TableHeaderCell title="Title" sortState="asc" />
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Table Cell</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+
+      expect(traverse(baseElement)).toMatchObject([
+        {
+          role: "table",
+          children: [
+            { role: "rowgroup", children: [{ role: "row", children: [{ role: "columnheader" }] }] },
+            { role: "rowgroup", children: [{ role: "row", children: [{ role: "cell" }] }] }
+          ]
+        }
+      ]);
+    });
+
+    it("Should keep id, className and test id on the rowgroup when hasHeaderRow is set", () => {
+      const { getAllByRole } = render(
+        <Table {...tableBoilerplate}>
+          <TableHeader hasHeaderRow id="header" className="custom" data-testid="header-test">
+            <TableHeaderCell title="Title" />
+          </TableHeader>
+        </Table>
+      );
+
+      const headerRowgroup = getAllByRole("rowgroup")[0];
+      expect(headerRowgroup).toHaveAttribute("id", "header");
+      expect(headerRowgroup).toHaveClass("custom");
+      expect(headerRowgroup).toHaveAttribute("data-testid", "header-test");
+      expect(headerRowgroup.firstElementChild).toHaveAttribute("role", "row");
+    });
+
     describe.each([
       ["asc", "ascending"],
       ["desc", "descending"],

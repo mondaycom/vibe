@@ -713,3 +713,57 @@ export const HighlightedRow = {
   },
   name: "Highlighted row"
 };
+
+export const AccessibleHeaderRow = {
+  render: () => {
+    const Row = (data: (typeof virtualizedScrollTableData)[number]) => {
+      return (
+        <TableRow>
+          {virtualizedScrollTableColumns.map(column => {
+            return (
+              <TableCell sticky={column.id === "id"} key={column.id}>
+                {data[column.id as keyof typeof data]}
+              </TableCell>
+            );
+          })}
+        </TableRow>
+      );
+    };
+
+    const Header = React.useCallback((columns: TableColumn[]) => {
+      return (
+        <TableHeader hasHeaderRow>
+          {columns.map((cell, index) => (
+            <TableHeaderCell sticky={index === 0} key={index} {...cell} />
+          ))}
+        </TableHeader>
+      );
+    }, []);
+
+    return (
+      <Table
+        errorState={<h1 style={{ textAlign: "center" }}>Error State</h1>}
+        emptyState={<h1 style={{ textAlign: "center" }}>Empty State</h1>}
+        columns={virtualizedScrollTableColumns}
+        style={{
+          height: 250
+        }}
+      >
+        <TableVirtualizedBody
+          rowRenderer={Row}
+          items={virtualizedScrollTableData}
+          columns={virtualizedScrollTableColumns}
+          headerRenderer={Header}
+        />
+      </Table>
+    );
+  },
+  parameters: {
+    docs: {
+      liveEdit: {
+        scope: { virtualizedScrollTableColumns, virtualizedScrollTableData }
+      }
+    }
+  },
+  name: "Accessible header row"
+};
