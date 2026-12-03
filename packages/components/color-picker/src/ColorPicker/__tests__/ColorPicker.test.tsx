@@ -6,6 +6,7 @@ import { difference as _difference } from "es-toolkit";
 import ColorPicker from "../ColorPicker";
 import { contentColors } from "@vibe/shared";
 import ColorPickerColorsGrid from "../components/ColorPickerContent/ColorPickerColorsGrid";
+import ColorPickerContent from "../components/ColorPickerContent/ColorPickerContent";
 
 const formatColorName = (color: string) => color.replace(/-|_/g, " ").replace(/(?:^|\s)\S/g, a => a.toUpperCase());
 
@@ -165,5 +166,54 @@ describe("ColorPicker", () => {
 
     expect(contentByName).toBeNull();
     expect(expected).toBeTruthy();
+  });
+});
+
+describe("ColorPicker accessibility", () => {
+  it("should not name the listbox or mark it multi-selectable by default", () => {
+    render(<ColorPicker />);
+    const listbox = screen.getByRole("listbox");
+    expect(listbox).not.toHaveAttribute("aria-label");
+    expect(listbox).not.toHaveAttribute("aria-labelledby");
+    expect(listbox).not.toHaveAttribute("aria-multiselectable");
+  });
+
+  it("should name the listbox with aria-label", () => {
+    render(<ColorPicker aria-label="Workspace icon color" />);
+    expect(screen.getByRole("listbox", { name: "Workspace icon color" })).toBeInTheDocument();
+  });
+
+  it("should name the listbox with aria-labelledby", () => {
+    render(
+      <>
+        <span id="color-picker-label">Board color</span>
+        <ColorPicker aria-labelledby="color-picker-label" />
+      </>
+    );
+    expect(screen.getByRole("listbox", { name: "Board color" })).toBeInTheDocument();
+  });
+
+  it("should name the listbox when ColorPickerContent is used directly", () => {
+    render(<ColorPickerContent value="" onValueChange={vi.fn()} colorsList={[]} aria-label="Icon color" />);
+    expect(screen.getByRole("listbox", { name: "Icon color" })).toBeInTheDocument();
+  });
+
+  it("should mark the listbox as multi-selectable when isMultiselect is set", () => {
+    render(<ColorPicker isMultiselect />);
+    expect(screen.getByRole("listbox")).toHaveAttribute("aria-multiselectable", "true");
+  });
+
+  it("should give each option the color name as its accessible name", () => {
+    render(<ColorPicker />);
+    contentColors.forEach(color =>
+      expect(screen.getByRole("option", { name: formatColorName(color) })).toBeInTheDocument()
+    );
+  });
+
+  it("should not pass literal strings as IDREFs to the dialog container", () => {
+    render(<ColorPicker />);
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.getAttribute("aria-labelledby") || null).toBeNull();
+    expect(dialog.getAttribute("aria-describedby") || null).toBeNull();
   });
 });

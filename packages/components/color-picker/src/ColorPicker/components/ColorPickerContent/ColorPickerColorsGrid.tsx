@@ -97,6 +97,18 @@ export interface ColorPickerColorsGridProps extends VibeComponentProps {
    * If true, displays a tooltip with the color name.
    */
   showColorNameTooltip?: boolean;
+  /**
+   * If true, the colors list is exposed as a multi-selectable listbox.
+   */
+  isMultiselect?: boolean;
+  /**
+   * The accessible name of the colors list.
+   */
+  "aria-label"?: string;
+  /**
+   * The ID of the element that labels the colors list.
+   */
+  "aria-labelledby"?: string;
 }
 
 const ColorPickerColorsGrid = forwardRef(
@@ -115,6 +127,9 @@ const ColorPickerColorsGrid = forwardRef(
       tooltipContentByColor,
       colorShape,
       showColorNameTooltip: showColorNameTooltip,
+      isMultiselect,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledby,
       id,
       "data-testid": dataTestId
     }: ColorPickerColorsGridProps,
@@ -144,6 +159,9 @@ const ColorPickerColorsGrid = forwardRef(
         id={id}
         data-testid={dataTestId}
         role="listbox"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-multiselectable={isMultiselect || undefined}
         aria-activedescendant={activeDescendantId}
       >
         {colorsToRender.map((color, index) => {

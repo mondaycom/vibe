@@ -97,6 +97,14 @@ export interface ColorPickerContentProps extends VibeComponentProps {
    * When "tooltipContentByColor" is supplied, it will override the color name tooltip.
    */
   showColorNameTooltip?: boolean;
+  /**
+   * The accessible name of the colors list, announced by screen readers.
+   */
+  "aria-label"?: string;
+  /**
+   * The ID of the element that labels the colors list.
+   */
+  "aria-labelledby"?: string;
 }
 
 const ColorPickerContent = forwardRef(
@@ -121,6 +129,8 @@ const ColorPickerContent = forwardRef(
       colorShape = "square",
       forceUseRawColorList,
       showColorNameTooltip,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledby,
       id,
       "data-testid": dataTestId
     }: ColorPickerContentProps,
@@ -184,6 +194,9 @@ const ColorPickerContent = forwardRef(
             tooltipContentByColor={tooltipContentByColor}
             colorShape={colorShape}
             showColorNameTooltip={showColorNameTooltip}
+            isMultiselect={isMultiselect}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledby}
             id={id}
             data-testid={dataTestId}
           />

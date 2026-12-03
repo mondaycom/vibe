@@ -96,6 +96,14 @@ export interface ColorPickerProps extends VibeComponentProps {
    *
    */
   showColorNameTooltip?: boolean;
+  /**
+   * The accessible name of the colors list, announced by screen readers.
+   */
+  "aria-label"?: string;
+  /**
+   * The ID of the element that labels the colors list.
+   */
+  "aria-labelledby"?: string;
 }
 
 const ColorPicker = forwardRef(
@@ -119,6 +127,8 @@ const ColorPicker = forwardRef(
       colorShape = "square",
       forceUseRawColorList,
       showColorNameTooltip,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledby,
       id,
       "data-testid": dataTestId
     }: ColorPickerProps,
@@ -135,8 +145,6 @@ const ColorPicker = forwardRef(
       <DialogContentContainer
         ref={mergedRef}
         className={cx(styles.colorPicker, styles.colorPickerDialogContent, className)}
-        aria-labelledby="Color Picker Dialog"
-        aria-describedby="Pick color"
         style={{ width }}
         data-vibe={ComponentVibeId.COLOR_PICKER}
       >
@@ -158,6 +166,8 @@ const ColorPicker = forwardRef(
           colorShape={colorShape}
           forceUseRawColorList={forceUseRawColorList}
           showColorNameTooltip={showColorNameTooltip}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
           id={id}
           data-testid={dataTestId || getTestId(ComponentDefaultTestId.COLOR_PICKER, id)}
         />
