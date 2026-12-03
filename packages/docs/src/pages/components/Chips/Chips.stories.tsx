@@ -47,6 +47,11 @@ export const ChipsWithReadOnlyState = {
   name: "Chips with read only state"
 };
 
+export const ReadOnlyWithoutWrapperAriaLabel = {
+  render: () => <Chips id="readonly-chip-no-wrapper-label" label="Talyah Aviran" readOnly shouldOmitWrapperAriaLabel />,
+  name: "Read only chip without a wrapper aria-label"
+};
+
 export const ChipsWithIcons = {
   render: () => (
     <Flex gap="medium">

@@ -114,6 +114,13 @@ export interface ChipsProps extends VibeComponentProps {
    */
   "aria-haspopup"?: boolean;
   /**
+   * If true, a chip without `onClick` or `onMouseDown` does not put `aria-label` on its root element.
+   * That root has no role, so ARIA prohibits naming it, and by default the name repeats the visible `label`.
+   * The visible `label` stays the chip's accessible text (WCAG 4.1.2 Name, Role, Value).
+   * Clickable chips are unaffected and keep `aria-label` on their `role="button"` root.
+   */
+  shouldOmitWrapperAriaLabel?: boolean;
+  /**
    * If true, displays a border around the chip.
    */
   showBorder?: boolean;
@@ -154,6 +161,7 @@ const Chips = forwardRef(
       noAnimation = true,
       "aria-label": ariaLabel,
       "aria-haspopup": ariaHasPopup = false,
+      shouldOmitWrapperAriaLabel = false,
       "data-testid": dataTestId,
       leftAvatarType = "img",
       rightAvatarType = "img",
@@ -251,7 +259,7 @@ const Chips = forwardRef(
         }
       : {
           className: overrideClassName,
-          "aria-label": overrideAriaLabel,
+          "aria-label": shouldOmitWrapperAriaLabel ? undefined : overrideAriaLabel,
           style: backgroundColorStyle,
           ref: mergedRef,
           onClick: onClickCallback,
