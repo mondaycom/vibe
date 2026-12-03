@@ -45,6 +45,11 @@ export interface AvatarGroupProps extends VibeComponentProps {
    * If true, the component is disabled and non-interactive.
    */
   disabled?: boolean;
+  /**
+   * If true, only avatars with their own `onClick` are rendered as clickable. Avatars without one are not wrapped
+   * in an unnamed `role="button"` element and are not added to the tab order. Recommended for accessibility.
+   */
+  shouldOnlyWrapClickableAvatars?: boolean;
 }
 
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
@@ -58,7 +63,8 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
   counterProps,
   counterTooltipCustomProps,
   counterTooltipIsVirtualizedList = false,
-  disabled
+  disabled,
+  shouldOnlyWrapClickableAvatars = false
 }) => {
   const { displayAvatars, counterTooltipAvatars } = useMemo(() => {
     if (!children) {
@@ -67,19 +73,22 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
     const childrenArray = Array.isArray(children) ? children : [children];
     return {
       displayAvatars: childrenArray.slice(0, max).map((avatar, index) => {
+        const shouldInjectOnClick = !shouldOnlyWrapClickableAvatars || !!avatar?.props?.onClick;
         return React.cloneElement(avatar, {
           key: index,
           ...avatar?.props,
           size: size || avatar?.props?.size,
           type: type || avatar?.props?.type,
           className: cx(styles.avatarContainer, avatarClassName),
-          onClick: (event: React.MouseEvent | React.KeyboardEvent) => avatarOnClick(event, avatar.props),
+          ...(shouldInjectOnClick && {
+            onClick: (event: React.MouseEvent | React.KeyboardEvent) => avatarOnClick(event, avatar.props)
+          }),
           disabled
         });
       }),
       counterTooltipAvatars: childrenArray.slice(max)
     };
-  }, [avatarClassName, children, disabled, max, size, type]);
+  }, [avatarClassName, children, disabled, max, size, type, shouldOnlyWrapClickableAvatars]);
 
   if (!children) {
     return null;
