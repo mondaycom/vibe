@@ -51,7 +51,9 @@ import { Dropdown } from "@vibe/core";
       Use <code>ariaLabel</code> prop when you need to provide a custom accessible name for the dropdown.
     </>,
     <>
-      Use <code>clearAriaLabel</code> prop when dropdown is clearable.
+      Use <code>clearAriaLabel</code> prop when dropdown is clearable. If you have no specific wording in mind, set{" "}
+      <code>hasAccessibleClearButton</code> instead and the clear button falls back to a default name — without either,
+      it is announced as an unlabelled button.
     </>,
     <>
       Use <code>inputAriaLabel</code> prop when you need to provide a specific accessible name for the input field in

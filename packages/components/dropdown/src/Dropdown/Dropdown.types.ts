@@ -208,6 +208,13 @@ export type BaseDropdownProps<Item extends BaseItemData<Record<string, unknown>>
      */
     clearAriaLabel?: string;
     /**
+     * If true, the clear button falls back to a default accessible name ("Clear") when
+     * `clearAriaLabel` is not provided. Without it a clearable dropdown renders the clear button
+     * with no accessible name at all, which screen readers announce as an unlabelled button
+     * (WCAG 4.1.2). Defaults to false to preserve the current output; opt in to get the name.
+     */
+    hasAccessibleClearButton?: boolean;
+    /**
      * The current value of the input field.
      */
     inputValue?: string;

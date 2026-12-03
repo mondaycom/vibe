@@ -181,6 +181,102 @@ describe("DropdownNew", () => {
       expect(chevron()).not.toHaveAttribute("aria-labelledby");
     });
 
+    it("should name the listbox after the visible label when there is one", () => {
+      const { getByPlaceholderText, getByRole, getByText } = renderDropdown({ label: "Team" });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      const listbox = getByRole("listbox");
+      expect(listbox.getAttribute("aria-labelledby")).toBe(getByText("Team").getAttribute("id"));
+      expect(listbox).not.toHaveAttribute("aria-label");
+    });
+
+    it("should give the listbox an aria-label instead of a dangling aria-labelledby when there is no visible label", () => {
+      const { getByPlaceholderText, getByRole } = renderDropdown({ "aria-label": "Team" });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      // No label is rendered, so downshift's aria-labelledby would point at a non-existent id.
+      const listbox = getByRole("listbox");
+      expect(listbox).not.toHaveAttribute("aria-labelledby");
+      expect(listbox).toHaveAttribute("aria-label", "Team");
+    });
+
+    it("should fall back to inputAriaLabel for the listbox name when there is no label or aria-label", () => {
+      const { getByPlaceholderText, getByRole } = renderDropdown({ inputAriaLabel: "Team" });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      expect(getByRole("listbox")).toHaveAttribute("aria-label", "Team");
+    });
+
+    it("should prefer an explicit menuAriaLabel over the fallback chain", () => {
+      const { getByPlaceholderText, getByRole } = renderDropdown({
+        "aria-label": "Team",
+        menuAriaLabel: "Team options"
+      });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      expect(getByRole("listbox")).toHaveAttribute("aria-label", "Team options");
+    });
+
+    it("should never leave a dangling aria-labelledby on the listbox, even with no name at all", () => {
+      const { getByPlaceholderText, getByRole } = renderDropdown();
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      const listbox = getByRole("listbox");
+      expect(listbox).not.toHaveAttribute("aria-labelledby");
+      expect(listbox).not.toHaveAttribute("aria-label");
+    });
+
+    it("should name the listbox in non-searchable mode when there is no visible label", () => {
+      const { getByRole } = renderDropdown({ searchable: false, "aria-label": "Team" });
+
+      fireEvent.click(getByRole("combobox"));
+
+      const listbox = getByRole("listbox");
+      expect(listbox).not.toHaveAttribute("aria-labelledby");
+      expect(listbox).toHaveAttribute("aria-label", "Team");
+    });
+
+    describe("clear button accessible name", () => {
+      function renderWithSelection(props?: Partial<BaseDropdownProps<BaseItemData>>) {
+        const result = renderDropdown(props);
+        fireEvent.click(result.getByPlaceholderText("Select an option"));
+        fireEvent.click(result.getByText("Option 1"));
+        return result;
+      }
+
+      it("should leave the clear button unnamed by default", () => {
+        const { getByTestId } = renderWithSelection();
+
+        expect(getByTestId("dropdown-clear-button")).not.toHaveAttribute("aria-label");
+      });
+
+      it("should give the clear button a default name when hasAccessibleClearButton is set", () => {
+        const { getByTestId } = renderWithSelection({ hasAccessibleClearButton: true });
+
+        expect(getByTestId("dropdown-clear-button")).toHaveAttribute("aria-label", "Clear");
+      });
+
+      it("should prefer an explicit clearAriaLabel over the default name", () => {
+        const { getByTestId } = renderWithSelection({
+          hasAccessibleClearButton: true,
+          clearAriaLabel: "Clear team"
+        });
+
+        expect(getByTestId("dropdown-clear-button")).toHaveAttribute("aria-label", "Clear team");
+      });
+
+      it("should honour clearAriaLabel without opting in", () => {
+        const { getByTestId } = renderWithSelection({ clearAriaLabel: "Clear team" });
+
+        expect(getByTestId("dropdown-clear-button")).toHaveAttribute("aria-label", "Clear team");
+      });
+    });
+
     it("should be disabled when disabled prop is true", () => {
       const { getByPlaceholderText } = renderDropdown({
         disabled: true

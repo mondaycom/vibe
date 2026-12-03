@@ -13,6 +13,9 @@ const sizeMap = {
   small: "xs"
 } as const;
 
+// Matches Search's clearIconLabel default, so the two clear affordances announce identically.
+const DEFAULT_CLEAR_ARIA_LABEL = "Clear";
+
 const TriggerActions = () => {
   const {
     isOpen,
@@ -29,6 +32,7 @@ const TriggerActions = () => {
     getMenuProps,
     loading,
     clearAriaLabel,
+    hasAccessibleClearButton,
     boxMode,
     label,
     getLabelProps,
@@ -41,6 +45,9 @@ const TriggerActions = () => {
 
   const chevronLabelledBy = label ? getLabelProps().id : undefined;
   const chevronAriaLabel = label ? undefined : ariaLabel || inputAriaLabel;
+
+  // The clear button is icon-only with hideTooltip, so clearAriaLabel is its only name source.
+  const resolvedClearAriaLabel = clearAriaLabel || (hasAccessibleClearButton ? DEFAULT_CLEAR_ARIA_LABEL : undefined);
 
   const handleClear = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -71,7 +78,7 @@ const TriggerActions = () => {
             icon={CloseSmall}
             onClick={handleClear}
             size={iconButtonSize}
-            aria-label={clearAriaLabel}
+            aria-label={resolvedClearAriaLabel}
             hideTooltip
           />
         )}

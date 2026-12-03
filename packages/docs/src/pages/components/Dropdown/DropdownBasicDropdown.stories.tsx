@@ -744,3 +744,37 @@ export const DropdownWithVirtualization: Story = {
   },
   name: "Virtualized Dropdown"
 };
+
+export const DropdownWithoutVisibleLabel: Story = {
+  render: () => {
+    const options = useMemo(
+      () => [
+        { value: 1, label: "Option 1" },
+        { value: 2, label: "Option 2" },
+        { value: 3, label: "Option 3" }
+      ],
+      []
+    );
+
+    return (
+      <Flex gap="large" align="start">
+        <div style={{ height: "150px", width: "300px" }}>
+          {/* No visible label, so aria-label names the field, the listbox and the chevron. */}
+          <Dropdown id="no-label-dropdown" options={options} aria-label="Team" placeholder="Select a team" searchable />
+        </div>
+        <div style={{ height: "150px", width: "300px" }}>
+          {/* hasAccessibleClearButton names the clear button when clearAriaLabel is not supplied. */}
+          <Dropdown
+            id="no-label-dropdown-accessible-clear"
+            options={options}
+            aria-label="Team"
+            placeholder="Select a team"
+            searchable
+            hasAccessibleClearButton
+          />
+        </div>
+      </Flex>
+    );
+  },
+  name: "Dropdown Without A Visible Label"
+};

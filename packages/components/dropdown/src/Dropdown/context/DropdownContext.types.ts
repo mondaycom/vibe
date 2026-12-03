@@ -38,6 +38,7 @@ type InheritedDropdownProps<Item extends BaseItemData<Record<string, unknown>>> 
     | "inputAriaLabel"
     | "menuAriaLabel"
     | "clearAriaLabel"
+    | "hasAccessibleClearButton"
     | "closeMenuOnSelect"
     | "menuWrapperClassName"
     | "loading"

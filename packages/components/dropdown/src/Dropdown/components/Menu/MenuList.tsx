@@ -23,14 +23,27 @@ const MenuList = <Item extends BaseItemData<Record<string, unknown>>>() => {
     selectedItems,
     multi,
     isOpen,
-    boxMode
+    boxMode,
+    label,
+    "aria-label": ariaLabel,
+    inputAriaLabel
   } = useDropdownContext<Item>();
 
   const currentSelection = selectedItems?.length > 0 ? selectedItems : selectedItem ? [selectedItem] : [];
 
+  // Fall back to the field's own name so the listbox still has one when there's no label, mirroring
+  // DropdownInput. Supplying an aria-label also makes downshift drop its aria-labelledby.
+  const resolvedMenuAriaLabel = menuAriaLabel || (label ? undefined : ariaLabel || inputAriaLabel);
+
   const enhancedGetMenuProps = (props?: Record<string, unknown>) => {
-    const baseProps = getMenuProps?.(props) || {};
-    return multi ? { ...baseProps, "aria-multiselectable": "true" } : baseProps;
+    const { "aria-labelledby": labelledBy, ...baseProps } = getMenuProps?.(props) || {};
+    return {
+      ...baseProps,
+      // downshift points aria-labelledby at the field label's id, but DropdownBase only renders that
+      // label when `label` is set — otherwise the IDREF dangles and resolves to no name at all.
+      ...(label ? { "aria-labelledby": labelledBy } : {}),
+      ...(multi ? { "aria-multiselectable": "true" } : {})
+    };
   };
 
   return (
@@ -39,7 +52,7 @@ const MenuList = <Item extends BaseItemData<Record<string, unknown>>>() => {
       options={filteredOptions}
       selectedItems={currentSelection}
       highlightedIndex={highlightedIndex}
-      menuAriaLabel={menuAriaLabel}
+      menuAriaLabel={resolvedMenuAriaLabel}
       getMenuProps={enhancedGetMenuProps}
       getItemProps={getItemProps}
       withGroupDivider={withGroupDivider}
