@@ -56,6 +56,18 @@ export const States: Story = {
   )
 };
 
+export const InputFocusTarget: Story = {
+  render: () => (
+    <>
+      <Checkbox focusTarget="input" label="Native input is the Tab stop" id="checkbox-input-target-1" />
+      <Checkbox focusTarget="input" label="Checked" defaultChecked id="checkbox-input-target-2" />
+      <Checkbox focusTarget="input" separateLabel label="Separate label" id="checkbox-input-target-3" />
+      <Checkbox focusTarget="input" disabled label="Disabled" id="checkbox-input-target-4" />
+    </>
+  ),
+  name: "Input focus target"
+};
+
 export const SingleCheckbox: Story = {
   render: () => (
     <Checkbox

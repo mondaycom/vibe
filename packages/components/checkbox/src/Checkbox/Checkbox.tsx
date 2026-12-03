@@ -70,7 +70,16 @@ export interface CheckBoxProps extends VibeComponentProps {
    * If using this the id prop is required for it to function correctly.
    */
   separateLabel?: boolean;
+  /**
+   * The element that receives keyboard focus.
+   * - "label" (default): the label is the Tab stop and Space toggles the input via script.
+   * - "input": the native checkbox input is the Tab stop and toggles natively, so assistive
+   *   technologies focus an element with the checkbox role and announce its state once.
+   */
+  focusTarget?: CheckboxFocusTarget;
 }
+
+export type CheckboxFocusTarget = "label" | "input";
 
 const Checkbox = forwardRef(
   (
@@ -92,6 +101,7 @@ const Checkbox = forwardRef(
       name = "",
       id,
       separateLabel = false,
+      focusTarget = "label",
       "data-testid": dataTestId
     }: CheckBoxProps,
     ref: React.ForwardedRef<HTMLInputElement>
@@ -140,7 +150,12 @@ const Checkbox = forwardRef(
       [inputRef]
     );
 
-    const wrapperTabIndex = disabled ? undefined : tabIndex ?? 0;
+    const isInputFocusTarget = focusTarget === "input";
+    const focusTargetTabIndex = disabled ? undefined : tabIndex ?? 0;
+    // Explicit tabIndex keeps the input in Safari's Tab order, which skips checkboxes by default
+    const inputTabIndex = isInputFocusTarget ? focusTargetTabIndex : -1;
+    const wrapperTabIndex = isInputFocusTarget ? undefined : focusTargetTabIndex;
+    const wrapperOnKeyDown = isInputFocusTarget ? undefined : onKeyDownCallback;
 
     if (separateLabel) {
       return (
@@ -163,7 +178,7 @@ const Checkbox = forwardRef(
             aria-label={finalAriaLabel}
             aria-labelledby={ariaLabelledBy}
             checked={checked}
-            tabIndex={-1}
+            tabIndex={inputTabIndex}
           />
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
           <label
@@ -172,7 +187,7 @@ const Checkbox = forwardRef(
             data-testid={getTestId(ComponentDefaultTestId.CHECKBOX_CHECKBOX, id)}
             tabIndex={wrapperTabIndex}
             onMouseUp={onMouseUpCallback}
-            onKeyDown={onKeyDownCallback}
+            onKeyDown={wrapperOnKeyDown}
             onClickCapture={onClickCaptureLabel}
           >
             <Icon
@@ -208,7 +223,7 @@ const Checkbox = forwardRef(
         className={cx(styles.wrapper, className)}
         tabIndex={wrapperTabIndex}
         onMouseUp={onMouseUpCallback}
-        onKeyDown={onKeyDownCallback}
+        onKeyDown={wrapperOnKeyDown}
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.CHECKBOX, id)}
         htmlFor={id}
         onClickCapture={onClickCaptureLabel}
@@ -228,7 +243,7 @@ const Checkbox = forwardRef(
           aria-label={finalAriaLabel}
           aria-labelledby={ariaLabelledBy}
           checked={checked}
-          tabIndex={-1}
+          tabIndex={inputTabIndex}
         />
         <div
           className={cx(styles.checkbox, checkboxClassName)}
