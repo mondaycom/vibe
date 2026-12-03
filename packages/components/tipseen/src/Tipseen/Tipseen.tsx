@@ -1,4 +1,13 @@
-import React, { forwardRef, Fragment, type ReactElement, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  forwardRef,
+  Fragment,
+  type ReactElement,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState
+} from "react";
 import cx from "classnames";
 import { type DialogAnimationType, type DialogMiddleware, type DialogTriggerEvent } from "@vibe/dialog";
 import {
@@ -116,9 +125,40 @@ export interface TipseenProps extends VibeComponentProps {
    * The color theme of the Tipseen.
    */
   color?: TipseenColor;
+  /**
+   * If true, moves focus into the Tipseen when it is shown and returns focus to the previously focused
+   * element when it is dismissed, so its controls (e.g. close and submit buttons) are reachable by keyboard.
+   * Tipseen opens without user action, so only enable this where taking focus on show is expected.
+   */
+  shouldManageFocus?: boolean;
 }
 
 export const TipseenContext = React.createContext<TipseenColor>("primary");
+
+const TipseenFocusScope = ({ children }: { children: React.ReactNode }) => {
+  const scopeRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const scope = scopeRef.current;
+    const returnTarget = document.activeElement as HTMLElement | null;
+    scope?.focus({ preventScroll: true });
+
+    return () => {
+      const active = document.activeElement;
+      // Only restore when dismissing the tip dropped focus; never pull focus back from elsewhere.
+      const wasFocusDropped = !active || active === document.body || !active.isConnected || scope?.contains(active);
+      if (wasFocusDropped && returnTarget && returnTarget !== document.body && returnTarget.isConnected) {
+        returnTarget.focus({ preventScroll: true });
+      }
+    };
+  }, []);
+
+  return (
+    <div ref={scopeRef} tabIndex={-1} className={styles.focusScope}>
+      {children}
+    </div>
+  );
+};
 
 const Tipseen = forwardRef(
   (
@@ -149,6 +189,7 @@ const Tipseen = forwardRef(
       tooltipArrowClassName,
       floating = false,
       color: colorProp,
+      shouldManageFocus = false,
       "data-testid": dataTestId
     }: TipseenProps,
     ref: React.ForwardedRef<HTMLElement>
@@ -192,8 +233,8 @@ const Tipseen = forwardRef(
         ? { ref: mergedRef, id, "data-testid": dataTestId || getTestId(ComponentDefaultTestId.TIPSEEN, id) }
         : {};
 
-    const tooltipContent = (
-      <div>
+    const tooltipContentChildren = (
+      <>
         <div className={cx(styles.tipseenHeader)}>
           {hideCloseButton ? null : (
             <IconButton
@@ -215,7 +256,12 @@ const Tipseen = forwardRef(
         <Text color={textColor} type="text2" element="div" ellipsis={false} className={cx(styles.tipseenContent)}>
           <TipseenContext.Provider value={color}>{content}</TipseenContext.Provider>
         </Text>
-      </div>
+      </>
+    );
+    const tooltipContent = shouldManageFocus ? (
+      <TipseenFocusScope>{tooltipContentChildren}</TipseenFocusScope>
+    ) : (
+      <div>{tooltipContentChildren}</div>
     );
 
     return (

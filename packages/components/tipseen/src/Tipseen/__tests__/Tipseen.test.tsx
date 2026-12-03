@@ -108,6 +108,65 @@ describe("Integration Tests", () => {
     });
   });
 
+  describe("Tipseen focus management", () => {
+    const renderWithTrigger = (tipseenProps: Partial<React.ComponentProps<typeof Tipseen>> = {}) => {
+      const Harness = ({ isTipseenShown }: { isTipseenShown: boolean }) => (
+        <>
+          <button type="button">Trigger</button>
+          <button type="button">Elsewhere</button>
+          {isTipseenShown && (
+            <Tipseen showDelay={0} content={<TipseenContent title="Title">content</TipseenContent>} {...tipseenProps}>
+              <div />
+            </Tipseen>
+          )}
+        </>
+      );
+      const utils = render(<Harness isTipseenShown={false} />);
+      utils.getByText("Trigger").focus();
+      utils.rerender(<Harness isTipseenShown />);
+      return {
+        ...utils,
+        dismiss: () => utils.rerender(<Harness isTipseenShown={false} />)
+      };
+    };
+
+    it("does not move focus or add a tab stop by default", () => {
+      const { getByText, getByLabelText } = renderWithTrigger();
+      expect(getByText("Trigger")).toHaveFocus();
+      expect(getByLabelText("Close").closest("[tabindex='-1']")).toBeNull();
+    });
+
+    it("does not return focus on dismiss by default", () => {
+      const { getByLabelText, getByText, dismiss } = renderWithTrigger();
+      getByLabelText("Close").focus();
+      dismiss();
+      expect(getByText("Trigger")).not.toHaveFocus();
+    });
+
+    it("moves focus into the tip on show when shouldManageFocus is set", () => {
+      const { getByLabelText, getByText } = renderWithTrigger({ shouldManageFocus: true });
+      const scope = document.activeElement as HTMLElement;
+      expect(scope).toHaveAttribute("tabindex", "-1");
+      expect(scope).toContainElement(getByLabelText("Close"));
+      expect(scope).toContainElement(getByText(SUBMIT_BUTTON_TEXT).closest("button"));
+      expect(getByLabelText("Close")).not.toHaveAttribute("tabindex");
+    });
+
+    it("returns focus to the previously focused element on dismiss when shouldManageFocus is set", () => {
+      const { getByLabelText, getByText, dismiss } = renderWithTrigger({ shouldManageFocus: true });
+      getByLabelText("Close").focus();
+      dismiss();
+      expect(getByText("Trigger")).toHaveFocus();
+    });
+
+    it("does not pull focus back on dismiss if the user moved focus out of the tip", () => {
+      const { getByText, dismiss } = renderWithTrigger({ shouldManageFocus: true });
+      getByText("Elsewhere").focus();
+      dismiss();
+      expect(getByText("Elsewhere")).toHaveFocus();
+    });
+  });
+
   describe("Tipseen content tests", () => {
     it("call onDismiss function when click on dismiss button", () => {
       const onDismissMock = vi.fn();
