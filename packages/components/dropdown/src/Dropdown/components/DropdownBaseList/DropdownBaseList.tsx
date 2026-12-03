@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import { BaseItem } from "@vibe/base-list";
+import { BaseItem, type BaseItemData } from "@vibe/base-list";
 import styles from "./DropdownBaseList.module.scss";
 import { type DropdownBaseListProps } from "./DropdownBaseList.types";
 import { Flex } from "@vibe/layout";
@@ -23,6 +23,7 @@ const DropdownBaseList = forwardRef(
       menuRenderer,
       noOptionsMessage = "No results",
       stickyGroupTitle = false,
+      hasAccessibleGroups = false,
       renderOptions = true,
       onScroll,
       maxMenuHeight = 300
@@ -30,6 +31,31 @@ const DropdownBaseList = forwardRef(
     ref: React.Ref<HTMLUListElement>
   ) => {
     const textVariant: TextType = size === "small" ? "text2" : "text1";
+    const menuProps = getMenuProps?.({ "aria-label": menuAriaLabel });
+    const menuId = typeof menuProps?.id === "string" ? menuProps.id : undefined;
+
+    const renderOption = (option: BaseItemData<Item>, itemIndex: number) => {
+      // downshift's useCombobox sets aria-selected to mark a single item (the tracked
+      // selectedItem), which is wrong for multi-select. Drop it so BaseItem's aria-selected
+      // (derived from the full selectedItems list below) is authoritative.
+      const { "aria-selected": _downshiftAriaSelected, ...itemProps } =
+        getItemProps?.({ item: option, index: option.index }) ?? {};
+      const isHighlighted = highlightedIndex !== undefined && highlightedIndex === option.index && !option.disabled;
+      const isSelected = selectedItems?.some(selectedItem => selectedItem?.value === option.value) && !option.disabled;
+
+      return (
+        <BaseItem<Item>
+          itemProps={itemProps}
+          key={typeof option.value === "string" ? option.value : itemIndex}
+          size={size}
+          highlighted={isHighlighted}
+          selected={isSelected}
+          itemRenderer={itemRenderer}
+          item={option}
+          role="option"
+        />
+      );
+    };
 
     const defaultContent = renderOptions ? (
       options.every(group => group.options?.length === 0) ? (
@@ -43,42 +69,46 @@ const DropdownBaseList = forwardRef(
           )}
         </div>
       ) : (
-        options.map((group, groupIndex) => (
-          <React.Fragment key={group.label ?? groupIndex}>
-            {group.label && (
-              <li className={cx(styles.groupTitle, { [styles.sticky]: stickyGroupTitle })}>
-                <Text type={textVariant} color="inherit">
-                  {group.label}
-                </Text>
-              </li>
-            )}
-            {group.options.map((option, itemIndex) => {
-              // downshift's useCombobox sets aria-selected to mark a single item (the tracked
-              // selectedItem), which is wrong for multi-select. Drop it so BaseItem's aria-selected
-              // (derived from the full selectedItems list below) is authoritative.
-              const { "aria-selected": _downshiftAriaSelected, ...itemProps } =
-                getItemProps?.({ item: option, index: option.index }) ?? {};
-              const isHighlighted =
-                highlightedIndex !== undefined && highlightedIndex === option.index && !option.disabled;
-              const isSelected =
-                selectedItems?.some(selectedItem => selectedItem?.value === option.value) && !option.disabled;
+        options.map((group, groupIndex) => {
+          const titleClassName = cx(styles.groupTitle, { [styles.sticky]: stickyGroupTitle });
+          const divider = withGroupDivider && groupIndex < options.length - 1 && <Divider />;
 
-              return (
-                <BaseItem<Item>
-                  itemProps={itemProps}
-                  key={typeof option.value === "string" ? option.value : itemIndex}
-                  size={size}
-                  highlighted={isHighlighted}
-                  selected={isSelected}
-                  itemRenderer={itemRenderer}
-                  item={option}
-                  role="option"
-                />
-              );
-            })}
-            {withGroupDivider && groupIndex < options.length - 1 && <Divider />}
-          </React.Fragment>
-        ))
+          if (hasAccessibleGroups && group.label) {
+            const titleId = menuId ? `${menuId}-group-${groupIndex}-title` : undefined;
+            return (
+              <li key={group.label} role="none" className={styles.groupWrapper}>
+                <ul
+                  role="group"
+                  className={styles.group}
+                  aria-labelledby={titleId}
+                  aria-label={titleId ? undefined : group.label}
+                >
+                  <li role="presentation" id={titleId} className={titleClassName}>
+                    <Text type={textVariant} color="inherit">
+                      {group.label}
+                    </Text>
+                  </li>
+                  {group.options.map(renderOption)}
+                </ul>
+                {divider}
+              </li>
+            );
+          }
+
+          return (
+            <React.Fragment key={group.label ?? groupIndex}>
+              {group.label && (
+                <li className={titleClassName}>
+                  <Text type={textVariant} color="inherit">
+                    {group.label}
+                  </Text>
+                </li>
+              )}
+              {group.options.map(renderOption)}
+              {divider}
+            </React.Fragment>
+          );
+        })
       )
     ) : null;
 
@@ -87,7 +117,7 @@ const DropdownBaseList = forwardRef(
         ref={ref}
         dir={dir}
         className={styles.wrapper}
-        {...getMenuProps?.({ "aria-label": menuAriaLabel })}
+        {...menuProps}
         onScroll={onScroll}
         style={{ maxHeight: maxMenuHeight }}
       >

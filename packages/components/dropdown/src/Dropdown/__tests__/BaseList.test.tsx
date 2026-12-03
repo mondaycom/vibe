@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import React from "react";
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
+import { axe } from "jest-axe";
 import BaseList from "../components/DropdownBaseList/DropdownBaseList";
 import { type DropdownBaseListProps } from "../components/DropdownBaseList/DropdownBaseList.types";
 
@@ -238,6 +239,94 @@ describe("BaseList", () => {
       const { getByTestId } = render(<BaseList<ComplexType> options={complexOptions} itemRenderer={typedRenderer} />);
 
       expect(getByTestId("complex-rendered")).toHaveTextContent("Complex Item (v2): active");
+    });
+  });
+
+  describe("hasAccessibleGroups", () => {
+    const getMenuProps = (props?: Record<string, unknown>) => ({ ...props, id: "menu", role: "listbox" });
+
+    it("should keep group titles and options as flat listbox children by default", () => {
+      const { getByRole, queryAllByRole, getByText } = renderBaseList({ options, getMenuProps });
+
+      expect(queryAllByRole("group")).toHaveLength(0);
+      expect(getByText("Group 1").closest("li")?.parentElement).toBe(getByRole("listbox"));
+      expect(getByText("Option 1").closest("li")?.parentElement).toBe(getByRole("listbox"));
+    });
+
+    it("should expose each labelled group as a group named by its visible title", () => {
+      const { getAllByRole, getByRole } = renderBaseList({ options, getMenuProps, hasAccessibleGroups: true });
+
+      const groups = getAllByRole("group");
+      expect(groups).toHaveLength(2);
+      expect(getByRole("group", { name: "Group 1" })).toHaveAttribute("aria-labelledby", "menu-group-0-title");
+      expect(getByRole("group", { name: "Group 2" })).toHaveAttribute("aria-labelledby", "menu-group-1-title");
+    });
+
+    it("should place every option in exactly one group without changing option names", () => {
+      const { getAllByRole, getByRole } = renderBaseList({ options, getMenuProps, hasAccessibleGroups: true });
+
+      const groupOne = within(getByRole("group", { name: "Group 1" })).getAllByRole("option");
+      const groupTwo = within(getByRole("group", { name: "Group 2" })).getAllByRole("option");
+      expect(groupOne.map(option => option.textContent)).toEqual(["Option 1", "Option 2"]);
+      expect(groupTwo.map(option => option.textContent)).toEqual(["Option 3", "Option 4"]);
+      expect(getAllByRole("option")).toHaveLength(groupOne.length + groupTwo.length);
+    });
+
+    it("should keep the menu props on the outer listbox", () => {
+      const { getByRole } = renderBaseList({
+        options,
+        getMenuProps,
+        menuAriaLabel: "Columns",
+        hasAccessibleGroups: true
+      });
+
+      const listbox = getByRole("listbox", { name: "Columns" });
+      expect(listbox).toHaveAttribute("id", "menu");
+    });
+
+    it("should name groups with aria-label when the menu has no id", () => {
+      const { getByRole } = renderBaseList({ options, hasAccessibleGroups: true });
+
+      const group = getByRole("group", { name: "Group 1" });
+      expect(group).toHaveAttribute("aria-label", "Group 1");
+      expect(group).not.toHaveAttribute("aria-labelledby");
+    });
+
+    it("should not wrap groups that have no label", () => {
+      const unlabelled = options.map(({ options: groupOptions }) => ({ options: groupOptions }));
+      const { queryAllByRole, getByRole, getByText } = renderBaseList({
+        options: unlabelled,
+        getMenuProps,
+        hasAccessibleGroups: true
+      });
+
+      expect(queryAllByRole("group")).toHaveLength(0);
+      expect(getByText("Option 3").closest("li")?.parentElement).toBe(getByRole("listbox"));
+    });
+
+    it("should keep group dividers outside the groups", () => {
+      const { container, getByRole } = renderBaseList({
+        options,
+        getMenuProps,
+        withGroupDivider: true,
+        hasAccessibleGroups: true
+      });
+
+      const dividers = container.getElementsByClassName("divider");
+      expect(dividers).toHaveLength(1);
+      expect(getByRole("group", { name: "Group 1" })).not.toContainElement(dividers[0] as HTMLElement);
+    });
+
+    it.each([false, true])("should have no axe violations (withGroupDivider=%s)", async withGroupDivider => {
+      const { container } = renderBaseList({
+        options,
+        getMenuProps,
+        menuAriaLabel: "Columns",
+        withGroupDivider,
+        hasAccessibleGroups: true
+      });
+
+      expect((await axe(container)).violations).toEqual([]);
     });
   });
 });

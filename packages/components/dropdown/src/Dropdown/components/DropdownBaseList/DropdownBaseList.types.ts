@@ -43,6 +43,13 @@ export interface DropdownBaseListProps<Item = Record<string, unknown>>
    */
   stickyGroupTitle?: boolean;
   /**
+   * If true, each labelled group is exposed to assistive technology as a named `role="group"`
+   * (APG grouped listbox), so screen readers announce which section an option belongs to.
+   * Wraps each labelled group's options in a nested list, so a `menuRenderer` that flattens
+   * `children` into `li` rows must descend into the group wrapper.
+   */
+  hasAccessibleGroups?: boolean;
+  /**
    * The text direction of the list.
    */
   dir?: BaseItemDirection;

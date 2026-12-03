@@ -485,6 +485,22 @@ export const DropdownWithGroups: Story = {
             />
           </div>
         </Flex>
+        <Flex direction="column" gap="medium">
+          <Text>Group by category with accessible groups</Text>
+          <div style={{ width: "300px" }}>
+            <Dropdown
+              id="groups-accessible"
+              aria-label="Group by category with accessible groups"
+              placeholder="Group by category with accessible groups"
+              options={options}
+              hasAccessibleGroups
+              stickyGroupTitle
+              withGroupDivider
+              maxMenuHeight={170}
+              clearAriaLabel="Clear"
+            />
+          </div>
+        </Flex>
       </Flex>
     );
   }

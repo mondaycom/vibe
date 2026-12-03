@@ -1386,6 +1386,43 @@ describe("DropdownNew", () => {
     });
   });
 
+  describe("hasAccessibleGroups", () => {
+    it("should expose named option groups while keeping listbox and option names unchanged", () => {
+      const baseline = renderDropdown({ boxMode: true, menuAriaLabel: "Columns" });
+      const baselineListbox = baseline.getByRole("listbox", { name: "Columns" });
+      const baselineOptionNames = within(baselineListbox)
+        .getAllByRole("option")
+        .map(option => option.textContent);
+      expect(baseline.queryAllByRole("group")).toHaveLength(0);
+      baseline.unmount();
+
+      const { getByRole } = renderDropdown({ boxMode: true, menuAriaLabel: "Columns", hasAccessibleGroups: true });
+      const listbox = getByRole("listbox", { name: "Columns" });
+      const groupOne = within(listbox).getByRole("group", { name: "Group 1" });
+      const groupTwo = within(listbox).getByRole("group", { name: "Group 2" });
+
+      expect(
+        within(listbox)
+          .getAllByRole("option")
+          .map(option => option.textContent)
+      ).toEqual(baselineOptionNames);
+      expect(within(groupOne).getAllByRole("option")).toHaveLength(2);
+      expect(within(groupTwo).getAllByRole("option")).toHaveLength(2);
+      expect(document.getElementById(groupOne.getAttribute("aria-labelledby")!)).toHaveTextContent("Group 1");
+    });
+
+    it("should keep keyboard highlighting working across groups", () => {
+      const { getByRole, getByPlaceholderText } = renderDropdown({ boxMode: true, hasAccessibleGroups: true });
+      const input = getByPlaceholderText("Select an option");
+
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+
+      const groupTwoOption = within(getByRole("group", { name: "Group 2" })).getByRole("option", { name: "Option 3" });
+      expect(input).toHaveAttribute("aria-activedescendant", groupTwoOption.id);
+    });
+  });
+
   describe("Box Mode", () => {
     it("should render single select in box mode with input visible and menu always open", () => {
       const { getByRole, getByPlaceholderText, getByText } = renderDropdown({

@@ -20,4 +20,22 @@
   > li:not(:last-child) {
     margin-bottom: 2px;
   }
+
+  > li.groupWrapper {
+    margin-bottom: 0;
+  }
+
+  .group {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    > li {
+      margin-bottom: 2px;
+    }
+  }
+
+  > li.groupWrapper:last-child .group > li:last-child {
+    margin-bottom: 0;
+  }
 }

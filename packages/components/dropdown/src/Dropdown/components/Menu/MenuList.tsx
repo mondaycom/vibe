@@ -14,6 +14,7 @@ const MenuList = <Item extends BaseItemData<Record<string, unknown>>>() => {
     size,
     withGroupDivider,
     stickyGroupTitle,
+    hasAccessibleGroups,
     dir,
     noOptionsMessage,
     maxMenuHeight,
@@ -44,6 +45,7 @@ const MenuList = <Item extends BaseItemData<Record<string, unknown>>>() => {
       getItemProps={getItemProps}
       withGroupDivider={withGroupDivider}
       stickyGroupTitle={stickyGroupTitle}
+      hasAccessibleGroups={hasAccessibleGroups}
       dir={dir}
       itemRenderer={optionRenderer}
       noOptionsMessage={noOptionsMessage}

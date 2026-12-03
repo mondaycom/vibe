@@ -32,6 +32,7 @@ type InheritedDropdownProps<Item extends BaseItemData<Record<string, unknown>>> 
     | "placeholder"
     | "withGroupDivider"
     | "stickyGroupTitle"
+    | "hasAccessibleGroups"
     | "maxMenuHeight"
     | "clearable"
     | "autoFocus"
