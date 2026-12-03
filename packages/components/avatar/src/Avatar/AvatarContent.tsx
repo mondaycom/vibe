@@ -73,8 +73,10 @@ const AvatarContent = ({
       return (
         <Icon
           icon={icon}
-          aria-label={ariaLabel}
+          label={ariaLabel}
           // role={role}
+          // Icon makes a labelled icon a tab stop by default; the avatar circle is already the focus target
+          tabindex={ariaLabel ? -1 : undefined}
           className={className}
           aria-hidden={false}
           id={id}
