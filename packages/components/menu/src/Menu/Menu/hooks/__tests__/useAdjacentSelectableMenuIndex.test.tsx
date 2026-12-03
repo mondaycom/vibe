@@ -121,7 +121,36 @@ describe("useAdjacentSelectableMenuIndex", () => {
     });
   });
 
-  function renderHookForTest(children: React.ReactElement[]) {
-    return renderHook(() => useAdjacentSelectableMenuIndex({ children }));
+  describe("with shouldFocusDisabledItems enabled", () => {
+    it("should land on a disabled item instead of skipping it when navigating forward", () => {
+      const children = [ENABLED_SELECTABLE_CHILD, DISABLED_SELECTABLE_CHILD, ENABLED_SELECTABLE_CHILD];
+
+      const { result: hookResult } = renderHookForTest(children, true);
+      const result = hookResult.current.getNextSelectableIndex(0);
+
+      expect(result).toEqual(1);
+    });
+
+    it("should land on a disabled item instead of skipping it when navigating backward", () => {
+      const children = [ENABLED_SELECTABLE_CHILD, DISABLED_SELECTABLE_CHILD, ENABLED_SELECTABLE_CHILD];
+
+      const { result: hookResult } = renderHookForTest(children, true);
+      const result = hookResult.current.getPreviousSelectableIndex(2);
+
+      expect(result).toEqual(1);
+    });
+
+    it("should still skip non-selectable children", () => {
+      const children = [ENABLED_SELECTABLE_CHILD, ENABLED_NON_SELECTABLE_CHILD, ENABLED_SELECTABLE_CHILD];
+
+      const { result: hookResult } = renderHookForTest(children, true);
+      const result = hookResult.current.getNextSelectableIndex(0);
+
+      expect(result).toEqual(2);
+    });
+  });
+
+  function renderHookForTest(children: React.ReactElement[], shouldFocusDisabledItems?: boolean) {
+    return renderHook(() => useAdjacentSelectableMenuIndex({ children, shouldFocusDisabledItems }));
   }
 });
