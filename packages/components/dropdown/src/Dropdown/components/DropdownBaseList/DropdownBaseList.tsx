@@ -7,6 +7,8 @@ import { Text, type TextType } from "@vibe/typography";
 import cx from "classnames";
 import { Divider } from "@vibe/divider";
 
+const emptyItemProps = () => ({});
+
 const DropdownBaseList = forwardRef(
   <Item extends Record<string, unknown>>(
     {
@@ -96,7 +98,9 @@ const DropdownBaseList = forwardRef(
               children: defaultContent,
               filteredOptions: options,
               selectedItem: selectedItems?.[0] || null,
-              selectedItems: selectedItems || []
+              selectedItems: selectedItems || [],
+              getItemProps: getItemProps ?? emptyItemProps,
+              highlightedIndex
             })
           : defaultContent}
       </ul>

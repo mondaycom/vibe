@@ -1,11 +1,12 @@
 import type React from "react";
 import { type DropdownListGroup } from "./components/DropdownBaseList/DropdownBaseList.types";
 import { type VibeComponentProps } from "@vibe/shared";
-import { type BaseItemData } from "@vibe/base-list";
+import { type BaseItemData, type BaseItemRenderState } from "@vibe/base-list";
 import { type TooltipProps } from "@vibe/tooltip";
 
 export type DropdownOption<Item = Record<string, unknown>> = BaseItemData<Item>;
 export type DropdownGroupOption<Item = Record<string, unknown>> = DropdownListGroup<Item>[] | BaseItemData<Item>[];
+export type DropdownOptionRenderState = BaseItemRenderState;
 
 interface MultiSelectSpecifics<Item extends BaseItemData<Record<string, unknown>>> {
   /**
@@ -147,17 +148,20 @@ export type BaseDropdownProps<Item extends BaseItemData<Record<string, unknown>>
      */
     borderless?: boolean;
     /**
-     * The function to call to render an option.
+     * The function to call to render an option. The second argument carries the option's state
+     * (`highlighted`, `selected`, `disabled`), so content can react to the keyboard-active option.
      */
-    optionRenderer?: (option: Item) => React.ReactNode;
+    optionRenderer?: (option: Item, state: DropdownOptionRenderState) => React.ReactNode;
     /**
-     * The function to call to render the menu.
+     * The function to call to render the menu. `getItemProps` and `highlightedIndex` are the
+     * underlying downshift item-props getter and highlighted index, for building custom options.
      */
     menuRenderer?: (props: {
       children: React.ReactNode;
       filteredOptions: DropdownListGroup<Item>[];
       selectedItems: Item[];
       getItemProps: (options: any) => Record<string, unknown>;
+      highlightedIndex?: number;
     }) => React.ReactNode;
     /**
      * The message to display when there are no options.

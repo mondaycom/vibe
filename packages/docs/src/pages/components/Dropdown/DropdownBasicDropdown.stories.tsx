@@ -5,7 +5,14 @@ import person1 from "../Avatar/assets/person1.png";
 import person3 from "../Avatar/assets/person3.png";
 import person2 from "../Avatar/assets/person2.png";
 import { Attach, Email } from "@vibe/icons";
-import { Dropdown, type BaseDropdownProps, type DropdownOption, Flex, Text } from "@vibe/core";
+import {
+  Dropdown,
+  type BaseDropdownProps,
+  type DropdownOption,
+  type DropdownOptionRenderState,
+  Flex,
+  Text
+} from "@vibe/core";
 import { FixedSizeList as List } from "react-window";
 
 type Story = StoryObj<typeof Dropdown>;
@@ -636,6 +643,54 @@ export const DropdownWithTooltips: Story = {
           placeholder={"Placeholder text here"}
           options={optionsWithTooltips}
           clearAriaLabel="Clear"
+        />
+      </div>
+    );
+  }
+};
+
+export const DropdownWithOptionDescriptions: Story = {
+  render: () => {
+    const options = useMemo(
+      () => [
+        {
+          value: "owner",
+          label: "Owner",
+          hint: "As account admin you can make yourself a board owner",
+          accessibleDescription: "As account admin you can make yourself a board owner"
+        },
+        { value: "editor", label: "Editor" },
+        { value: "viewer", label: "Viewer" }
+      ],
+      []
+    );
+
+    // The hint is shown visually while the option is keyboard-highlighted. It is aria-hidden because
+    // accessibleDescription already exposes the same text to assistive technology, exactly once.
+    const optionRenderer = useCallback(
+      (option: (typeof options)[number], { highlighted }: DropdownOptionRenderState) => (
+        <Flex direction="column" align="start">
+          <Text type="text1" color="inherit">
+            {option.label}
+          </Text>
+          {highlighted && option.hint && (
+            <Text type="text2" color="secondary" aria-hidden="true">
+              {option.hint}
+            </Text>
+          )}
+        </Flex>
+      ),
+      []
+    );
+
+    return (
+      <div style={{ width: "300px" }}>
+        <Dropdown
+          id="with-option-descriptions"
+          aria-label="Role"
+          placeholder="Select a role"
+          options={options}
+          optionRenderer={optionRenderer}
         />
       </div>
     );

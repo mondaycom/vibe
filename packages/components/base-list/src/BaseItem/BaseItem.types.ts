@@ -44,9 +44,10 @@ export interface BaseItemProps<Item extends Record<string, unknown>>
    */
   index?: number;
   /**
-   * Custom renderer for options.
+   * Custom renderer for options. The second argument carries the item's current state, so the
+   * rendered content can react to keyboard highlight (e.g. show a hint for the active option).
    */
-  itemRenderer?: (item: BaseItemData<Item>) => React.ReactNode;
+  itemRenderer?: (item: BaseItemData<Item>, state: BaseItemRenderState) => React.ReactNode;
   /**
    * The original item data that this list item represents.
    */
@@ -92,10 +93,30 @@ export type BaseItemData<Item = Record<string, unknown>> = Item & {
    */
   removable?: boolean;
   /**
+   * Text exposed to assistive technology as the item's accessible description. It is rendered in a
+   * hidden element referenced by aria-describedby, so it is announced once and never visible.
+   */
+  accessibleDescription?: string;
+  /**
    * The index of the item in the list.
    */
   index?: number;
 };
+
+export interface BaseItemRenderState {
+  /**
+   * If true, the item is highlighted (the active option when navigating by keyboard).
+   */
+  highlighted: boolean;
+  /**
+   * If true, the item is selected.
+   */
+  selected: boolean;
+  /**
+   * If true, the item is disabled.
+   */
+  disabled: boolean;
+}
 
 export type SideElement =
   | { type: "avatar"; value: string; square?: boolean }

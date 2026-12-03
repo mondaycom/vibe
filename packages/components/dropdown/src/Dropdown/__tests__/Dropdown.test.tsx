@@ -310,6 +310,66 @@ describe("DropdownNew", () => {
       expect(getByTestId("custom-renderer-opt2")).toBeInTheDocument();
     });
 
+    it("should pass the option state to optionRenderer so content can react to keyboard highlight", () => {
+      const ownerHint = "As account admin you can make yourself a board owner";
+      const optionRenderer = (item: any, state: { highlighted: boolean }) => (
+        <>
+          {item.label}
+          {state?.highlighted && <span aria-hidden="true">{` ${item.hint}`}</span>}
+        </>
+      );
+      const { getByRole, queryByText } = renderDropdown({
+        options: [
+          { label: "Owner", value: "owner", hint: ownerHint },
+          { label: "Editor", value: "editor", hint: "Editor hint" }
+        ] as any,
+        optionRenderer
+      });
+
+      const input = getByRole("combobox");
+      fireEvent.click(input);
+      expect(queryByText(ownerHint, { exact: false })).not.toBeInTheDocument();
+
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      expect(queryByText(ownerHint, { exact: false })).toBeInTheDocument();
+
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      expect(queryByText(ownerHint, { exact: false })).not.toBeInTheDocument();
+      expect(queryByText("Editor hint", { exact: false })).toBeInTheDocument();
+    });
+
+    it("should expose an option's accessibleDescription as its accessible description exactly once", () => {
+      const ownerHint = "As account admin you can make yourself a board owner";
+      const { getByRole, getAllByText } = renderDropdown({
+        options: [
+          { label: "Owner", value: "owner", accessibleDescription: ownerHint },
+          { label: "Editor", value: "editor" }
+        ] as any
+      });
+
+      fireEvent.click(getByRole("combobox"));
+      const owner = getByRole("option", { name: "Owner" });
+      expect(owner).toHaveAccessibleDescription(ownerHint);
+      expect(getAllByText(ownerHint)).toHaveLength(1);
+      expect(getByRole("option", { name: "Editor" })).not.toHaveAttribute("aria-describedby");
+    });
+
+    it("should pass getItemProps and highlightedIndex to menuRenderer", () => {
+      const menuRenderer = vi.fn(({ children }: { children: React.ReactNode }) => <>{children}</>);
+      const { getByRole } = renderDropdown({ menuRenderer });
+
+      const input = getByRole("combobox");
+      fireEvent.click(input);
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+
+      const lastProps = menuRenderer.mock.calls[menuRenderer.mock.calls.length - 1][0] as any;
+      expect(typeof lastProps.getItemProps).toBe("function");
+      expect(lastProps.getItemProps({ item: { label: "Option 1", value: "opt1", index: 0 }, index: 0 })).toEqual(
+        expect.objectContaining({ role: "option" })
+      );
+      expect(lastProps.highlightedIndex).toBe(0);
+    });
+
     it("should call onInputChange when input value changes", () => {
       const onInputChange = vi.fn();
       const { getByPlaceholderText } = renderDropdown({

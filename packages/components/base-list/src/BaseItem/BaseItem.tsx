@@ -5,6 +5,7 @@ import { useMergeRef, getStyle } from "@vibe/shared";
 import { Text, type TextType } from "@vibe/typography";
 import { type BaseItemData, type BaseItemProps } from "./BaseItem.types";
 import { useListItemProps } from "./hooks/useListItemProps";
+import { useDescriptionId } from "./hooks/useDescriptionId";
 import { Tooltip } from "@vibe/tooltip";
 import { renderSideElement } from "./utils";
 import styles from "./BaseItem.module.scss";
@@ -37,7 +38,12 @@ const BaseItem = forwardRef(
       listItemProps.refCallback?.(internalRef.current);
     }, [listItemProps]);
 
-    const { label = "", disabled = false, startElement, endElement, tooltipProps = {} } = item;
+    const { label = "", disabled = false, startElement, endElement, tooltipProps = {}, accessibleDescription } = item;
+
+    const descriptionId = useDescriptionId((listItemProps.itemProps.id as string | undefined) ?? listItemProps.id);
+    const describedBy = accessibleDescription
+      ? [listItemProps.itemProps["aria-describedby"], descriptionId].filter(Boolean).join(" ")
+      : undefined;
 
     const listItemClassNames = useMemo(
       () =>
@@ -73,9 +79,10 @@ const BaseItem = forwardRef(
           aria-selected={selected}
           aria-disabled={disabled || undefined}
           {...listItemProps.itemProps}
+          {...(describedBy && { "aria-describedby": describedBy })}
         >
           {itemRenderer ? (
-            itemRenderer(item)
+            itemRenderer(item, { highlighted: listItemProps.highlighted, selected, disabled })
           ) : (
             <>
               {startElement && renderSideElement(startElement, disabled, textVariant)}
@@ -86,6 +93,13 @@ const BaseItem = forwardRef(
                 <div className={styles.endElement}>{renderSideElement(endElement, disabled, textVariant)}</div>
               )}
             </>
+          )}
+          {accessibleDescription && (
+            // `hidden` keeps the text out of the option's name (computed from content) while
+            // aria-describedby still resolves it as the description
+            <span id={descriptionId} hidden>
+              {accessibleDescription}
+            </span>
           )}
         </Element>
       </Tooltip>

@@ -62,6 +62,11 @@ import { Dropdown } from "@vibe/core";
     </>,
     <>
       Use <code>autoFocus</code> prop when the dropdown should receive initial focus for keyboard navigation.
+    </>,
+    <>
+      Use an option's <code>accessibleDescription</code> for supplementary text (for example a hint shown only on
+      hover), so keyboard and screen reader users get it too. If you also render that text visually, mark the visual
+      copy <code>aria-hidden</code> so it is announced only once.
     </>
   ]}
 />
@@ -156,6 +161,12 @@ You can choose to hide selected items within the dropdown list, so users can see
 ### Dropdown with tooltips
 
 <Canvas of={DropdownBasicDropdownStories.DropdownWithTooltips} />
+
+### Dropdown with option descriptions
+
+`optionRenderer` receives the option's state (`highlighted`, `selected`, `disabled`) as its second argument, so content can react to the keyboard-active option. Set `accessibleDescription` on an option to expose supplementary text to screen readers through `aria-describedby`.
+
+<Canvas of={DropdownBasicDropdownStories.DropdownWithOptionDescriptions} />
 
 ### Dropdown with virtualization
 

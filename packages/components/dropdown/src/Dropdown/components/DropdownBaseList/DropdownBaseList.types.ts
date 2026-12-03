@@ -1,7 +1,12 @@
 import { type ReactNode } from "react";
 import type React from "react";
 import { type VibeComponentProps } from "@vibe/shared";
-import { type BaseItemData, type BaseItemSizes, type BaseItemDirection } from "@vibe/base-list";
+import {
+  type BaseItemData,
+  type BaseItemSizes,
+  type BaseItemDirection,
+  type BaseItemRenderState
+} from "@vibe/base-list";
 
 export interface DropdownBaseListProps<Item = Record<string, unknown>>
   extends React.HTMLAttributes<HTMLUListElement>,
@@ -49,7 +54,7 @@ export interface DropdownBaseListProps<Item = Record<string, unknown>>
   /**
    * Custom renderer for options.
    */
-  itemRenderer?: (item: BaseItemData<Item>) => React.ReactNode;
+  itemRenderer?: (item: BaseItemData<Item>, state: BaseItemRenderState) => React.ReactNode;
   /**
    * Custom renderer for the entire menu content inside the ul element.
    */
@@ -58,6 +63,8 @@ export interface DropdownBaseListProps<Item = Record<string, unknown>>
     filteredOptions: DropdownListGroup<Item>[];
     selectedItem?: Item | null;
     selectedItems?: Item[];
+    getItemProps: (options: any) => Record<string, unknown>;
+    highlightedIndex?: number;
   }) => React.ReactNode;
   /**
    * Text or function to customize the "No results" message.

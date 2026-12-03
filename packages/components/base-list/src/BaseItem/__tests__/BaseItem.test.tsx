@@ -101,6 +101,64 @@ describe("BaseItem", () => {
       expect(getByRole("option")).toBeInTheDocument();
     });
   });
+
+  describe("itemRenderer state", () => {
+    it("should pass highlighted, selected and disabled state as the second argument", () => {
+      const mockRenderer = vi.fn(() => <span>rendered</span>);
+      render(
+        <BaseItem item={{ label, value: "item1", disabled: true }} highlighted selected itemRenderer={mockRenderer} />
+      );
+      expect(mockRenderer).toHaveBeenCalledWith(expect.objectContaining({ value: "item1" }), {
+        highlighted: true,
+        selected: true,
+        disabled: true
+      });
+    });
+  });
+
+  describe("accessibleDescription", () => {
+    const description = "As account admin you can make yourself a board owner";
+
+    it("should not render a description or aria-describedby by default", () => {
+      const { getByRole, container } = renderBaseItem({ item: { label, value: "item1" }, role: "option" });
+      expect(getByRole("option")).not.toHaveAttribute("aria-describedby");
+      expect(container.querySelector("[hidden]")).toBeNull();
+    });
+
+    it("should expose the description via aria-describedby without adding it to the name", () => {
+      const { getByRole } = renderBaseItem({
+        item: { label, value: "item1", accessibleDescription: description },
+        role: "option",
+        itemProps: { id: "opt-1" }
+      });
+      const option = getByRole("option");
+      expect(option).toHaveAttribute("aria-describedby", "opt-1-description");
+      expect(option).toHaveAccessibleName(label);
+      expect(option).toHaveAccessibleDescription(description);
+    });
+
+    it("should keep an aria-describedby passed through itemProps", () => {
+      const { getByRole } = render(
+        <>
+          <span id="external">External</span>
+          <BaseItem
+            item={{ label, value: "item1", accessibleDescription: description }}
+            role="option"
+            itemProps={{ id: "opt-1", "aria-describedby": "external" }}
+          />
+        </>
+      );
+      expect(getByRole("option")).toHaveAttribute("aria-describedby", "external opt-1-description");
+    });
+
+    it("should generate a description id when the item has no id", () => {
+      const { getByRole } = renderBaseItem({
+        item: { label, value: "item1", accessibleDescription: description },
+        role: "option"
+      });
+      expect(getByRole("option")).toHaveAccessibleDescription(description);
+    });
+  });
 });
 
 describe("with custom type", () => {
@@ -133,7 +191,7 @@ describe("with custom type", () => {
 
     const { getByTestId } = render(<BaseItem<CustomItemType> item={customItem} itemRenderer={mockRenderer} />);
 
-    expect(mockRenderer).toHaveBeenCalledWith(customItem);
+    expect(mockRenderer).toHaveBeenCalledWith(customItem, { highlighted: false, selected: false, disabled: false });
 
     expect(getByTestId("custom-rendered")).toHaveTextContent("Custom Item (custom-123): 42");
   });
