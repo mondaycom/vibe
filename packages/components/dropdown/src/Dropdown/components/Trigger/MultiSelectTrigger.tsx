@@ -9,6 +9,7 @@ import styles from "./Trigger.module.scss";
 import { getStyle } from "@vibe/shared";
 import cx from "classnames";
 import DropdownChip from "./DropdownChip";
+import SelectionAnnouncer from "./SelectionAnnouncer";
 
 const MultiSelectTrigger = () => {
   const {
@@ -27,7 +28,9 @@ const MultiSelectTrigger = () => {
     "aria-label": ariaLabel,
     minVisibleCount,
     interactiveChips,
-    helperTextId
+    helperTextId,
+    isOptionSelectionAnnounced,
+    selectionAnnouncement
   } = useDropdownContext<BaseItemData>();
 
   const showChips = selectedItems.length > 0;
@@ -126,6 +129,7 @@ const MultiSelectTrigger = () => {
       >
         {renderTriggerContent()}
       </div>
+      {isOptionSelectionAnnounced && <SelectionAnnouncer message={selectionAnnouncement || ""} />}
       <TriggerActions />
     </Flex>
   );

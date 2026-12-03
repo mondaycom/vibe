@@ -27,6 +27,14 @@ interface MultiSelectSpecifics<Item extends BaseItemData<Record<string, unknown>
    */
   interactiveChips?: boolean;
   /**
+   * If true, adding an option announces "<label> selected" to assistive technology through a polite
+   * live region inside the trigger, without moving focus (WCAG 2.1 AA, 4.1.3 Status Messages). Applies
+   * to every way of adding an option: click, Enter, and Space on the highlighted option.
+   * Opt-in because it adds a live region that speaks on selection, changing what existing consumers
+   * hear. Defaults to false, which keeps today's silent behavior.
+   */
+  isOptionSelectionAnnounced?: boolean;
+  /**
    * The function to call to render the selected value on single select mode.
    */
   valueRenderer?: never;
@@ -65,6 +73,10 @@ interface SingleSelectSpecifics<Item extends BaseItemData<Record<string, unknown
    * Callback fired when an option is removed in multi-select mode. (Not available for single select)
    */
   onOptionRemove?: never;
+  /**
+   * If true, adding an option is announced via a live region. (Not available for single select)
+   */
+  isOptionSelectionAnnounced?: never;
   /**
    * The function to call to render the selected value on single select mode.
    */

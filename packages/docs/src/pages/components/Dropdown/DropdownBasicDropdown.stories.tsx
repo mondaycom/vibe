@@ -230,6 +230,40 @@ export const MultiSelect: Story = {
   }
 };
 
+export const MultiSelectWithAnnouncedSelection: Story = {
+  render: () => {
+    const options = useMemo(
+      () => [
+        { value: "1", label: "Sponsor expo" },
+        { value: "2", label: "Book venue" },
+        { value: "3", label: "Send invites" }
+      ],
+      []
+    );
+
+    return (
+      <Flex direction="column" gap="medium">
+        <Text>
+          With <code>isOptionSelectionAnnounced</code>, adding an option announces &quot;Book venue selected&quot;
+          through a polite live region, so screen reader users hear what was added without focus leaving the input. Turn
+          on a screen reader and select an option to hear it.
+        </Text>
+        <div style={{ width: "350px", marginBottom: "50px" }}>
+          <Dropdown
+            id="multi-select-announced-selection"
+            aria-label="Tasks"
+            placeholder="Select tasks"
+            options={options}
+            multi
+            isOptionSelectionAnnounced
+            clearAriaLabel="Clear"
+          />
+        </div>
+      </Flex>
+    );
+  }
+};
+
 export const NonRemovableOptions: Story = {
   render: () => {
     const options = useMemo(

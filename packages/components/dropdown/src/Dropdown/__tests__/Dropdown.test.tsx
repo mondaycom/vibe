@@ -1012,6 +1012,142 @@ describe("DropdownNew", () => {
         expect(description).toHaveTextContent("Option 1, Option 3");
       });
     });
+
+    describe("isOptionSelectionAnnounced", () => {
+      it("should not render a selection live region by default", () => {
+        const { getByPlaceholderText, getByText, queryByRole } = renderDropdown({ multi: true });
+
+        fireEvent.click(getByPlaceholderText("Select an option"));
+        fireEvent.click(getByText("Option 1"));
+
+        expect(queryByRole("status")).not.toBeInTheDocument();
+      });
+
+      it("should announce the added option's label in a polite live region when opted in", () => {
+        const { getByPlaceholderText, getByText, getByRole } = renderDropdown({
+          multi: true,
+          isOptionSelectionAnnounced: true
+        });
+
+        const liveRegion = getByRole("status");
+        expect(liveRegion).toHaveAttribute("aria-live", "polite");
+        expect(liveRegion).toHaveAttribute("aria-atomic", "true");
+        // Empty until a selection happens - the element is mounted up front so the text change is announced.
+        expect(liveRegion).toHaveTextContent("");
+
+        fireEvent.click(getByPlaceholderText("Select an option"));
+        fireEvent.click(getByText("Option 1"));
+
+        expect(getByRole("status")).toHaveTextContent("Option 1 selected");
+      });
+
+      it("should announce an option added with Enter and with Space", () => {
+        const { getByPlaceholderText, getByRole } = renderDropdown({
+          multi: true,
+          isOptionSelectionAnnounced: true
+        });
+
+        const input = getByPlaceholderText("Select an option");
+        fireEvent.click(input);
+        fireEvent.keyDown(input, { key: "ArrowDown" });
+        fireEvent.keyDown(input, { key: " " });
+        expect(getByRole("status")).toHaveTextContent("Option 1 selected");
+
+        fireEvent.keyDown(getByRole("combobox"), { key: "ArrowDown" });
+        fireEvent.keyDown(getByRole("combobox"), { key: "Enter" });
+        expect(getByRole("status")).toHaveTextContent("Option 3 selected");
+      });
+
+      it("should not announce a selection when an option is toggled off from the menu", () => {
+        const { getByPlaceholderText, getByRole } = renderDropdown({
+          multi: true,
+          isOptionSelectionAnnounced: true
+        });
+
+        fireEvent.click(getByPlaceholderText("Select an option"));
+        fireEvent.click(within(getByRole("listbox")).getByText("Option 1"));
+        fireEvent.click(within(getByRole("listbox")).getByText("Option 3"));
+        expect(getByRole("status")).toHaveTextContent("Option 3 selected");
+
+        fireEvent.click(within(getByRole("listbox")).getByText("Option 1"));
+        expect(getByRole("status").textContent?.trim()).toBe("Option 3 selected");
+      });
+
+      it("should alternate padding so consecutive messages always change the live region text", () => {
+        const { getByPlaceholderText, getByText, getByRole } = renderDropdown({
+          multi: true,
+          isOptionSelectionAnnounced: true
+        });
+
+        fireEvent.click(getByPlaceholderText("Select an option"));
+        fireEvent.click(getByText("Option 1"));
+        // Odd announcements carry a trailing NBSP, so re-selecting the same label still changes the
+        // text node - screen readers only announce a live region on change.
+        expect(getByRole("status").textContent).toBe("Option 1 selected\u00a0");
+
+        fireEvent.click(getByText("Option 3"));
+        expect(getByRole("status").textContent).toBe("Option 3 selected");
+      });
+
+      it("should keep focus on the input rather than moving it to the live region", () => {
+        // Start with a chip so the input stays mounted across the selection.
+        const { getByText, getByRole } = renderDropdown({
+          multi: true,
+          defaultValue: [{ label: "Option 1", value: "opt1", index: 0 }],
+          isOptionSelectionAnnounced: true
+        });
+
+        const input = getByRole("combobox");
+        input.focus();
+        fireEvent.click(input);
+        fireEvent.click(getByText("Option 3"));
+
+        const liveRegion = getByRole("status");
+        expect(liveRegion).toHaveTextContent("Option 3 selected");
+        expect(liveRegion).not.toHaveAttribute("tabindex");
+        expect(document.activeElement).toBe(input);
+        expect(document.activeElement).not.toBe(liveRegion);
+      });
+
+      it("should keep the announcement out of the combobox's accessible name and description", () => {
+        const { getByPlaceholderText, getByText, getByRole } = renderDropdown({
+          multi: true,
+          "aria-label": "Tasks",
+          isOptionSelectionAnnounced: true
+        });
+
+        fireEvent.click(getByPlaceholderText("Select an option"));
+        fireEvent.click(getByText("Option 1"));
+
+        expect(getByRole("combobox")).toHaveAccessibleName("Tasks");
+        expect(getByRole("combobox")).toHaveAccessibleDescription("Option 1");
+      });
+
+      it("should announce additions in the non-searchable multi-select", () => {
+        const { getByRole, getByText } = renderDropdown({
+          multi: true,
+          searchable: false,
+          isOptionSelectionAnnounced: true
+        });
+
+        fireEvent.click(getByRole("combobox"));
+        fireEvent.click(getByText("Option 3"));
+
+        expect(getByRole("status")).toHaveTextContent("Option 3 selected");
+      });
+
+      it("should announce additions in box mode", () => {
+        const { getByRole } = renderDropdown({
+          multi: true,
+          boxMode: true,
+          isOptionSelectionAnnounced: true
+        });
+
+        fireEvent.click(within(getByRole("listbox")).getByText("Option 4"));
+
+        expect(getByRole("status")).toHaveTextContent("Option 4 selected");
+      });
+    });
   });
 
   describe("with custom type", () => {

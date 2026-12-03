@@ -49,6 +49,7 @@ type InheritedDropdownProps<Item extends BaseItemData<Record<string, unknown>>> 
     | "onKeyDown"
     | "onScroll"
     | "onClear"
+    | "isOptionSelectionAnnounced"
   >
 >;
 
@@ -83,4 +84,6 @@ export interface DropdownContextProps<Item extends BaseItemData<Record<string, u
   /** Id of the helper text element, linked to the combobox/trigger via aria-describedby. */
   helperTextId?: string;
   lazyRootProps?: DropdownLazyRootProps;
+  /** Text for the selection live region. Empty when the consumer has not opted in. */
+  selectionAnnouncement?: string;
 }

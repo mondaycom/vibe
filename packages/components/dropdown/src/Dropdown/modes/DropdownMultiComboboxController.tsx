@@ -4,6 +4,7 @@ import useDropdownMultiCombobox from "../hooks/useDropdownMultiCombobox";
 import { type BaseItemData } from "@vibe/base-list";
 import { type DropdownContextProps } from "../context/DropdownContext.types";
 import DropdownWrapperUI from "../components/DropdownWrapperUI";
+import useSelectionAnnouncement from "../hooks/useSelectionAnnouncement";
 
 const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string, unknown>>>(
   props: DropdownMultiControllerProps<Item>
@@ -36,12 +37,14 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
     size = "medium",
     id,
     boxMode = false,
-    interactiveChips
+    interactiveChips,
+    isOptionSelectionAnnounced
   } = props;
 
   const initialMultiSelectedItems = Array.isArray(defaultValue) ? defaultValue : [];
   const [multiSelectedItemsState, setMultiSelectedItemsState] = useState<Item[]>(initialMultiSelectedItems);
   const [isFocused, setIsFocused] = useState(false);
+  const { announceSelection, selectionAnnouncement } = useSelectionAnnouncement<Item>(isOptionSelectionAnnounced);
 
   const {
     isOpen,
@@ -77,7 +80,8 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
     filterOption,
     showSelectedOptions,
     id,
-    onOptionRemove
+    onOptionRemove,
+    announceSelection
   );
 
   const contextValue: DropdownContextProps<Item> = {
@@ -137,7 +141,8 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
     getDropdownProps,
     toggleMenu,
     loading,
-    interactiveChips
+    interactiveChips,
+    selectionAnnouncement
   };
 
   return <DropdownWrapperUI contextValue={contextValue} dropdownRef={dropdownRef} />;

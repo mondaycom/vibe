@@ -18,7 +18,8 @@ function useDropdownMultiSelect<T extends BaseItemData<Record<string, unknown>>>
   onOptionSelect?: (option: T) => void,
   showSelectedOptions?: boolean,
   filterOption?: (option: T, inputValue: string) => boolean,
-  id?: string
+  id?: string,
+  onOptionAdded?: (option: T) => void
 ) {
   const currentSelectedItems = value !== undefined ? value : selectedItems;
 
@@ -66,6 +67,7 @@ function useDropdownMultiSelect<T extends BaseItemData<Record<string, unknown>>>
         removeSelectedItem(existingItem);
       } else {
         addSelectedItem(newSelectedItem);
+        onOptionAdded?.(newSelectedItem);
       }
       onOptionSelect?.(newSelectedItem);
     },

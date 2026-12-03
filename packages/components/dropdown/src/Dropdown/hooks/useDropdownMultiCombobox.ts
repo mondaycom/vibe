@@ -21,7 +21,8 @@ function useDropdownMultiCombobox<T extends BaseItemData<Record<string, unknown>
   filterOption?: (option: T, inputValue: string) => boolean,
   showSelectedOptions?: boolean,
   id?: string,
-  onOptionRemove?: (option: T) => void
+  onOptionRemove?: (option: T) => void,
+  onOptionAdded?: (option: T) => void
 ) {
   // Use controlled value if provided, otherwise use internal state
   const currentSelectedItems = value !== undefined ? value : selectedItems;
@@ -119,6 +120,7 @@ function useDropdownMultiCombobox<T extends BaseItemData<Record<string, unknown>
         onOptionRemove?.(existingItem);
       } else {
         addSelectedItem(newSelectedItem);
+        onOptionAdded?.(newSelectedItem);
       }
       onOptionSelect?.(newSelectedItem);
       filterOptions("");
