@@ -27,6 +27,7 @@ type InheritedDropdownProps<Item extends BaseItemData<Record<string, unknown>>> 
     | "optionRenderer"
     | "valueRenderer"
     | "inlineSelectedValue"
+    | "isScreenReaderNavigable"
     | "menuRenderer"
     | "noOptionsMessage"
     | "placeholder"

@@ -285,6 +285,15 @@ export type BaseDropdownProps<Item extends BaseItemData<Record<string, unknown>>
      */
     loading?: boolean;
     /**
+     * If true, the menu is rendered right after the trigger in the DOM instead of being portaled to the end of
+     * the document, so screen-reader swipe/arrow navigation (e.g. VoiceOver on iOS, TalkBack on Android) reaches
+     * the options directly. In searchable mode, the menu also stays open while focus moves from the input into
+     * the menu or nowhere (as a screen-reader swipe does), and closes once focus lands outside the dropdown;
+     * clicking or tapping outside still closes it. Because the menu is no longer portaled, it can be clipped by
+     * an ancestor with `overflow: hidden`. Defaults to false (the menu is portaled and closes on input blur).
+     */
+    isScreenReaderNavigable?: boolean;
+    /**
      * If true, renders a lightweight replica of the dropdown that looks and is announced the same, and mounts
      * the full interactive dropdown only when the user clicks, taps or focuses it. It returns to the replica
      * once the menu is closed, focus has left and the pointer is away. Use it when rendering many dropdowns at

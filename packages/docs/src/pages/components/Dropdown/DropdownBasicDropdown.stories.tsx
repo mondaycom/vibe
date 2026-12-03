@@ -399,6 +399,48 @@ export const Searchable: Story = {
   }
 };
 
+export const ScreenReaderNavigable: Story = {
+  render: () => {
+    const options = useMemo(
+      () => [
+        { value: "Item 1", label: "Item 1" },
+        { value: "Item 2", label: "Item 2" },
+        { value: "Item 3", label: "Item 3" }
+      ],
+      []
+    );
+
+    return (
+      <Flex gap="large" align="start">
+        <div style={{ width: "300px" }}>
+          <Dropdown
+            id="screen-reader-navigable-single"
+            label="Single select"
+            placeholder="Search an item"
+            options={options}
+            searchable
+            isScreenReaderNavigable
+            clearAriaLabel="Clear"
+          />
+        </div>
+        <div style={{ width: "300px" }}>
+          <Dropdown
+            id="screen-reader-navigable-multi"
+            label="Multi select"
+            placeholder="Search items"
+            options={options}
+            searchable
+            multi
+            isScreenReaderNavigable
+            clearAriaLabel="Clear"
+          />
+        </div>
+      </Flex>
+    );
+  },
+  name: "Screen reader navigable"
+};
+
 export const DropdownWithGroups: Story = {
   render: () => {
     const options = useMemo(

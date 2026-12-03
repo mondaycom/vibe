@@ -1386,6 +1386,109 @@ describe("DropdownNew", () => {
     });
   });
 
+  describe("isScreenReaderNavigable", () => {
+    type Props = BaseDropdownProps<BaseItemData<Record<string, unknown>>>;
+
+    function renderWithOutsideButton(props?: Partial<Props>) {
+      const dropdownProps = {
+        options: defaultOptions as unknown as Props["options"],
+        placeholder: "Select an option",
+        searchable: true,
+        ...props
+      } as Props;
+      const utils = render(
+        <>
+          <Dropdown {...dropdownProps} />
+          <button type="button">Outside</button>
+        </>
+      );
+      const dropdownRoot = utils.container.querySelector('[data-vibe="Dropdown"]') as HTMLElement;
+      return { ...utils, dropdownRoot };
+    }
+
+    describe("default (false)", () => {
+      it("portals the listbox outside the dropdown", () => {
+        const { getByRole, dropdownRoot } = renderWithOutsideButton();
+        expect(dropdownRoot.contains(getByRole("listbox", { hidden: true }))).toBe(false);
+      });
+
+      it("closes the menu when the input blurs to nothing", () => {
+        const { getByRole } = renderWithOutsideButton();
+        const input = getByRole("combobox");
+        fireEvent.click(input);
+        expect(input).toHaveAttribute("aria-expanded", "true");
+        fireEvent.blur(input, { relatedTarget: null });
+        expect(input).toHaveAttribute("aria-expanded", "false");
+      });
+    });
+
+    describe("when true", () => {
+      it("renders the listbox inside the dropdown, right after the input in DOM order", () => {
+        const { getByRole, dropdownRoot } = renderWithOutsideButton({ isScreenReaderNavigable: true });
+        const input = getByRole("combobox");
+        const listbox = getByRole("listbox", { hidden: true });
+        expect(dropdownRoot.contains(listbox)).toBe(true);
+        expect(input.compareDocumentPosition(listbox) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(input.getAttribute("aria-controls")).toBe(listbox.id);
+      });
+
+      it("keeps the menu open when the input blurs to nothing (screen-reader swipe)", () => {
+        const { getByRole } = renderWithOutsideButton({ isScreenReaderNavigable: true });
+        const input = getByRole("combobox");
+        fireEvent.click(input);
+        fireEvent.blur(input, { relatedTarget: null });
+        expect(input).toHaveAttribute("aria-expanded", "true");
+      });
+
+      it("keeps the menu open when focus moves into the menu", () => {
+        const { getByRole } = renderWithOutsideButton({ isScreenReaderNavigable: true });
+        const input = getByRole("combobox");
+        fireEvent.click(input);
+        fireEvent.blur(input, { relatedTarget: getByRole("option", { name: "Option 3" }) });
+        expect(input).toHaveAttribute("aria-expanded", "true");
+      });
+
+      it("closes the menu when the input blurs to an element outside the dropdown", () => {
+        const { getByRole } = renderWithOutsideButton({ isScreenReaderNavigable: true });
+        const input = getByRole("combobox");
+        fireEvent.click(input);
+        fireEvent.blur(input, { relatedTarget: getByRole("button", { name: "Outside" }) });
+        expect(input).toHaveAttribute("aria-expanded", "false");
+      });
+
+      it("closes the menu once focus lands outside the dropdown after a blur to nothing", () => {
+        const { getByRole } = renderWithOutsideButton({ isScreenReaderNavigable: true });
+        const input = getByRole("combobox");
+        fireEvent.click(input);
+        fireEvent.blur(input, { relatedTarget: null });
+        fireEvent.focusIn(getByRole("button", { name: "Outside" }));
+        expect(input).toHaveAttribute("aria-expanded", "false");
+      });
+
+      it("selects an activated option and collapses the menu", () => {
+        const onChange = vi.fn();
+        const { getByRole } = renderWithOutsideButton({ isScreenReaderNavigable: true, onChange });
+        const input = getByRole("combobox");
+        fireEvent.click(input);
+        fireEvent.blur(input, { relatedTarget: null });
+        fireEvent.click(getByRole("option", { name: "Option 3" }));
+        expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ value: "opt3" }));
+        expect(input).toHaveAttribute("aria-expanded", "false");
+      });
+
+      it("keeps the multi-select menu open when the input blurs to nothing", () => {
+        const { getByRole, dropdownRoot } = renderWithOutsideButton({ isScreenReaderNavigable: true, multi: true });
+        const input = getByRole("combobox");
+        expect(dropdownRoot.contains(getByRole("listbox", { hidden: true }))).toBe(true);
+        fireEvent.click(input);
+        fireEvent.blur(input, { relatedTarget: null });
+        expect(input).toHaveAttribute("aria-expanded", "true");
+        fireEvent.blur(input, { relatedTarget: getByRole("button", { name: "Outside" }) });
+        expect(input).toHaveAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
   describe("Box Mode", () => {
     it("should render single select in box mode with input visible and menu always open", () => {
       const { getByRole, getByPlaceholderText, getByText } = renderDropdown({

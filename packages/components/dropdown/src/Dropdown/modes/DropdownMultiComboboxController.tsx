@@ -4,6 +4,7 @@ import useDropdownMultiCombobox from "../hooks/useDropdownMultiCombobox";
 import { type BaseItemData } from "@vibe/base-list";
 import { type DropdownContextProps } from "../context/DropdownContext.types";
 import DropdownWrapperUI from "../components/DropdownWrapperUI";
+import useScreenReaderNavigableMenu from "../hooks/useScreenReaderNavigableMenu";
 
 const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string, unknown>>>(
   props: DropdownMultiControllerProps<Item>
@@ -36,7 +37,8 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
     size = "medium",
     id,
     boxMode = false,
-    interactiveChips
+    interactiveChips,
+    isScreenReaderNavigable = false
   } = props;
 
   const initialMultiSelectedItems = Array.isArray(defaultValue) ? defaultValue : [];
@@ -54,6 +56,7 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
     getInputProps: hookGetInputProps,
     reset: hookReset,
     toggleMenu,
+    closeMenu,
     filteredOptions,
     selectedItems: hookSelectedItems,
     addSelectedItem: hookAddSelectedItem,
@@ -80,6 +83,9 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
     onOptionRemove
   );
 
+  const { onInputFocus: onScreenReaderNavigableInputFocus, onInputBlur: onScreenReaderNavigableInputBlur } =
+    useScreenReaderNavigableMenu(isScreenReaderNavigable && !boxMode, isOpen, closeMenu);
+
   const contextValue: DropdownContextProps<Item> = {
     ...props,
     isOpen: boxMode ? true : isOpen,
@@ -96,6 +102,7 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
         ...(inputOptions || {}),
         disabled: props.readOnly || props.disabled,
         onFocus: (event: React.FocusEvent<HTMLInputElement>) => {
+          onScreenReaderNavigableInputFocus(event);
           setIsFocused(true);
           onFocus?.(event as any);
           inputOptions?.onFocus?.(event);
@@ -104,6 +111,7 @@ const DropdownMultiComboboxController = <Item extends BaseItemData<Record<string
           setIsFocused(false);
           onBlur?.(event);
           inputOptions?.onBlur?.(event);
+          onScreenReaderNavigableInputBlur(event);
         },
         onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => {
           onKeyDown?.(event);
