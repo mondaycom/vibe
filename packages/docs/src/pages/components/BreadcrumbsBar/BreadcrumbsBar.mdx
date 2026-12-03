@@ -57,6 +57,11 @@ import { BreadcrumbsBar } from "@vibe/core";
     <>
       Use the <code>isCurrent</code> prop on BreadcrumbItem to mark the current page. This ensures screen readers
       understand the user's current location in the navigation hierarchy.
+    </>,
+    <>
+      Each bar renders a navigation landmark named "Breadcrumb" by default. When a page renders more than one bar, give
+      each a distinct name with <code>aria-label</code>, or point <code>aria-labelledby</code> at a visible heading, so
+      assistive technology can tell the landmarks apart.
     </>
   ]}
 />
@@ -71,6 +76,10 @@ import { BreadcrumbsBar } from "@vibe/core";
 ### With icons
 
 <Canvas of={BreadcrumbsBarStories.WithIcons} />
+
+### Uniquely named breadcrumbs
+
+<Canvas of={BreadcrumbsBarStories.UniquelyNamedBreadcrumbs} />
 
 ### With Breadcrumb Menu
 

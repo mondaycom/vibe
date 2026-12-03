@@ -151,6 +151,30 @@ export const NavigatableBreadcrumbs = {
   name: "Navigatable breadcrumbs"
 };
 
+export const UniquelyNamedBreadcrumbs = {
+  render: () => (
+    <Flex direction="column" gap="medium" align="start">
+      <BreadcrumbsBar type="navigation" aria-label="Search results breadcrumb">
+        <BreadcrumbItem text="Workspace" icon={Workspace} />
+        <BreadcrumbItem text="Board" icon={Board} isCurrent />
+      </BreadcrumbsBar>
+      <BreadcrumbsBar type="navigation" aria-label="Header breadcrumb">
+        <BreadcrumbItem text="Folder" icon={Folder} />
+        <BreadcrumbItem text="Group" icon={Group} isCurrent />
+      </BreadcrumbsBar>
+    </Flex>
+  ),
+  parameters: {
+    docs: {
+      liveEdit: {
+        scope: { Workspace, Folder }
+      }
+    }
+  },
+
+  name: "Uniquely named breadcrumbs"
+};
+
 export const WithBreadcrumbMenu = {
   render: () => (
     <BreadcrumbsBar type="navigation">
