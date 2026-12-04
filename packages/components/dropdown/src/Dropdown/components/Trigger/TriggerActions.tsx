@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { CloseSmall, DropdownChevronDown, DropdownChevronUp } from "@vibe/icons";
 import { IconButton } from "@vibe/icon-button";
 import { Flex } from "@vibe/layout";
@@ -33,14 +33,20 @@ const TriggerActions = () => {
     label,
     getLabelProps,
     "aria-label": ariaLabel,
-    inputAriaLabel
+    inputAriaLabel,
+    searchInMenu,
+    focusTrigger
   } = useDropdownContext<BaseItemData>();
+  const wasOpenOnPointerDownRef = useRef(false);
 
   const hasSelection = multi ? selectedItems?.length > 0 : !!selectedItem;
   const iconButtonSize = sizeMap[size] || "small";
 
-  const chevronLabelledBy = label ? getLabelProps().id : undefined;
+  const labelId = label ? getLabelProps().id : undefined;
   const chevronAriaLabel = label ? undefined : ariaLabel || inputAriaLabel;
+  const clearButtonId = labelId && clearAriaLabel ? `${labelId}-clear` : undefined;
+  const clearButtonAriaLabel =
+    !labelId && clearAriaLabel && ariaLabel ? `${clearAriaLabel} ${ariaLabel}` : clearAriaLabel;
 
   const handleClear = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -48,6 +54,9 @@ const TriggerActions = () => {
       contextOnClear();
     } else {
       reset();
+    }
+    if (searchInMenu) {
+      focusTrigger?.();
     }
   };
 
@@ -60,6 +69,9 @@ const TriggerActions = () => {
       onKeyDown={e => {
         e.stopPropagation();
       }}
+      onMouseDownCapture={() => {
+        wasOpenOnPointerDownRef.current = isOpen;
+      }}
     >
       <Flex className={styles.actionsWrapper}>
         {loading && (
@@ -67,11 +79,13 @@ const TriggerActions = () => {
         )}
         {hasSelection && clearable && !disabled && (
           <IconButton
+            id={clearButtonId}
             data-testid="dropdown-clear-button"
             icon={CloseSmall}
             onClick={handleClear}
             size={iconButtonSize}
-            aria-label={clearAriaLabel}
+            aria-label={clearButtonAriaLabel}
+            aria-labelledby={clearButtonId ? `${clearButtonId} ${labelId}` : undefined}
             hideTooltip
           />
         )}
@@ -82,12 +96,15 @@ const TriggerActions = () => {
             disabled={disabled}
             aria-controls={getMenuProps().id}
             aria-expanded={isOpen}
-            aria-labelledby={chevronLabelledBy}
+            aria-labelledby={labelId}
             aria-label={chevronAriaLabel}
             // The accessible name is for assistive tech only — don't surface it as a hover tooltip.
             hideTooltip
             tabIndex={-1}
             onClick={() => {
+              if (searchInMenu && wasOpenOnPointerDownRef.current) {
+                return;
+              }
               toggleMenu();
             }}
           />

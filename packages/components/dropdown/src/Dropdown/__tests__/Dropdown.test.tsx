@@ -279,6 +279,35 @@ describe("DropdownNew", () => {
       expect(getByText("No items available")).toBeInTheDocument();
     });
 
+    it("should label each group of options with its title", () => {
+      const { getByPlaceholderText, getByRole, getByText } = renderDropdown();
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      const group = getByRole("group", { name: "Group 1" });
+      expect(group).toHaveAttribute("aria-labelledby", getByText("Group 1").closest("li").id);
+      expect(within(group).getAllByRole("option")).toHaveLength(2);
+      expect(getByRole("listbox")).toContainElement(group);
+    });
+
+    it("should support a menu renderer that uses hooks", () => {
+      const useCountedMenu = ({ children }: { children: React.ReactNode }) => {
+        const [prefix] = React.useState("Custom menu");
+        return (
+          <>
+            <li>{prefix}</li>
+            {children}
+          </>
+        );
+      };
+      const { getByPlaceholderText, getByText } = renderDropdown({ menuRenderer: useCountedMenu });
+
+      fireEvent.click(getByPlaceholderText("Select an option"));
+
+      expect(getByText("Custom menu")).toBeInTheDocument();
+      expect(getByText("Option 1")).toBeInTheDocument();
+    });
+
     it("should support sticky group titles when stickyGroupTitle is true", async () => {
       const { getByPlaceholderText, getByText } = renderDropdown({
         stickyGroupTitle: true
@@ -957,6 +986,26 @@ describe("DropdownNew", () => {
       fireEvent.click(getByText("Option 1"));
 
       expect(getByRole("group", { name: "selected items" })).toBeInTheDocument();
+    });
+
+    it.each(["Enter", " "])("should toggle the highlighted option each time '%s' is pressed", key => {
+      const { getByRole, queryAllByRole } = renderDropdown({ multi: true });
+      const getSelectedLabels = () =>
+        queryAllByRole("option")
+          .filter(option => option.getAttribute("aria-selected") === "true")
+          .map(option => option.textContent);
+
+      fireEvent.click(getByRole("combobox"));
+      fireEvent.keyDown(getByRole("combobox"), { key: "ArrowDown" });
+
+      fireEvent.keyDown(getByRole("combobox"), { key });
+      expect(getSelectedLabels()).toEqual(["Option 1"]);
+
+      fireEvent.keyDown(getByRole("combobox"), { key });
+      expect(getSelectedLabels()).toEqual([]);
+
+      fireEvent.keyDown(getByRole("combobox"), { key });
+      expect(getSelectedLabels()).toEqual(["Option 1"]);
     });
 
     it("should render each chip with a labelled remove (×) button", () => {

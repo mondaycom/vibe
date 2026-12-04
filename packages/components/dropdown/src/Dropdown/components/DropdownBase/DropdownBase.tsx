@@ -11,9 +11,11 @@ import { Tooltip } from "@vibe/tooltip";
 interface DropdownBaseProps {
   dropdownRef: React.Ref<HTMLDivElement>;
   children: React.ReactNode;
+  onKeyDownCapture?: React.KeyboardEventHandler<HTMLDivElement>;
+  onMouseMoveCapture?: React.MouseEventHandler<HTMLDivElement>;
 }
 
-const DropdownBase = ({ dropdownRef, children }: DropdownBaseProps) => {
+const DropdownBase = ({ dropdownRef, children, onKeyDownCapture, onMouseMoveCapture }: DropdownBaseProps) => {
   const {
     label,
     required,
@@ -61,7 +63,13 @@ const DropdownBase = ({ dropdownRef, children }: DropdownBaseProps) => {
   );
 
   return (
-    <div dir={dir} className={styles.outerWrapper} {...lazyRootProps}>
+    <div
+      dir={dir}
+      className={styles.outerWrapper}
+      onKeyDownCapture={onKeyDownCapture}
+      onMouseMoveCapture={onMouseMoveCapture}
+      {...lazyRootProps}
+    >
       {label && <FieldLabel labelText={label} required={required} {...getLabelProps()} />}
       <Tooltip {...tooltipProps} content={tooltipProps?.content}>
         {coreDropdownElement}

@@ -19,6 +19,10 @@ export interface DropdownBaseListProps<Item = Record<string, unknown>>
    */
   highlightedIndex?: number;
   /**
+   * If true, the highlighted item is shown with a visible focus indicator (keyboard navigation).
+   */
+  keyboardHighlight?: boolean;
+  /**
    * The ARIA label for the menu.
    */
   menuAriaLabel?: string;

@@ -6,6 +6,21 @@
   padding: 0;
   margin: 0;
 
+  .group,
+  .dividerItem {
+    list-style: none;
+  }
+
+  .groupList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    > li:not(:last-child) {
+      margin-bottom: var(--space-2);
+    }
+  }
+
   .groupTitle {
     color: var(--secondary-text-color);
     padding: var(--space-8) var(--space-4);
@@ -17,7 +32,29 @@
     }
   }
 
+  .keyboardHighlighted {
+    @include focus-style-css-inset();
+  }
+
   > li:not(:last-child) {
     margin-bottom: 2px;
+  }
+}
+
+.noOptions {
+  display: flex;
+  justify-content: center;
+  color: var(--primary-text-color);
+
+  &.small {
+    padding: 6px var(--space-8);
+  }
+
+  &.medium {
+    padding: 9px var(--space-12);
+  }
+
+  &.large {
+    padding: 13px var(--space-12);
   }
 }

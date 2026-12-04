@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import React from "react";
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import BaseList from "../components/DropdownBaseList/DropdownBaseList";
 import { type DropdownBaseListProps } from "../components/DropdownBaseList/DropdownBaseList.types";
 
@@ -112,10 +112,76 @@ describe("BaseList", () => {
       expect(getByText("No items available")).toBeInTheDocument();
     });
 
+    it("should render the no-options message in a status region outside the hidden list", () => {
+      const { getByRole, container } = renderBaseList({ options: [], noOptionsMessage: "No items available" });
+
+      const status = getByRole("status");
+      const list = container.querySelector("ul");
+      expect(status).toHaveTextContent("No items available");
+      expect(list).not.toContainElement(status);
+      expect(list).not.toBeVisible();
+      expect(container.querySelector("[aria-selected]")).toBeNull();
+    });
+
+    it("should keep an empty status region while there are options", () => {
+      const { getByRole, container } = renderBaseList({ options });
+
+      expect(getByRole("status")).toBeEmptyDOMElement();
+      expect(container.querySelector("ul")).toBeVisible();
+    });
+
+    it("should pass the no-options message to a custom menu renderer", () => {
+      const { getByTestId } = renderBaseList({
+        options: [],
+        noOptionsMessage: "No items available",
+        menuRenderer: ({ children }) => <li data-testid="custom-menu">{children}</li>
+      });
+
+      expect(getByTestId("custom-menu")).toHaveTextContent("No items available");
+      expect(getByTestId("custom-menu").closest("ul")).toBeVisible();
+    });
+
+    it("should expose each labelled group as a group named by its title", () => {
+      const { getByRole, getByText } = renderBaseList({ options });
+
+      const group = getByRole("group", { name: "Group 1" });
+      expect(
+        within(group)
+          .getAllByRole("option")
+          .map(option => option.textContent)
+      ).toEqual(["Option 1", "Option 2"]);
+      expect(getByText("Group 1").closest("li")).toHaveAttribute("role", "presentation");
+      expect(group.parentElement).toHaveAttribute("role", "none");
+      expect(getByRole("group", { name: "Group 2" })).toBeInTheDocument();
+    });
+
+    it("should keep the flat list structure for a custom menu renderer", () => {
+      const { container, getByText } = renderBaseList({ options, menuRenderer: ({ children }) => children });
+
+      expect(container.querySelector("[role='group']")).toBeNull();
+      expect(getByText("Group 1").closest("li").parentElement).toBe(container.querySelector("ul"));
+      expect(getByText("Option 1").closest("li").parentElement).toBe(container.querySelector("ul"));
+    });
+
+    it("should mark the highlighted option with a focus indicator only for keyboard navigation", () => {
+      const { getByText, rerender } = renderBaseList({ options, highlightedIndex: 0 });
+      expect(getByText("Option 1").parentNode).not.toHaveClass("keyboardHighlighted");
+
+      rerender(<BaseList<any> options={options} highlightedIndex={0} keyboardHighlight />);
+      expect(getByText("Option 1").parentNode).toHaveClass("keyboardHighlighted");
+      expect(getByText("Option 3").parentNode).not.toHaveClass("keyboardHighlighted");
+    });
+
     it("should display group dividers when `withGroupDivider` is true", () => {
       const { container } = renderBaseList({ options, withGroupDivider: true });
 
       expect(container.getElementsByClassName("divider").length).toBe(1);
+    });
+
+    it("should hide group dividers from assistive technologies", () => {
+      const { container } = renderBaseList({ options, withGroupDivider: true });
+
+      expect(container.querySelector(".divider").closest("[aria-hidden='true']")).not.toBeNull();
     });
 
     it("should support a custom option renderer", () => {

@@ -5,3 +5,16 @@
 .menuHidden {
   visibility: hidden;
 }
+
+.searchMenu {
+  display: flex;
+  flex-direction: column;
+
+  .menuSearch {
+    margin-bottom: var(--space-8);
+  }
+
+  &.closed .menuSearch {
+    display: none;
+  }
+}
