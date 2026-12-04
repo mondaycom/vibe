@@ -103,6 +103,7 @@ body.light-app-theme.rebrand-theme {
   --dialog-background-color: var(--primitive-surface-raised);
   --disabled-background-color: #f5f3ee;
   --label-background-color: #fcfcfa;
+  --backdrop-color: rgba(36, 32, 24, 0.7); /* warm scrim: the base navy tint clashes with the sand surfaces */
 
   /* Borders */
   --layout-border-color: #e8e6de;
@@ -164,6 +165,7 @@ body.dark-app-theme.rebrand-theme {
   --dialog-background-color: var(--primitive-surface-raised);
   --label-background-color: var(--primitive-surface-raised);
   --disabled-background-color: var(--primitive-surface-raised);
+  --backdrop-color: rgba(16, 15, 14, 0.7); /* warm scrim: the base navy tint clashes with the warm surfaces */
 
   /* Borders */
   --layout-border-color: #302f2e;
