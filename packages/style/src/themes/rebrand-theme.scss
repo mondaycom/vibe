@@ -17,6 +17,12 @@
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
 
+  /* Focus ring: 2px brand outline with a 2px gap (inside for inset rings). Replaces the base blue shadow ring. */
+  --focus-ring-outline: 2px solid var(--brand-color);
+  --focus-ring-offset: 2px;
+  --focus-ring-inset-offset: -4px;
+  --focus-ring-shadow: none;
+
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) 10%, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) 19%, transparent);
