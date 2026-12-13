@@ -41,9 +41,13 @@
       }
 
       &.third {
-        stroke: var(--brand-color);
+        stroke: var(--primary-color);
         animation-delay: 360ms;
         animation-duration: 320ms;
+
+        :where(:global(.rebrand-theme)) & {
+          stroke: var(--brand-color);
+        }
       }
     }
   }
@@ -57,12 +61,23 @@
     animation: gradient-text-fill 680ms linear forwards;
     background-image: linear-gradient(
       to right,
-      var(--brand-color) 30%,
+      var(--primary-color) 30%,
       var(--color-stuck-red) 40%,
       var(--color-done-green) 60%,
       var(--color-egg_yolk) 85%,
       transparent 90%
     );
+
+    :where(:global(.rebrand-theme)) & {
+      background-image: linear-gradient(
+        to right,
+        var(--brand-color) 30%,
+        var(--color-stuck-red) 40%,
+        var(--color-done-green) 60%,
+        var(--color-egg_yolk) 85%,
+        transparent 90%
+      );
+    }
   }
 }
 

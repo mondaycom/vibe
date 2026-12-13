@@ -25,9 +25,13 @@
   inset-inline: 0;
   content: "";
   border-bottom: solid 2px;
-  border-bottom-color: var(--brand-color);
+  border-bottom-color: var(--primary-color);
   transform: scaleX(0);
   z-index: 0;
+
+  :where(:global(.rebrand-theme)) & {
+    border-bottom-color: var(--brand-color);
+  }
 }
 
 .tabWrapper .tabInner {

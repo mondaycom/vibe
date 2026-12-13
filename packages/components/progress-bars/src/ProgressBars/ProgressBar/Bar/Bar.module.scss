@@ -6,7 +6,11 @@
 }
 
 .typePrimaryPrimary {
-  background-color: var(--brand-color);
+  background-color: var(--primary-color);
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-color);
+  }
 }
 
 .typePrimarySecondary {
@@ -26,7 +30,11 @@
 }
 
 .typeSecondaryPrimary {
-  background-color: var(--brand-selected-color);
+  background-color: var(--primary-selected-color);
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-selected-color);
+  }
 }
 
 .typeSecondarySecondary {

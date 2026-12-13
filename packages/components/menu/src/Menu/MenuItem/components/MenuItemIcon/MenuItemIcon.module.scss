@@ -27,7 +27,11 @@
     color: var(--icon-color);
 
     &.selected {
-      color: var(--brand-color);
+      color: var(--primary-color);
+
+      :where(:global(.rebrand-theme)) & {
+        color: var(--brand-color);
+      }
     }
   }
 }

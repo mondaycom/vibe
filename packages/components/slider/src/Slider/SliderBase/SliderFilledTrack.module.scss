@@ -1,11 +1,15 @@
 .filledTrack {
   position: absolute;
   border-radius: inherit;
-  background-color: var(--brand-color);
+  background-color: var(--primary-color);
   height: inherit;
   top: 50%;
   transform: translateY(-50%);
   width: 100%;
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-color);
+  }
 }
 
 .positive {

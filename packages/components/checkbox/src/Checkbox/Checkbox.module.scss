@@ -2,8 +2,12 @@
 $checkbox-size: 16px;
 
 @mixin hover-selected {
-  background-color: var(--brand-hover-color);
+  background-color: var(--primary-hover-color);
   border-color: transparent;
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-hover-color);
+  }
 }
 
 @mixin hover-unselected {
@@ -53,8 +57,12 @@ $checkbox-size: 16px;
 
 .icon {
   width: 100%;
-  color: var(--text-color-on-brand);
+  color: var(--text-color-on-primary);
   visibility: hidden;
+
+  :where(:global(.rebrand-theme)) & {
+    color: var(--text-color-on-brand);
+  }
 }
 
 .label {
@@ -87,7 +95,11 @@ $checkbox-size: 16px;
 
 .input:checked:focus + .checkbox:after,
 .input:indeterminate:focus + .checkbox:after {
-  background-color: var(--brand-hover-color);
+  background-color: var(--primary-hover-color);
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-hover-color);
+  }
 }
 
 /* Tab navigation — non-separate mode: the wrapper <label> is the Tab target */
@@ -113,8 +125,12 @@ $checkbox-size: 16px;
 .input:checked + .checkbox,
 .input:indeterminate + .checkbox {
   animation: checkboxGrowAnimation var(--motion-productive-short);
-  background-color: var(--brand-color);
+  background-color: var(--primary-color);
   border-color: transparent;
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-color);
+  }
 }
 
 .input:checked + .checkbox:hover,
@@ -124,18 +140,26 @@ $checkbox-size: 16px;
 
 .input:checked + .checkbox:hover:after,
 .input:indeterminate + .checkbox:hover:after {
-  background-color: var(--brand-hover-color);
+  background-color: var(--primary-hover-color);
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-hover-color);
+  }
 }
 
 .input:checked + .checkbox:after,
 .input:indeterminate + .checkbox:after {
   content: " ";
-  background-color: var(--brand-color);
+  background-color: var(--primary-color);
   height: $checkbox-size;
   transform: scaleX(0);
   transition: transform var(--motion-productive-long);
   transform-origin: right;
   inset-inline-start: 0;
+
+  :where(:global(.rebrand-theme)) & {
+    background-color: var(--brand-color);
+  }
 }
 
 .input:checked + .checkbox > .icon,

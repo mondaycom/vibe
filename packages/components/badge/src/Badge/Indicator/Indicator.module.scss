@@ -6,7 +6,11 @@ $indicator-size: 8px;
   border-radius: 50%;
 
   &.primary {
-    background-color: var(--brand-color);
+    background-color: var(--primary-color);
+
+    :where(:global(.rebrand-theme)) & {
+      background-color: var(--brand-color);
+    }
   }
 
   &.notification {

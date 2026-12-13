@@ -42,15 +42,27 @@
 
 .kindFill {
   &.colorPrimary {
-    background-color: var(--brand-color);
+    background-color: var(--primary-color);
 
     svg path {
-      fill: var(--brand-color);
+      fill: var(--primary-color);
+
+      :where(:global(.rebrand-theme)) & {
+        fill: var(--brand-color);
+      }
     }
 
     &.clickable:hover,
     &.clickable:active {
-      background-color: var(--brand-hover-color);
+      background-color: var(--primary-hover-color);
+
+      :where(:global(.rebrand-theme)) & {
+        background-color: var(--brand-hover-color);
+      }
+    }
+
+    :where(:global(.rebrand-theme)) & {
+      background-color: var(--brand-color);
     }
   }
 

@@ -35,8 +35,12 @@
 }
 
 input:checked + .control {
-  border-color: var(--brand-color);
+  border-color: var(--primary-color);
   border-width: 0.3em;
+
+  :where(:global(.rebrand-theme)) & {
+    border-color: var(--brand-color);
+  }
 }
 
 input:checked + .labelAnimation {
@@ -74,7 +78,11 @@ input:checked:disabled + .control {
 }
 
 .radioButton:hover .inputContainer input:enabled:checked + .control {
-  border-color: var(--brand-hover-color);
+  border-color: var(--primary-hover-color);
+
+  :where(:global(.rebrand-theme)) & {
+    border-color: var(--brand-hover-color);
+  }
 }
 
 .radioButton:hover .inputContainer input:enabled:not(:checked) + .control,
