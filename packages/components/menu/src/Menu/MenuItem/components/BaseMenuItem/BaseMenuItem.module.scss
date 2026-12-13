@@ -33,7 +33,7 @@
   }
 
   &.selected:not(.disabled) {
-    background-color: var(--primary-selected-color);
+    background-color: var(--brand-selected-color);
     border-radius: var(--border-radius-small);
   }
 }

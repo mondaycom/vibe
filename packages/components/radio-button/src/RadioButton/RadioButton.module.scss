@@ -35,7 +35,7 @@
 }
 
 input:checked + .control {
-  border-color: var(--primary-color);
+  border-color: var(--brand-color);
   border-width: 0.3em;
 }
 
@@ -74,7 +74,7 @@ input:checked:disabled + .control {
 }
 
 .radioButton:hover .inputContainer input:enabled:checked + .control {
-  border-color: var(--primary-hover-color);
+  border-color: var(--brand-hover-color);
 }
 
 .radioButton:hover .inputContainer input:enabled:not(:checked) + .control,

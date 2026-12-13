@@ -22,7 +22,7 @@
   }
 
   &.selected {
-    background-color: var(--primary-color);
+    background-color: var(--brand-color);
     &::after {
       inset-inline-start: 20px;
     }
