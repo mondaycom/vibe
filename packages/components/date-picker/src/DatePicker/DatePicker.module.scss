@@ -118,20 +118,20 @@
       }
 
       &.datePickerDaySelected:not(.datePickerDayRangeMiddle):not(.datePickerRemoveFromRange) {
-        background: var(--brand-color);
-        color: var(--text-color-on-brand);
+        background: var(--primary-color);
+        color: var(--text-color-on-primary);
       }
 
       &.datePickerDayRangeStart:not(.datePickerDayRangeEnd):not(.datePickerRemoveFromRange),
       &.datePickerDayRangeEnd:not(.datePickerDayRangeStart):not(.datePickerRemoveFromRange) {
-        background: var(--brand-color);
+        background: var(--primary-color);
         width: calc(var(--day-picker-day-width) + var(--day-picker-days-horizontal-gap));
       }
 
       &.datePickerDayRangeStart.datePickerRemoveFromRange,
       &.datePickerDayRangeEnd.datePickerRemoveFromRange {
-        background: var(--brand-color);
-        color: var(--text-color-on-brand);
+        background: var(--primary-color);
+        color: var(--text-color-on-primary);
       }
 
       &.datePickerDayRangeStart.datePickerRemoveFromRange:not(.datePickerDayRangeEnd),
@@ -163,8 +163,8 @@
       &.datePickerAddToRangeEnd:not(.datePickerDayRangeStart):not(.datePickerDayRangeEnd),
       &.datePickerAddToRangeMiddle,
       &.datePickerDayRangeMiddle:not(.datePickerAddToRangeStart):not(.datePickerAddToRangeEnd) {
-        background-color: var(--brand-selected-color);
-        border: var(--day-picker-days-horizontal-gap) var(--border-style) var(--brand-selected-color);
+        background-color: var(--primary-selected-color);
+        border: var(--day-picker-days-horizontal-gap) var(--border-style) var(--primary-selected-color);
         border-top: none;
         border-bottom: none;
         width: calc(var(--day-picker-day-width) + 2 * var(--day-picker-days-horizontal-gap));
@@ -172,7 +172,7 @@
 
       &.datePickerAddToRangeMiddle,
       &.datePickerDayRangeMiddle:not(.datePickerAddToRangeStart):not(.datePickerAddToRangeEnd) {
-        background: var(--brand-selected-color);
+        background: var(--primary-selected-color);
         margin: var(--day-picker-days-vertical-gap) 0;
         border-radius: 0;
       }
@@ -195,7 +195,7 @@
           border: none;
           width: calc(var(--day-picker-day-width) + var(--day-picker-days-horizontal-gap));
           margin-inline-start: var(--day-picker-days-horizontal-gap);
-          border-inline-end: var(--day-picker-days-horizontal-gap) solid var(--brand-selected-color);
+          border-inline-end: var(--day-picker-days-horizontal-gap) solid var(--primary-selected-color);
           border-start-start-radius: var(--border-radius-small);
           border-end-start-radius: var(--border-radius-small);
         }
@@ -218,7 +218,7 @@
           border: none;
           width: calc(var(--day-picker-day-width) + var(--day-picker-days-horizontal-gap));
           margin-inline-end: var(--day-picker-days-horizontal-gap);
-          border-inline-start: var(--day-picker-days-horizontal-gap) solid var(--brand-selected-color);
+          border-inline-start: var(--day-picker-days-horizontal-gap) solid var(--primary-selected-color);
           border-start-end-radius: var(--border-radius-small);
           border-end-end-radius: var(--border-radius-small);
         }
@@ -252,8 +252,8 @@
 
     .datePickerDaySelected.datePickerDayRangeEnd.datePickerAddToRangeStart {
       border-radius: var(--border-radius-small) !important;
-      border-color: var(--brand-color) !important;
-      background-color: var(--brand-color) !important;
+      border-color: var(--primary-color) !important;
+      background-color: var(--primary-color) !important;
 
       &:not(.datePickerHalfRangeSelected) {
         margin-inline-start: calc(var(--day-picker-days-horizontal-gap) * -1);
@@ -262,8 +262,8 @@
 
     .datePickerDaySelected.datePickerDayRangeStart.datePickerAddToRangeEnd {
       border-radius: var(--border-radius-small) !important;
-      border-color: var(--brand-color) !important;
-      background-color: var(--brand-color) !important;
+      border-color: var(--primary-color) !important;
+      background-color: var(--primary-color) !important;
 
       &:not(.datePickerHalfRangeSelected) {
         margin-inline-end: calc(var(--day-picker-days-horizontal-gap) * -1);
