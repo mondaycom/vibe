@@ -35,9 +35,5 @@
   &.selected:not(.disabled) {
     background-color: var(--primary-selected-color);
     border-radius: var(--border-radius-small);
-
-    :where(:global(.rebrand-theme)) & {
-      background-color: var(--brand-selected-color);
-    }
   }
 }

@@ -28,10 +28,6 @@
 
     &.selected {
       color: var(--primary-color);
-
-      :where(:global(.rebrand-theme)) & {
-        color: var(--brand-color);
-      }
     }
   }
 }
