@@ -77,6 +77,10 @@ input:checked:disabled + .control {
   border-radius: 50%;
 }
 
+:where(:global(.rebrand-theme)) .inputContainer input:checked:focus-visible + .control {
+  border-color: var(--brand-color);
+}
+
 .radioButton:hover .inputContainer input:enabled:checked + .control {
   border-color: var(--primary-hover-color);
 
