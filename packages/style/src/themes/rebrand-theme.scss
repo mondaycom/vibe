@@ -9,17 +9,20 @@
  * Tokens that derive from other tokens the same way in every theme sit in the mixins below.
  */
 
-/* Tokens derived from other semantic tokens. Identical in every rebrand theme. */
-@mixin rebrand-derived {
+/* Tokens derived from other semantic tokens. Identical in every rebrand theme, except the brand-selected tint,
+ * which needs more brand on dark surfaces to read as selected (hover keeps the same 9 point step). */
+@mixin rebrand-derived($brand-selected: 10%, $brand-selected-hover: 19%) {
   /* On-secondary variants follow their base tokens */
   --primary-on-secondary-color: var(--primary-color);
   --primary-hover-on-secondary-color: var(--primary-hover-color);
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
+  --ui-border-on-secondary-color: var(--ui-border-color);
+  --layout-border-on-secondary-color: var(--layout-border-color);
 
   /* Brand selected states tint the brand fill */
-  --brand-selected-color: color-mix(in srgb, var(--brand-color) 10%, transparent);
-  --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) 19%, transparent);
+  --brand-selected-color: color-mix(in srgb, var(--brand-color) #{$brand-selected}, transparent);
+  --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) #{$brand-selected-hover}, transparent);
 
   /* Semantic colour hovers */
   --positive-color-hover: color-mix(in srgb, var(--text-color-on-primary) 8%, var(--positive-color));
@@ -156,7 +159,7 @@ body.dark-app-theme.rebrand-theme,
   --positive-color: #2aad52;
   --negative-color: #ff4e61;
 
-  @include rebrand-derived;
+  @include rebrand-derived(16%, 25%);
   @include rebrand-state-layers(var(--primary-text-color));
   @include rebrand-shared;
 
@@ -221,7 +224,7 @@ body.black-app-theme.rebrand-theme,
   --positive-color: #35c060;
   --negative-color: #ff7d8d;
 
-  @include rebrand-derived;
+  @include rebrand-derived(16%, 25%);
   @include rebrand-state-layers(var(--primary-text-color));
   @include rebrand-shared;
 
