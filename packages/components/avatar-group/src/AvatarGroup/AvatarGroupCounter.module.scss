@@ -50,6 +50,11 @@ $avatar-size-xs: 20px;
       color: var(--text-color-on-brand);
       background-color: var(--brand-color);
     }
+
+    :where(:global(.rebrand-theme)) & > span > div:not(.disabled) {
+      color: inherit;
+      background-color: transparent;
+    }
   }
   &.dark {
     color: var(--text-color-on-inverted);
