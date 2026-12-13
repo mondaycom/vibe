@@ -53,10 +53,10 @@
 }
 
 .showBorder {
-  border: 1px solid var(--ui-border-color);
+  border: 1px solid var(--divider-color, var(--ui-border-color));
   .headerOpen {
     border-bottom: 1px solid;
-    border-color: var(--ui-border-color);
+    border-color: var(--divider-color, var(--ui-border-color));
   }
 }
 
