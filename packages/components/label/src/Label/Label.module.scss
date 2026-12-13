@@ -115,11 +115,19 @@
 
     svg path {
       fill: var(--primary-color);
+
+      :where(:global(.rebrand-theme)) & {
+        fill: var(--brand-color);
+      }
     }
 
     &.clickable:hover,
     &.clickable:active {
       background-color: var(--primary-background-hover-color);
+    }
+
+    :where(:global(.rebrand-theme)) & {
+      color: var(--brand-color);
     }
   }
 
