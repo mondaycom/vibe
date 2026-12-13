@@ -129,4 +129,77 @@ describe("DatePicker tests", () => {
     // Check that the month is displayed in Japanese
     expect(screen.getByText("3月")).toBeInTheDocument();
   });
+
+  it("should keep a day of the newly displayed month reachable by Tab after month navigation", () => {
+    renderDatePicker({ date: new Date(1992, 2, 17) });
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    const tabbableDays = screen.getAllByRole("gridcell").filter(day => day.getAttribute("tabindex") === "0");
+    expect(tabbableDays).toHaveLength(1);
+    expect(tabbableDays[0]).toHaveAccessibleName("1");
+  });
+
+  describe("hasAccessibleCalendarSemantics", () => {
+    it("should not change the day cell names, the grid name or announce the month by default", () => {
+      const { container } = renderDatePicker({ date: new Date(1992, 2, 17) });
+
+      expect(screen.getByRole("gridcell", { name: "17" })).toBeInTheDocument();
+      expect(container.querySelector("[aria-live]")).toBeNull();
+      expect(screen.getByRole("grid")).not.toHaveAccessibleName();
+    });
+
+    it("should announce the displayed month and four-digit year when opted in", () => {
+      const { container } = renderDatePicker({ date: new Date(1992, 2, 17), hasAccessibleCalendarSemantics: true });
+
+      const liveRegion = container.querySelector("[aria-live]");
+      expect(liveRegion).toHaveAttribute("aria-live", "polite");
+      expect(liveRegion).toHaveTextContent("March 1992");
+    });
+
+    it("should update the announced month when the displayed month changes", () => {
+      const { container } = renderDatePicker({ date: new Date(1992, 2, 17), hasAccessibleCalendarSemantics: true });
+
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+
+      expect(container.querySelector("[aria-live]")).toHaveTextContent("April 1992");
+    });
+
+    it("should name the calendar grid after the displayed month and year when opted in", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasAccessibleCalendarSemantics: true });
+
+      expect(screen.getByRole("grid")).toHaveAccessibleName("March 1992");
+    });
+
+    it("should name each day cell with its complete date including the weekday when opted in", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasAccessibleCalendarSemantics: true });
+
+      const selectedDay = screen.getByRole("gridcell", { name: "Tuesday, March 17th, 1992" });
+      expect(selectedDay).toHaveAttribute("aria-selected", "true");
+      // the day number stays visible, it is only hidden from assistive technologies
+      expect(selectedDay).toHaveTextContent("17");
+    });
+
+    it("should localize the announced month and the day cell names when opted in", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), locale: ja, hasAccessibleCalendarSemantics: true });
+
+      expect(screen.getByRole("grid")).toHaveAccessibleName("3月 1992");
+      expect(screen.getByRole("gridcell", { name: "1992年3月17日火曜日" })).toBeInTheDocument();
+    });
+
+    it("should keep working in range mode when opted in", () => {
+      renderDatePicker({
+        mode: "range",
+        date: new Date(1992, 2, 17),
+        endDate: new Date(1992, 2, 19),
+        hasAccessibleCalendarSemantics: true
+      });
+
+      expect(screen.getByRole("grid")).toHaveAccessibleName("March 1992");
+      expect(screen.getByRole("gridcell", { name: "Thursday, March 19th, 1992" })).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+    });
+  });
 });
