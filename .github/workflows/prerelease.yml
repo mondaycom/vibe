@@ -16,6 +16,14 @@ jobs:
     needs: build
     if: ${{ needs.build.outputs.has_changes == 'true' }}
     runs-on: ubuntu-latest
+    # npm trusted publishing (OIDC): no npm token is stored. npm matches this workflow's file name and the
+    # environment name below against the trusted publisher configured on npmjs.com for every published package.
+    environment: prerelease
+    permissions:
+      id-token: write # npm trusted publishing
+      contents: read
+      pull-requests: write # find the PR and comment the prerelease versions
+      issues: write # PR comments are created through the issues API
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,10 +50,6 @@ jobs:
           echo "$json_output" >> $GITHUB_OUTPUT
           echo 'EOF' >> $GITHUB_OUTPUT
       - run: yarn config set registry https://registry.npmjs.org/
-      - name: Setup .npmrc for publish
-        run: npm set "//registry.npmjs.org/:_authToken=$NODE_AUTH_TOKEN"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.npm_token }}
       - name: Publish new versions
         run: yarn lerna publish from-package --dist-tag prerelease -y
       - name: Get current PR id

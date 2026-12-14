@@ -1,6 +1,6 @@
 {
   "name": "@vibe/icon",
-  "version": "4.0.12",
+  "version": "4.0.13",
   "description": "Vibe sub-package for icon components",
   "repository": {
     "type": "git",
@@ -38,7 +38,7 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/shared": "4.0.10",
+    "@vibe/shared": "4.0.11",
     "classnames": "^2.5.1",
     "dompurify": "^3.4.16",
     "es-toolkit": "^1.39.10",
