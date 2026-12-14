@@ -17,10 +17,6 @@
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
 
-  /* Dividers separate content, so they use the layout border. Base themes leave it unset and keep each
-   * component's current colour (see the var() fallbacks in MenuTitle, Accordion, ExpandCollapse and TabList). */
-  --divider-color: var(--layout-border-color);
-
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) 10%, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) 19%, transparent);
