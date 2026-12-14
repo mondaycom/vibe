@@ -10,8 +10,8 @@ jobs:
     name: Commit Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
 
-      - uses: YossiSaadi/commitlint-github-action@vibe-fork/support-merge_group-event
+      - uses: YossiSaadi/commitlint-github-action@1958c9f80df97cb0dfb4ab32bb816a23aa281e4a # vibe-fork/support-merge_group-event
