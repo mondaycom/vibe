@@ -33,7 +33,10 @@ export const colorsMap = [
     description: "Use for selected, checked, on and progress states, such as a checked checkbox or the selected tab"
   },
   { color: "--accent-hover-color", description: "Use only as a hover on accent color" },
-  { color: "--accent-selected-color", description: "Use as a light fill for selected accent items, such as a slider track" },
+  {
+    color: "--accent-selected-color",
+    description: "Use as a light fill for selected accent items, such as a slider track"
+  },
   { color: "--primary-text-color", description: "Use for default text color" },
   {
     color: "--primary-text-on-secondary-color",
