@@ -43,6 +43,7 @@
 .kindFill {
   &.colorPrimary {
     background-color: var(--accent-color);
+    color: var(--text-color-on-accent);
 
     svg path {
       fill: var(--accent-color);
