@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.11](https://github.com/mondaycom/vibe/compare/@vibe/shared@4.0.10...@vibe/shared@4.0.11) (2026-12-08)
+
+
+### Bug Fixes
+
+* **shared:** trivial changes to trigger a release of all packages ([#3619](https://github.com/mondaycom/vibe/issues/3619)) ([e1ee1dc](https://github.com/mondaycom/vibe/commit/e1ee1dcb680b31e85cc831d725cf2c70030794ec))
+
+
+
+
+
 ## [4.0.10](https://github.com/mondaycom/vibe/compare/@vibe/shared@4.0.9...@vibe/shared@4.0.10) (2026-09-01)
 
 **Note:** Version bump only for package @vibe/shared
