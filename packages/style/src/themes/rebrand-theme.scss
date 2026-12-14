@@ -21,6 +21,12 @@
   --brand-selected-color: color-mix(in srgb, var(--brand-color) 10%, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) 19%, transparent);
 
+  /* Accent follows the brand: selected, checked, on and progress states */
+  --accent-color: var(--brand-color);
+  --accent-hover-color: var(--brand-hover-color);
+  --accent-selected-color: var(--brand-selected-color);
+  --text-color-on-accent: var(--text-color-on-brand);
+
   /* Semantic colour hovers */
   --positive-color-hover: color-mix(in srgb, var(--text-color-on-primary) 8%, var(--positive-color));
   --negative-color-hover: color-mix(in srgb, var(--text-color-on-primary) 8%, var(--negative-color));

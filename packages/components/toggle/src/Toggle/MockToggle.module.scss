@@ -22,13 +22,9 @@
   }
 
   &.selected {
-    background-color: var(--primary-color);
+    background-color: var(--accent-color);
     &::after {
       inset-inline-start: 20px;
-    }
-
-    :where(:global(.rebrand-theme)) & {
-      background-color: var(--brand-color);
     }
   }
 

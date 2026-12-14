@@ -171,19 +171,11 @@
 }
 
 .typePrimaryNumberContainer {
-  background-color: var(--primary-color);
-
-  :where(:global(.rebrand-theme)) & {
-    background-color: var(--brand-color);
-  }
+  background-color: var(--accent-color);
 }
 
 .typePrimaryNumberContainer:hover {
-  background-color: var(--primary-hover-color);
-
-  :where(:global(.rebrand-theme)) & {
-    background-color: var(--brand-hover-color);
-  }
+  background-color: var(--accent-hover-color);
 }
 
 .typeDangerNumberContainer {
@@ -212,11 +204,7 @@
 }
 
 .statusActiveNumberContainer {
-  box-shadow: 0 0 0 4px var(--primary-background-color), 0 0 0 6px var(--primary-color);
-
-  :where(:global(.rebrand-theme)) & {
-    box-shadow: 0 0 0 4px var(--primary-background-color), 0 0 0 6px var(--brand-color);
-  }
+  box-shadow: 0 0 0 4px var(--primary-background-color), 0 0 0 6px var(--accent-color);
 }
 
 .statusActiveNumberContainer.typeDangerNumberContainer {

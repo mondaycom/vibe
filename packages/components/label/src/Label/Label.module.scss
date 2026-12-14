@@ -42,27 +42,15 @@
 
 .kindFill {
   &.colorPrimary {
-    background-color: var(--primary-color);
+    background-color: var(--accent-color);
 
     svg path {
-      fill: var(--primary-color);
-
-      :where(:global(.rebrand-theme)) & {
-        fill: var(--brand-color);
-      }
+      fill: var(--accent-color);
     }
 
     &.clickable:hover,
     &.clickable:active {
-      background-color: var(--primary-hover-color);
-
-      :where(:global(.rebrand-theme)) & {
-        background-color: var(--brand-hover-color);
-      }
-    }
-
-    :where(:global(.rebrand-theme)) & {
-      background-color: var(--brand-color);
+      background-color: var(--accent-hover-color);
     }
   }
 
@@ -111,23 +99,15 @@
   }
 
   &.colorPrimary {
-    color: var(--primary-color);
+    color: var(--accent-color);
 
     svg path {
-      fill: var(--primary-color);
-
-      :where(:global(.rebrand-theme)) & {
-        fill: var(--brand-color);
-      }
+      fill: var(--accent-color);
     }
 
     &.clickable:hover,
     &.clickable:active {
       background-color: var(--primary-background-hover-color);
-    }
-
-    :where(:global(.rebrand-theme)) & {
-      color: var(--brand-color);
     }
   }
 

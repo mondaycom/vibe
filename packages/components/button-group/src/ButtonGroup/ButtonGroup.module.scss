@@ -35,22 +35,13 @@
     // }
 
     &.activeButton {
-      background-color: var(--primary-selected-color);
-      border-color: var(--primary-color);
+      background-color: var(--accent-selected-color);
+      border-color: var(--accent-color);
       border-inline-start-width: 1px;
       border-inline-end-width: 1px;
 
       &:hover {
-        background-color: var(--primary-selected-color);
-
-        :where(:global(.rebrand-theme)) & {
-          background-color: var(--brand-selected-color);
-        }
-      }
-
-      :where(:global(.rebrand-theme)) & {
-        background-color: var(--brand-selected-color);
-        border-color: var(--brand-color);
+        background-color: var(--accent-selected-color);
       }
     }
 

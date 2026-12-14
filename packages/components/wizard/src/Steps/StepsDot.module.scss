@@ -1,12 +1,8 @@
 @import "~@vibe/style/dist/mixins";
 
 @mixin active-step-dot {
-  background: var(--primary-color);
+  background: var(--accent-color);
   transform: scale(1.3);
-
-  :where(:global(.rebrand-theme)) & {
-    background: var(--brand-color);
-  }
 }
 
 .dot {

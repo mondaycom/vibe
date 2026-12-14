@@ -1,15 +1,11 @@
 .track {
   position: absolute;
   border-radius: inherit;
-  background-color: var(--primary-selected-color);
+  background-color: var(--accent-selected-color);
   height: inherit;
   top: 50%;
   transform: translateY(-50%);
   width: 100%;
-
-  :where(:global(.rebrand-theme)) & {
-    background-color: var(--brand-selected-color);
-  }
 }
 
 .positive {

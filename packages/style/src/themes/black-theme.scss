@@ -42,6 +42,11 @@
   --brand-selected-color: #133774;
   --brand-selected-hover-color: #0d2e65;
 
+  /* Accent: selected, checked, on and progress states. Matches primary until the next major. */
+  --accent-color: #0073ea;
+  --accent-hover-color: #0060b9;
+  --accent-selected-color: #133774;
+
   --positive-color: #00854d;
   --positive-color-hover: #007038;
   --positive-color-selected: #025231;
@@ -56,6 +61,7 @@
   --warning-color-selected-hover: #402f00;
 
   --text-color-on-brand: #ffffff;
+  --text-color-on-accent: #ffffff;
   --color-surface: #212121;
   --grey-background-color: #111111;
 
