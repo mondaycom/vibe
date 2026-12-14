@@ -17,10 +17,6 @@
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
 
-  /* Disabled controls drop the control border. The checkbox fill alone is too faint on light surfaces
-   * (about 1.1:1), so its shape comes from the softer layout border. Base themes leave it unset. */
-  --disabled-border-color: var(--layout-border-color);
-
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) 10%, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) 19%, transparent);
