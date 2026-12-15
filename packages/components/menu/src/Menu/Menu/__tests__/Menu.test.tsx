@@ -63,6 +63,68 @@ const renderComponent = ({ ...props } = {}) => {
   );
 };
 
+describe("<Menu /> disabled item keyboard traversal", () => {
+  const disabledItemId = "disabled-item";
+  const lastItemId = "last-item";
+
+  const renderWithDisabledItem = ({ ...props } = {}) =>
+    render(
+      <Menu {...props} aria-label="menu">
+        <MenuItem title="first" id="first-item" />
+        <MenuItem title="disabled" id={disabledItemId} disabled disableReason="Not available" />
+        <MenuItem title="last" id={lastItemId} />
+      </Menu>
+    );
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("skips the disabled item by default, preserving existing behavior", () => {
+    const menuComponent = renderWithDisabledItem();
+    const menuElement = menuComponent.getByLabelText("menu");
+
+    act(() => {
+      fireEvent.keyDown(menuElement, { key: "ArrowDown" });
+      fireEvent.keyDown(menuElement, { key: "ArrowDown" });
+    });
+
+    expect(menuElement).toHaveAttribute("aria-activedescendant", lastItemId);
+  });
+
+  it("lands on the disabled item when shouldFocusDisabledItems is enabled", () => {
+    const menuComponent = renderWithDisabledItem({ shouldFocusDisabledItems: true });
+    const menuElement = menuComponent.getByLabelText("menu");
+
+    act(() => {
+      fireEvent.keyDown(menuElement, { key: "ArrowDown" });
+      fireEvent.keyDown(menuElement, { key: "ArrowDown" });
+    });
+
+    expect(menuElement).toHaveAttribute("aria-activedescendant", disabledItemId);
+  });
+
+  it("does not activate the disabled item it lands on", () => {
+    const onClick = vi.fn();
+    const menuComponent = render(
+      <Menu shouldFocusDisabledItems aria-label="menu">
+        <MenuItem title="first" id="first-item" />
+        <MenuItem title="disabled" id={disabledItemId} disabled onClick={onClick} />
+      </Menu>
+    );
+    const menuElement = menuComponent.getByLabelText("menu");
+
+    act(() => {
+      fireEvent.keyDown(menuElement, { key: "ArrowDown" });
+      fireEvent.keyDown(menuElement, { key: "ArrowDown" });
+      fireEvent.keyDown(menuElement, { key: "Enter" });
+    });
+
+    expect(menuElement).toHaveAttribute("aria-activedescendant", disabledItemId);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+});
+
 describe.skip("<Menu />", () => {
   afterEach(() => {
     cleanup();

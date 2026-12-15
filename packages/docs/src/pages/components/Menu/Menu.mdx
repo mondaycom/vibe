@@ -62,6 +62,10 @@ import { Menu } from "@vibe/core";
     <>
       Ensure menu items have clear, descriptive text or use appropriate <code>ariaLabel</code> props on individual menu
       items for icon-only items.
+    </>,
+    <>
+      Use <code>shouldFocusDisabledItems</code> to keep disabled items reachable by arrow-key navigation so keyboard and
+      screen reader users can perceive them and their <code>disableReason</code> tooltips. Activation remains blocked.
     </>
   ]}
 />
@@ -75,6 +79,10 @@ import { Menu } from "@vibe/core";
 ### Menu with icons
 
 <Canvas of={MenuStories.MenuWithIcons} />
+
+### Menu with focusable disabled items
+
+<Canvas of={MenuStories.MenuWithFocusableDisabledItems} />
 
 ## Do’s and Don’ts
 

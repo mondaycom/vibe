@@ -8,6 +8,7 @@ export interface UseFocusOnMountProps {
   getNextSelectableIndex: (index: number) => number | null;
   updateActiveItemIndex: (index: number) => void;
   setIsInitialFocusSet: (state: boolean) => void;
+  shouldFocusDisabledItems?: boolean;
 }
 
 export const useFocusOnMount = ({
@@ -15,14 +16,15 @@ export const useFocusOnMount = ({
   focusChildOnMount,
   getNextSelectableIndex,
   updateActiveItemIndex,
-  setIsInitialFocusSet
+  setIsInitialFocusSet,
+  shouldFocusDisabledItems = false
 }: UseFocusOnMountProps) => {
   useEffect(() => {
     if (focusItemIndexOnMount === -1) {
       return;
     }
 
-    const indexToFocusOnMount = isMenuChildSelectable(focusChildOnMount)
+    const indexToFocusOnMount = isMenuChildSelectable(focusChildOnMount, shouldFocusDisabledItems)
       ? focusItemIndexOnMount
       : getNextSelectableIndex(focusItemIndexOnMount);
 
@@ -32,5 +34,12 @@ export const useFocusOnMount = ({
         setIsInitialFocusSet(true);
       });
     }
-  }, [focusChildOnMount, focusItemIndexOnMount, getNextSelectableIndex, setIsInitialFocusSet, updateActiveItemIndex]);
+  }, [
+    focusChildOnMount,
+    focusItemIndexOnMount,
+    getNextSelectableIndex,
+    setIsInitialFocusSet,
+    shouldFocusDisabledItems,
+    updateActiveItemIndex
+  ]);
 };

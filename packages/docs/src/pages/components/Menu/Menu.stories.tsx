@@ -85,6 +85,21 @@ export const MenuWithIcons = {
   name: "Menu with icons"
 };
 
+export const MenuWithFocusableDisabledItems = {
+  render: () => (
+    <Flex>
+      <DialogContentContainer>
+        <Menu shouldFocusDisabledItems focusItemIndexOnMount={0} aria-label="Actions menu">
+          <MenuItem icon={Email} title="Send" />
+          <MenuItem icon={Delete} title="Delete" disabled disableReason="You do not have permission to delete" />
+          <MenuItem icon={Info} title="More info" />
+        </Menu>
+      </DialogContentContainer>
+    </Flex>
+  ),
+  name: "Menu with focusable disabled items"
+};
+
 export const MenuWithSubMenu = {
   render: () => (
     <Flex>

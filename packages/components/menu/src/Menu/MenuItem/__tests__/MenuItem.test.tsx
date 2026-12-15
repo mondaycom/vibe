@@ -133,6 +133,28 @@ describe("<MenuItem />", () => {
     expect(labelTextElement).toHaveClass("kindLine");
   });
 
+  describe("accessibility", () => {
+    it("should not emit aria-selected, which is invalid on the menuitem role", () => {
+      const { getByRole } = render(<MenuItem title={title} index={0} activeItemIndex={0} />);
+      expect(getByRole("menuitem")).not.toHaveAttribute("aria-selected");
+    });
+
+    it("should mark the active item with aria-current", () => {
+      const { getByRole } = render(<MenuItem title={title} index={0} activeItemIndex={0} />);
+      expect(getByRole("menuitem")).toHaveAttribute("aria-current", "true");
+    });
+
+    it("should expose disabled items as aria-disabled", () => {
+      const { getByRole } = render(<MenuItem title={title} disabled />);
+      expect(getByRole("menuitem")).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("should not emit aria-disabled on enabled items", () => {
+      const { getByRole } = render(<MenuItem title={title} />);
+      expect(getByRole("menuitem")).not.toHaveAttribute("aria-disabled");
+    });
+  });
+
   describe.skip("click", () => {
     it("should call the callback on click", async () => {
       const onClick = vi.fn();

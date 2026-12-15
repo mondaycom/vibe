@@ -79,6 +79,13 @@ export interface MenuProps extends VibeComponentProps {
    */
   shouldScrollMenu?: boolean;
   /**
+   * If true, disabled menu items remain reachable by arrow-key navigation and are announced as
+   * `aria-disabled` instead of being skipped. Activation stays blocked, matching the WAI-ARIA menu
+   * pattern, which makes disabled items and their `disableReason` tooltips perceivable to keyboard
+   * and screen reader users.
+   */
+  shouldFocusDisabledItems?: boolean;
+  /**
    * The menu items.
    */
   children?: ElementContent;
@@ -103,6 +110,7 @@ const Menu = forwardRef(
       isSubMenu = false,
       useDocumentEventListeners = false,
       shouldScrollMenu = false,
+      shouldFocusDisabledItems = false,
       "data-testid": dataTestId
     }: MenuProps,
     forwardedRef: React.ForwardedRef<HTMLElement>
@@ -167,7 +175,8 @@ const Menu = forwardRef(
     useCloseMenuOnKeyEvent({ hasOpenSubMenu, onCloseMenu, ref, onClose, isSubMenu, useDocumentEventListeners });
 
     const { getNextSelectableIndex, getPreviousSelectableIndex } = useAdjacentSelectableMenuIndex({
-      children: children as ReactElement[]
+      children: children as ReactElement[],
+      shouldFocusDisabledItems
     });
     useMenuKeyboardNavigation({
       hasOpenSubMenu,
@@ -190,7 +199,8 @@ const Menu = forwardRef(
       focusChildOnMount: children[focusItemIndexOnMount] as ReactElement,
       getNextSelectableIndex,
       updateActiveItemIndex,
-      setIsInitialFocusSet: setIsInitialSelectedState
+      setIsInitialFocusSet: setIsInitialSelectedState,
+      shouldFocusDisabledItems
     });
 
     const onMouseMove = useCallback(() => {
