@@ -1,6 +1,7 @@
 /**
  * Rebrand overrides (inverted CTA, purple brand, warm surfaces), behind the monolith's design_facelift flag.
- * Not a theme: each block overrides an existing theme when <body> also has `rebrand-theme`.
+ * Not a theme: each block overrides an existing theme when <body> also has `rebrand-theme`, when an element has both
+ * classes, or on a themed section inside a `rebrand-theme` element.
  * Values: mf-topbar/src/styles/themes/facelift.css (73ea854), default blocks + brand purple layer.
  *
  * Structure: each theme block declares its primitives (`--primitive-*`) and the semantic tokens consume
@@ -59,7 +60,11 @@
   --prompt-box-border-radius: var(--border-radius-large);
 }
 
-body.light-app-theme.rebrand-theme {
+body.light-app-theme.rebrand-theme,
+.light-app-theme.rebrand-theme,
+.rebrand-theme .light-app-theme,
+.default-app-theme.rebrand-theme,
+.rebrand-theme .default-app-theme {
   /* Primitives */
   --primitive-brand-purple: #792cdc;
   --primitive-inverted: #242424;
@@ -103,6 +108,7 @@ body.light-app-theme.rebrand-theme {
   --dialog-background-color: var(--primitive-surface-raised);
   --disabled-background-color: #f5f3ee;
   --label-background-color: #fcfcfa;
+  --backdrop-color: rgba(36, 32, 24, 0.7); /* warm scrim: the base navy tint clashes with the sand surfaces */
 
   /* Borders */
   --layout-border-color: #e8e6de;
@@ -121,7 +127,9 @@ body.light-app-theme.rebrand-theme {
   --color-highlight_blue-rgb: 243, 242, 240; /* stylelint-disable-line custom-property-pattern */
 }
 
-body.dark-app-theme.rebrand-theme {
+body.dark-app-theme.rebrand-theme,
+.dark-app-theme.rebrand-theme,
+.rebrand-theme .dark-app-theme {
   /* Primitives */
   --primitive-brand-purple: #c48fff;
   --primitive-inverted: #ffffff;
@@ -164,6 +172,7 @@ body.dark-app-theme.rebrand-theme {
   --dialog-background-color: var(--primitive-surface-raised);
   --label-background-color: var(--primitive-surface-raised);
   --disabled-background-color: var(--primitive-surface-raised);
+  --backdrop-color: rgba(16, 15, 14, 0.7); /* warm scrim: the base navy tint clashes with the warm surfaces */
 
   /* Borders */
   --layout-border-color: #302f2e;
@@ -182,7 +191,9 @@ body.dark-app-theme.rebrand-theme {
   --color-highlight_blue-rgb: 36, 35, 34; /* stylelint-disable-line custom-property-pattern */
 }
 
-body.black-app-theme.rebrand-theme {
+body.black-app-theme.rebrand-theme,
+.black-app-theme.rebrand-theme,
+.rebrand-theme .black-app-theme {
   /* Primitives */
   --primitive-brand-purple: #c48fff;
   --primitive-inverted: #ffffff;
@@ -226,6 +237,7 @@ body.black-app-theme.rebrand-theme {
   --dialog-background-color: var(--primitive-surface-raised);
   --label-background-color: var(--primitive-surface-raised);
   --disabled-background-color: #3f3f3f;
+  --backdrop-color: rgba(17, 17, 17, 0.7);
 
   /* Borders */
   --layout-border-color: #4a4844;
