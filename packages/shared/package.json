@@ -1,6 +1,6 @@
 {
   "name": "@vibe/shared",
-  "version": "4.0.10",
+  "version": "4.0.11",
   "description": "Shared utilities for Vibe packages",
   "repository": {
     "type": "git",
