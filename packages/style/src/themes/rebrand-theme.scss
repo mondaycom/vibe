@@ -17,6 +17,9 @@
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
 
+  /* On-primary hovers are a state layer: the primary colour at 8% over the on-primary fill */
+  --on-primary-hover-color: color-mix(in srgb, var(--primary-color) 8%, var(--text-color-on-primary));
+
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) 10%, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) 19%, transparent);

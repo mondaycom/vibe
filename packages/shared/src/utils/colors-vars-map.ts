@@ -46,6 +46,7 @@ export const colorsMap = [
   },
   { color: "--text-color-on-inverted", description: "Inverted text color (opposite of primary text color)" },
   { color: "--text-color-on-primary", description: "Use for text on primary color" },
+  { color: "--on-primary-hover-color", description: "Use as hover on elements filled with the on-primary color" },
   { color: "--fixed-light-color", description: "Use as color that should remain light in all themes" },
   { color: "--fixed-dark-color", description: "Use as color that should remain dark in all themes" },
   // states
