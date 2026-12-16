@@ -31,7 +31,7 @@
   --ui-background-color: #4d4d4d;
   --ui-background-hover-color: #3b3b3b;
   --layout-border-color: #636363;
-  --divider-color: #8d8d8d;
+  --divider-color: var(--ui-border-color);
 
   --placeholder-color: #aaaaaa;
   --icon-color: #aaaaaa;
