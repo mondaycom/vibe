@@ -18,6 +18,9 @@
   --secondary-text-color: #676879;
   --text-color-on-inverted: #ffffff;
   --text-color-on-primary: #ffffff;
+  /* Transition token (see rebrand-theme.scss): the current grey here, the state layer in the rebrand.
+   * At the next major it takes the state layer here too. */
+  --on-primary-hover-color: #e6e9ef;
   --disabled-text-color: rgba(50, 51, 56, var(--disabled-component-opacity));
   --inverted-color-background: #323338;
 
@@ -33,10 +36,16 @@
   --ui-background-color: #e7e9ef;
   --ui-background-hover-color: #d8d9e0;
   --layout-border-color: #d0d4e4;
+  /* Transition token (see rebrand-theme.scss): the UI border here, the layout border in the rebrand.
+   * At the next major it takes the layout border here too. */
+  --divider-color: var(--ui-border-color);
 
   --placeholder-color: #676879;
   --icon-color: #676879;
   --disabled-background-color: #ecedf5;
+  /* Transition token (see rebrand-theme.scss): the UI border here, the layout border in the rebrand.
+   * At the next major it takes the layout border here too. */
+  --disabled-border-color: var(--ui-border-color);
   --link-color: #1f76c2;
 
   --brand-color: #0073ea;
