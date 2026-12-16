@@ -43,9 +43,9 @@
   --brand-selected-hover-color: #0d2e65;
 
   /* Accent: selected, checked, on and progress states. Matches primary until the next major. */
-  --accent-color: #0073ea;
-  --accent-hover-color: #0060b9;
-  --accent-selected-color: #133774;
+  --accent-color: var(--primary-color);
+  --accent-hover-color: var(--primary-hover-color);
+  --accent-selected-color: var(--primary-selected-color);
 
   --positive-color: #00854d;
   --positive-color-hover: #007038;
@@ -61,7 +61,7 @@
   --warning-color-selected-hover: #402f00;
 
   --text-color-on-brand: #ffffff;
-  --text-color-on-accent: #ffffff;
+  --text-color-on-accent: var(--text-color-on-primary);
   --color-surface: #212121;
   --grey-background-color: #111111;
 
