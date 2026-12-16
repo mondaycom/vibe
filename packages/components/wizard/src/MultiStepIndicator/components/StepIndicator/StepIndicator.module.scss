@@ -238,6 +238,11 @@
   border: none;
 }
 
+.statusPendingNumberContainer.typePrimaryNumberContainer:hover {
+  background-color: var(--accent-color);
+  color: var(--text-color-on-accent);
+}
+
 .statusPendingNumberContainer.typeDangerNumberContainer:hover {
   background-color: var(--negative-color);
 }
