@@ -17,7 +17,8 @@
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
 
-  /* Dividers separate content, so they use the soft layout border */
+  /* Transition token. Dividers separate content, so they use the soft layout border.
+   * Base themes alias --ui-border-color until the next major. */
   --divider-color: var(--layout-border-color);
 
   /* Brand selected states tint the brand fill */

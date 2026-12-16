@@ -31,6 +31,8 @@
   --ui-background-color: #4d4d4d;
   --ui-background-hover-color: #3b3b3b;
   --layout-border-color: #636363;
+  /* Transition token (see rebrand-theme.scss): the UI border here, the layout border in the rebrand.
+   * At the next major it takes the layout border here too. */
   --divider-color: var(--ui-border-color);
 
   --placeholder-color: #aaaaaa;
