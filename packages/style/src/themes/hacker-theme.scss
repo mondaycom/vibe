@@ -15,6 +15,8 @@
   --primary-text-color: #d5d8df;
   --secondary-text-color: #9699a6;
   --text-color-on-inverted: #323338;
+  /* Transition token (see rebrand-theme.scss): the current grey here, the state layer in the rebrand.
+   * At the next major it takes the state layer here too. */
   --on-primary-hover-color: #e6e9ef;
   --disabled-text-color: rgba(238, 238, 238, var(--disabled-component-opacity));
   --inverted-color-background: #ffffff;
