@@ -28,6 +28,10 @@
    * Base themes keep #e6e9ef until the next major. */
   --on-primary-hover-color: color-mix(in srgb, var(--primary-color) 8%, var(--text-color-on-primary));
 
+  /* Transition token. Dividers separate content, so they use the soft layout border.
+   * Base themes alias --ui-border-color until the next major. */
+  --divider-color: var(--layout-border-color);
+
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) #{$brand-selected}, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) #{$brand-selected-hover}, transparent);
