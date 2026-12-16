@@ -20,6 +20,10 @@
   --ui-border-on-secondary-color: var(--ui-border-color);
   --layout-border-on-secondary-color: var(--layout-border-color);
 
+  /* Transition token. Disabled controls use the soft layout border instead of the control border.
+   * Base themes alias --ui-border-color until the next major. */
+  --disabled-border-color: var(--layout-border-color);
+
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) #{$brand-selected}, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) #{$brand-selected-hover}, transparent);

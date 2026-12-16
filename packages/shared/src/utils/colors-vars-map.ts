@@ -102,6 +102,7 @@ export const colorsMap = [
     color: "--disabled-background-color",
     description: "Use as background for disabled elements (ui hovers or elements)"
   },
+  { color: "--disabled-border-color", description: "Use as border for disabled controls, such as a checkbox" },
   { color: "--disabled-text-color", description: "Use as text in disabled components" },
   {
     color: "--disabled-background-on-secondary-color",
