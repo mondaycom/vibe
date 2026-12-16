@@ -3,6 +3,57 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.4.4](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.3...@vibe/docs@4.4.4) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.4.3](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.2...@vibe/docs@4.4.3) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.4.2](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.1...@vibe/docs@4.4.2) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.4.1](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.0...@vibe/docs@4.4.1) (2026-11-25)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+# [4.4.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.3.6...@vibe/docs@4.4.0) (2026-11-23)
+
+
+### Features
+
+* **style:** rebrand overrides for light, dark and black themes ([#3545](https://github.com/mondaycom/vibe/issues/3545)) ([16f6178](https://github.com/mondaycom/vibe/commit/16f6178974db2e0c3dd6b4bcf92a9003123b3b57))
+
+
+
+
+
+## [4.3.6](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.3.5...@vibe/docs@4.3.6) (2026-11-05)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
 ## [4.3.5](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.3.4...@vibe/docs@4.3.5) (2026-10-19)
 
 **Note:** Version bump only for package @vibe/docs

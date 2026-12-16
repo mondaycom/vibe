@@ -7,9 +7,6 @@ on:
         description: Whether to skip release-only build artifacts (mocked classnames, metadata) to speed up CI checks.
         type: boolean
         default: false
-    secrets:
-      npm_token:
-        required: true
     outputs:
       has_changes:
         description: Whether there are any changes in the monorepo.
@@ -23,13 +20,11 @@ jobs:
       has_changes: ${{ steps.check-changed-packages.outputs.has_changes }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Run Setup
         uses: ./.github/actions/setup
-        with:
-          npm_token: ${{ secrets.npm_token }}
       - id: check-changed-packages
         uses: ./.github/actions/check-changed-packages
       - id: determine-since-flag
@@ -44,7 +39,7 @@ jobs:
         run: yarn lerna run build $SINCE_FLAG --include-dependencies
       - name: Upload
         if: ${{ steps.check-changed-packages.outputs.has_changes == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ci-builds-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

@@ -3,6 +3,50 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.3.1](https://github.com/mondaycom/vibe/compare/@vibe/style@4.3.0...@vibe/style@4.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **shared:** trivial changes to trigger a release of all packages ([#3619](https://github.com/mondaycom/vibe/issues/3619)) ([e1ee1dc](https://github.com/mondaycom/vibe/commit/e1ee1dcb680b31e85cc831d725cf2c70030794ec))
+
+
+
+
+
+# [4.3.0](https://github.com/mondaycom/vibe/compare/@vibe/style@4.2.1...@vibe/style@4.3.0) (2026-12-08)
+
+
+### Features
+
+* **style:** apply rebrand tokens to themed sections ([#3618](https://github.com/mondaycom/vibe/issues/3618)) ([740f35a](https://github.com/mondaycom/vibe/commit/740f35a9737da732bbc307e49d8d40f7828e6fd9))
+
+
+
+
+
+## [4.2.1](https://github.com/mondaycom/vibe/compare/@vibe/style@4.2.0...@vibe/style@4.2.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **style:** add warm backdrop-color override to rebrand themes ([#3564](https://github.com/mondaycom/vibe/issues/3564)) ([d9232e1](https://github.com/mondaycom/vibe/commit/d9232e18515609f4266f1261d812830b765d900f))
+
+
+
+
+
+# [4.2.0](https://github.com/mondaycom/vibe/compare/@vibe/style@4.1.0...@vibe/style@4.2.0) (2026-11-23)
+
+
+### Features
+
+* **style:** rebrand overrides for light, dark and black themes ([#3545](https://github.com/mondaycom/vibe/issues/3545)) ([16f6178](https://github.com/mondaycom/vibe/commit/16f6178974db2e0c3dd6b4bcf92a9003123b3b57))
+
+
+
+
+
 # [4.1.0](https://github.com/mondaycom/vibe/compare/@vibe/style@4.0.0...@vibe/style@4.1.0) (2026-08-11)
 
 

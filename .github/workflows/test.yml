@@ -10,9 +10,6 @@ on:
         description: Whether there are any changes in the monorepo.
         type: string
         required: true
-    secrets:
-      npm_token:
-        required: true
 
 jobs:
   checks:
@@ -29,13 +26,11 @@ jobs:
           - name: "Stylelint"
             command: "stylelint"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Run Setup
         uses: ./.github/actions/setup
-        with:
-          npm_token: ${{ secrets.npm_token }}
       - id: determine-since-flag
         uses: ./.github/actions/determine-lerna-since-flag
       - uses: ./.github/actions/download-builds
@@ -50,15 +45,15 @@ jobs:
   testkit-tests:
     name: Testkit Unit Tests
     if: ${{ inputs.has_changes == 'true' }}
-    runs-on: ubuntu-latest
+    # Pinned: `playwright install --with-deps` (Playwright 1.57) fails on Ubuntu 26.04, which ubuntu-latest is migrating to
+    # (https://github.com/actions/runner-images/issues/14748). Unpin after upgrading Playwright to a version that supports 26.04.
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Run Setup
         uses: ./.github/actions/setup
-        with:
-          npm_token: ${{ secrets.npm_token }}
       - id: determine-since-flag
         uses: ./.github/actions/determine-lerna-since-flag
       - uses: ./.github/actions/download-builds
@@ -71,7 +66,7 @@ jobs:
           WORKERS: "50%"
         shell: bash
         run: yarn lerna run test:changed $SINCE_FLAG --scope "@vibe/testkit"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ always() }}
         with:
           name: test-results

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/icon@4.0.12...@vibe/icon@4.0.13) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/icon
+
+
+
+
+
 ## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/icon@4.0.11...@vibe/icon@4.0.12) (2026-10-19)
 
 

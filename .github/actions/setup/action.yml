@@ -1,15 +1,10 @@
 name: "CI/CD setup"
 description: "Setup the CI/CD environment"
 
-inputs:
-  npm_token:
-    description: "NPM token secret"
-    required: true
-
 runs:
   using: "composite"
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
         node-version-file: ".nvmrc"
         registry-url: https://registry.npmjs.org/
@@ -18,7 +13,9 @@ runs:
       run: yarn
       shell: bash
       env:
-        NODE_AUTH_TOKEN: ${{ inputs.npm_token }}
+        # All dependencies are public, so the install runs without registry credentials.
+        # The empty value also hides a token set at job level from dependency install scripts.
+        NODE_AUTH_TOKEN: ""
 
     - name: Check for uncommitted changes in yarn.lock
       shell: bash

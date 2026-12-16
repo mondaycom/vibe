@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.1.21](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.1.20...@vibe/dialog@4.1.21) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/dialog
+
+
+
+
+
+## [4.1.20](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.1.19...@vibe/dialog@4.1.20) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/dialog
+
+
+
+
+
+## [4.1.19](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.1.18...@vibe/dialog@4.1.19) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/dialog
+
+
+
+
+
+## [4.1.18](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.1.17...@vibe/dialog@4.1.18) (2026-11-23)
+
+**Note:** Version bump only for package @vibe/dialog
+
+
+
+
+
 ## [4.1.17](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.1.16...@vibe/dialog@4.1.17) (2026-10-19)
 
 **Note:** Version bump only for package @vibe/dialog

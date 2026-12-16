@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.27](https://github.com/mondaycom/vibe/compare/@vibe/tooltip@4.0.26...@vibe/tooltip@4.0.27) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/tooltip
+
+
+
+
+
+## [4.0.26](https://github.com/mondaycom/vibe/compare/@vibe/tooltip@4.0.25...@vibe/tooltip@4.0.26) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/tooltip
+
+
+
+
+
+## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/tooltip@4.0.24...@vibe/tooltip@4.0.25) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/tooltip
+
+
+
+
+
+## [4.0.24](https://github.com/mondaycom/vibe/compare/@vibe/tooltip@4.0.23...@vibe/tooltip@4.0.24) (2026-11-23)
+
+**Note:** Version bump only for package @vibe/tooltip
+
+
+
+
+
 ## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/tooltip@4.0.22...@vibe/tooltip@4.0.23) (2026-10-19)
 
 **Note:** Version bump only for package @vibe/tooltip

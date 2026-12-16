@@ -20,7 +20,7 @@ jobs:
     continue-on-error: true
     steps:
       - name: Send Slack notification
-        uses: fjogeleit/http-request-action@v1
+        uses: fjogeleit/http-request-action@c0b95d02a088b47c1f2f4db04fd8af8bd19eee54 # v1
         with:
           url: ${{ secrets.SLACK_DEV_TEAM_WEBHOOK_URL }}
           method: "POST"
@@ -39,8 +39,6 @@ jobs:
     name: Build
     needs: validate-branch
     uses: ./.github/workflows/build-and-upload.yml
-    secrets:
-      npm_token: ${{ secrets.npm_token }}
 
   test:
     name: Test
@@ -48,25 +46,25 @@ jobs:
     uses: ./.github/workflows/test.yml
     with:
       has_changes: ${{ needs.build.outputs.has_changes }}
-    secrets:
-      npm_token: ${{ secrets.npm_token }}
 
   release:
     name: Release
     needs: [build, test]
     if: ${{ needs.build.outputs.has_changes == 'true' }}
     runs-on: ubuntu-latest
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.npm_token }}
+    # npm trusted publishing (OIDC): no npm token is stored. npm matches this workflow's file name and the
+    # environment name below against the trusted publisher configured on npmjs.com for every published package.
+    environment: release
+    permissions:
+      id-token: write
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           token: ${{ secrets.VIBE_GITHUB_TOKEN }}
           fetch-depth: 0
       - name: Run Setup
         uses: ./.github/actions/setup
-        with:
-          npm_token: ${{ secrets.npm_token }}
       - uses: ./.github/actions/git-creds
       - uses: ./.github/actions/download-builds
       - name: Generate new versions
@@ -74,11 +72,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.VIBE_GITHUB_TOKEN }}
       - run: yarn config set registry https://registry.npmjs.org/
-      - name: Setup .npmrc for publish
-        id: setup-npmrc
-        run: echo "//registry.npmjs.org/:_authToken=$NODE_AUTH_TOKEN" > .npmrc
       - name: Publish to npm
         run: yarn lerna publish from-package -y
-      - name: Remove .npmrc
-        if: steps.setup-npmrc.outcome == 'success'
-        run: rm .npmrc
