@@ -7,6 +7,11 @@
  * Structure: each theme block declares its primitives (`--primitive-*`) and the semantic tokens consume
  * them. Semantic tokens that share a colour consume the same primitive; a colour used once stays inline.
  * Tokens that derive from other tokens the same way in every theme sit in the mixins below.
+ *
+ * Transition tokens let the rebrand differ while the base themes stay as they are. Each base theme aliases the
+ * token to the one components read before (e.g. `--accent-color: var(--primary-color)`), and the rebrand points
+ * it at the new value. At the next major the base themes take the rebrand mapping and the alias goes away.
+ * Each one is marked "Transition token" where it is declared, in the base themes and here.
  */
 
 /* Tokens derived from other semantic tokens. Identical in every rebrand theme, except the brand-selected tint,
@@ -35,6 +40,13 @@
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) #{$brand-selected}, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) #{$brand-selected-hover}, transparent);
+
+  /* Transition token. Accent follows the brand: selected, checked, on and progress states.
+   * Base themes alias the primary tokens until the next major. */
+  --accent-color: var(--brand-color);
+  --accent-hover-color: var(--brand-hover-color);
+  --accent-selected-color: var(--brand-selected-color);
+  --text-color-on-accent: var(--text-color-on-brand);
 
   /* Semantic colour hovers */
   --positive-color-hover: color-mix(in srgb, var(--text-color-on-primary) 8%, var(--positive-color));

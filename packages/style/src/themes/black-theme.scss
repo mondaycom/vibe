@@ -51,6 +51,12 @@
   --brand-selected-color: #133774;
   --brand-selected-hover-color: #0d2e65;
 
+  /* Transition token (see rebrand-theme.scss). Accent: selected, checked, on and progress states.
+   * Aliases primary here, the brand in the rebrand. At the next major it follows the brand here too. */
+  --accent-color: var(--primary-color);
+  --accent-hover-color: var(--primary-hover-color);
+  --accent-selected-color: var(--primary-selected-color);
+
   --positive-color: #00854d;
   --positive-color-hover: #007038;
   --positive-color-selected: #025231;
@@ -65,6 +71,7 @@
   --warning-color-selected-hover: #402f00;
 
   --text-color-on-brand: #ffffff;
+  --text-color-on-accent: var(--text-color-on-primary);
   --color-surface: #212121;
   --grey-background-color: #111111;
 
