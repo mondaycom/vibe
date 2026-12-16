@@ -17,6 +17,9 @@
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
 
+  /* Dividers separate content, so they use the soft layout border */
+  --divider-color: var(--layout-border-color);
+
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) 10%, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) 19%, transparent);

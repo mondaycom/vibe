@@ -90,6 +90,7 @@ export const colorsMap = [
     color: "--layout-border-on-secondary-color",
     description: "Border color for general layout on secondary background color"
   },
+  { color: "--divider-color", description: "Use for lines that separate content, such as accordion and menu dividers" },
   { color: "--placeholder-color", description: "Use for placeholder text in inputs fields" },
   {
     color: "--placeholder-on-secondary-color",
