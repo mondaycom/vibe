@@ -17,7 +17,8 @@
   --primary-selected-on-secondary-color: var(--primary-selected-color);
   --link-on-secondary-color: var(--link-color);
 
-  /* Disabled controls use the soft layout border instead of the control border */
+  /* Transition token. Disabled controls use the soft layout border instead of the control border.
+   * Base themes alias --ui-border-color until the next major. */
   --disabled-border-color: var(--layout-border-color);
 
   /* Brand selected states tint the brand fill */
