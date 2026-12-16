@@ -1,10 +1,25 @@
 import { type Theme, type ThemeColorTokenValueMap, SystemThemeClassMap } from "./ThemeProviderConstants";
 import { type SystemTheme } from "./ThemeProvider.types";
 
+// Selected states moved from primary to accent tokens; themes that only override primary keep theming them
+const PRIMARY_TO_ACCENT: Record<string, string> = {
+  "primary-color": "accent-color",
+  "primary-hover-color": "accent-hover-color",
+  "primary-selected-color": "accent-selected-color",
+  "text-color-on-primary": "text-color-on-accent"
+};
+
 const generateCss = (object: ThemeColorTokenValueMap, stack: string, parentSelector: string) => {
+  const values = object as Record<string, unknown>;
   for (const key of Object.keys(object)) {
-    if (typeof object[key as keyof ThemeColorTokenValueMap] === "string") {
-      stack += `--${key}: ${object[key as keyof ThemeColorTokenValueMap]};`;
+    if (typeof values[key] === "string") {
+      stack += `--${key}: ${values[key]};`;
+    }
+  }
+
+  for (const [primaryKey, accentKey] of Object.entries(PRIMARY_TO_ACCENT)) {
+    if (typeof values[primaryKey] === "string" && values[accentKey] === undefined) {
+      stack += `--${accentKey}: ${values[primaryKey]};`;
     }
   }
 

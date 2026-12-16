@@ -73,7 +73,8 @@ describe("ThemeProvider tests", () => {
         }
       };
       const css = generateThemeCssOverride(themeConfig, ADDITIONAL_STRING_SELECTOR);
-      expect(css).toBe(`.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;}
+      expect(css)
+        .toBe(`.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;--accent-color: #d14900;}
 `);
     });
 
@@ -103,9 +104,9 @@ describe("ThemeProvider tests", () => {
       };
       const css = generateThemeCssOverride(themeConfig, ADDITIONAL_STRING_SELECTOR);
       expect(css).toBe(
-        `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;--primary-hover-color: #ad4005;--primary-selected-color: #f8dccf;--primary-selected-hover-color: #f1d3c4;}\n` +
-          `.dark-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14901;--primary-hover-color: #ad4006;--primary-selected-color: #6d2702;--primary-selected-hover-color: #491b03;}\n` +
-          `.black-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14902;--primary-hover-color: #ad4007;--primary-selected-color: #6d2703;--primary-selected-hover-color: #491b04;}\n`
+        `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;--primary-hover-color: #ad4005;--primary-selected-color: #f8dccf;--primary-selected-hover-color: #f1d3c4;--accent-color: #d14900;--accent-hover-color: #ad4005;--accent-selected-color: #f8dccf;}\n` +
+          `.dark-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14901;--primary-hover-color: #ad4006;--primary-selected-color: #6d2702;--primary-selected-hover-color: #491b03;--accent-color: #d14901;--accent-hover-color: #ad4006;--accent-selected-color: #6d2702;}\n` +
+          `.black-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14902;--primary-hover-color: #ad4007;--primary-selected-color: #6d2703;--primary-selected-hover-color: #491b04;--accent-color: #d14902;--accent-hover-color: #ad4007;--accent-selected-color: #6d2703;}\n`
       );
     });
 
@@ -126,9 +127,55 @@ describe("ThemeProvider tests", () => {
       };
       const css = generateThemeCssOverride(themeConfig, ADDITIONAL_STRING_SELECTOR);
       expect(css).toBe(
-        `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;}\n` +
+        `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;--accent-color: #d14900;}\n` +
           `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} .brand-colors {--brand-color: #ad4005;}\n` +
           `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} .brand-colors .custom-class {--custom-value-override: #da1234;}\n`
+      );
+    });
+    it("primary overrides carry over to the accent tokens, including text on primary", () => {
+      const themeConfig = {
+        name: THEME_NAME,
+        colors: {
+          light: {
+            "primary-color": "#d14900",
+            "text-color-on-primary": "#000000"
+          }
+        }
+      };
+      const css = generateThemeCssOverride(themeConfig, ADDITIONAL_STRING_SELECTOR);
+      expect(css).toBe(
+        `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;--text-color-on-primary: #000000;--accent-color: #d14900;--text-color-on-accent: #000000;}\n`
+      );
+    });
+
+    it("an explicit accent override wins over the primary carry-over", () => {
+      const themeConfig = {
+        name: THEME_NAME,
+        colors: {
+          light: {
+            "primary-color": "#d14900",
+            "accent-color": "#00a1ff"
+          }
+        }
+      };
+      const css = generateThemeCssOverride(themeConfig, ADDITIONAL_STRING_SELECTOR);
+      expect(css).toBe(
+        `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--primary-color: #d14900;--accent-color: #00a1ff;}\n`
+      );
+    });
+
+    it("brand overrides don't touch the accent tokens", () => {
+      const themeConfig = {
+        name: THEME_NAME,
+        colors: {
+          light: {
+            "brand-color": "#ad4005"
+          }
+        }
+      };
+      const css = generateThemeCssOverride(themeConfig, ADDITIONAL_STRING_SELECTOR);
+      expect(css).toBe(
+        `.light-app-theme .${ADDITIONAL_STRING_SELECTOR}.${themeConfig.name} {--brand-color: #ad4005;}\n`
       );
     });
   });
