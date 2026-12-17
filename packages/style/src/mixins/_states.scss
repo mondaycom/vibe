@@ -33,16 +33,28 @@
   @include focus-style;
 }
 
+/* Focus ring. Base themes keep the default box-shadow ring. A theme can swap it for an outline by setting
+ * --focus-ring-outline, --focus-ring-offset (--focus-ring-inset-offset for rings drawn inside) and
+ * --focus-ring-shadow (the rebrand does). */
+@mixin focus-ring($default-shadow, $inset: false) {
+  outline: var(--focus-ring-outline, none);
+  @if $inset {
+    outline-offset: var(--focus-ring-inset-offset, 0);
+  } @else {
+    outline-offset: var(--focus-ring-offset, 0);
+  }
+  box-shadow: var(--focus-ring-shadow, #{$default-shadow});
+}
+
 @mixin focus-style($focus-radius: 4px) {
   &:focus-visible,
   &.focus-visible {
-    outline: none;
     z-index: 11;
     border-radius: $focus-radius;
-    box-shadow: 0 0 0 3px hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset;
+    @include focus-ring((0 0 0 3px hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset));
   }
 
-  &:focus:not(.focus-visible) {
+  &:focus:not(:focus-visible):not(.focus-visible) {
     outline: none;
   }
 }
@@ -53,7 +65,7 @@
     @include focus-style-css-inset($focus-radius, $shadow-depth);
   }
 
-  &:focus:not(.focus-visible) {
+  &:focus:not(:focus-visible):not(.focus-visible) {
     outline: none;
   }
 }
@@ -78,13 +90,16 @@
 @mixin focus-style-css($focus-radius: 4px, $shadow-depth: 3px) {
   @include focus-style-base($focus-radius);
 
-  box-shadow: 0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset;
+  @include focus-ring((0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset));
 }
 
 @mixin focus-style-css-inset($focus-radius: 4px, $shadow-depth: 3px) {
   @include focus-style-base($focus-radius);
 
-  box-shadow: 0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%) inset, 0 0 0 1px var(--primary-hover-color) inset;
+  @include focus-ring(
+    (0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%) inset, 0 0 0 1px var(--primary-hover-color) inset),
+    $inset: true
+  );
 }
 
 @mixin focus-style-css-on-primary($focus-radius: 4px) {

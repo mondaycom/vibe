@@ -37,6 +37,12 @@
    * Base themes alias --ui-border-color until the next major. */
   --divider-color: var(--layout-border-color);
 
+  /* Focus ring: 2px brand outline with a 2px gap (inside for inset rings). Replaces the base blue shadow ring. */
+  --focus-ring-outline: 2px solid var(--brand-color);
+  --focus-ring-offset: 2px;
+  --focus-ring-inset-offset: -4px;
+  --focus-ring-shadow: none;
+
   /* Brand selected states tint the brand fill */
   --brand-selected-color: color-mix(in srgb, var(--brand-color) #{$brand-selected}, transparent);
   --brand-selected-hover-color: color-mix(in srgb, var(--brand-color) #{$brand-selected-hover}, transparent);
