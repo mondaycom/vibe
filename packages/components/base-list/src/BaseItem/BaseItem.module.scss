@@ -9,8 +9,13 @@
   cursor: pointer;
   @include focus-style-inset();
 
-  &.highlighted,
-  &:hover:not(.disabled):not(.readOnly) {
+  /* Keyboard (aria activedescendant) — shared inset ring, not a soft wash. */
+  &.highlighted {
+    @include focus-style-css-inset();
+  }
+
+  /* Mouse hover keeps the soft wash. */
+  &:hover:not(.disabled):not(.readOnly):not(.highlighted) {
     background-color: var(--primary-background-hover-color);
   }
 
@@ -26,8 +31,7 @@
   &.selected {
     background-color: var(--primary-selected-color);
 
-    &.highlighted,
-    &:hover:not(.disabled):not(.readOnly) {
+    &:hover:not(.disabled):not(.readOnly):not(.highlighted) {
       background-color: var(--primary-selected-hover-color);
     }
   }
