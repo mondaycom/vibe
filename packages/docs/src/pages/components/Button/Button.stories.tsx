@@ -184,7 +184,7 @@ export const OnColorStates: Story = {
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
         <Text type="text1">Regular</Text>
-        <div style={{ backgroundColor: "var(--sb-primary-color)", padding: "16px" }}>
+        <div style={{ backgroundColor: "var(--primary-color)", padding: "16px" }}>
           <Button id="on-color-primary" aria-label="Primary on color" color="on-primary-color" marginRight>
             Primary on color
           </Button>
@@ -205,7 +205,7 @@ export const OnColorStates: Story = {
         <Text type="text1" style={{ marginBottom: "var(--sb-spacing-small)" }}>
           Disabled
         </Text>
-        <div style={{ backgroundColor: "var(--sb-primary-color)", padding: "16px" }}>
+        <div style={{ backgroundColor: "var(--primary-color)", padding: "16px" }}>
           <Button
             id="on-color-primary-disabled"
             aria-label="Primary on color disabled"
