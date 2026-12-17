@@ -15,6 +15,11 @@ describe("Clickable tests", () => {
     cleanup();
   });
 
+  it("should forward aria-describedby to the element", () => {
+    const { getByTestId } = renderComponent({ "aria-describedby": "description" });
+    expect(getByTestId(defaultTestId)).toHaveAttribute("aria-describedby", "description");
+  });
+
   it("should call the onClick callback when clicked", () => {
     const onClick = vi.fn();
     const { getByTestId } = renderComponent({ onClick });

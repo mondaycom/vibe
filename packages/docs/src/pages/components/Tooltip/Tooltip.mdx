@@ -215,6 +215,12 @@ Immediately show when another is shown. The two left tooltips uses the immediate
 
 <Canvas of={TooltipStories.ImmediateTooltips} />
 
+### Accessible description
+
+When a trigger receives keyboard focus, a tooltip with text content describes it via `aria-describedby`, so screen reader users hear the tooltip text together with the trigger. The shown tooltip container has `role="tooltip"` and the `id` prop. The description is skipped when the tooltip is disabled, when its content is not text, or when the text repeats the trigger's `aria-label` or `aria-valuetext`.
+
+<Canvas of={TooltipStories.AccessibleDescription} />
+
 ## Related components
 
 <RelatedComponents componentsNames={["Chips", "Label", "Tipseen"]} />

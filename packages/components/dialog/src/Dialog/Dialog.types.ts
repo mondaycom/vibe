@@ -92,6 +92,11 @@ export interface DialogProps extends VibeComponentProps {
    */
   referenceWrapperElement?: "span" | "div";
   /**
+   * The id of the element describing the reference element. Forwarded to the reference element as
+   * `aria-describedby`, merged with any value the reference element already carries.
+   */
+  "aria-describedby"?: string;
+  /**
    * The placement of the dialog relative to the reference element.
    */
   position?: DialogPosition;

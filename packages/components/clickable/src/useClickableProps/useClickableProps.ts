@@ -20,7 +20,8 @@ export default function useClickableProps(
     "aria-label": ariaLabel,
     "aria-hidden": ariaHidden,
     "aria-haspopup": ariaHasPopup,
-    "aria-expanded": ariaExpanded
+    "aria-expanded": ariaExpanded,
+    "aria-describedby": ariaDescribedBy
   }: ClickableProps,
   ref: React.ForwardedRef<HTMLElement>
 ) {
@@ -41,6 +42,7 @@ export default function useClickableProps(
     "aria-label": ariaLabel,
     "aria-hidden": ariaHidden,
     "aria-haspopup": ariaHasPopup,
-    "aria-expanded": ariaExpanded
+    "aria-expanded": ariaExpanded,
+    "aria-describedby": ariaDescribedBy
   };
 }

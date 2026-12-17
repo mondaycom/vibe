@@ -4,6 +4,7 @@ import { camelCase } from "es-toolkit";
 import cx from "classnames";
 import React, { type CSSProperties, isValidElement, PureComponent, type ReactElement } from "react";
 import { Dialog, type DialogProps } from "@vibe/dialog";
+import { HiddenText } from "@vibe/a11y";
 import { type ElementContent, getStyle, ComponentDefaultTestId, getTestId } from "@vibe/shared";
 import styles from "./Tooltip.module.scss";
 import { Icon, type SubIcon } from "@vibe/icon";
@@ -107,14 +108,17 @@ interface TooltipBaseProps extends Omit<DialogProps, "position" | "content" | "c
 // When last tooltip was shown in the last 1.5 second - the next tooltip will be shown immediately
 const IMMEDIATE_SHOW_THRESHOLD_MS = 1500;
 
+let tooltipIdCounter = 0;
+
 // Shared state across multiple tooltip instances (i.e last tooltip shown time)
 const globalState: { lastTooltipHideTS: number; openTooltipsCount: number } = {
   lastTooltipHideTS: null,
   openTooltipsCount: 0
 };
 
-export default class Tooltip extends PureComponent<TooltipProps> {
+export default class Tooltip extends PureComponent<TooltipProps, { isFocused: boolean }> {
   wasShown: boolean;
+  fallbackId: string;
   /* eslint-disable react/default-props-match-prop-types -- props inherited from DialogProps via Omit<> */
   static defaultProps = {
     moveBy: { main: 4, secondary: 0 },
@@ -141,27 +145,43 @@ export default class Tooltip extends PureComponent<TooltipProps> {
     this.getShowDelay = this.getShowDelay.bind(this);
     this.onTooltipShow = this.onTooltipShow.bind(this);
     this.onTooltipHide = this.onTooltipHide.bind(this);
+    this.onTriggerFocus = this.onTriggerFocus.bind(this);
+    this.onTriggerBlur = this.onTriggerBlur.bind(this);
 
+    this.state = { isFocused: false };
     this.wasShown = false;
+    this.fallbackId = `vibe-tooltip-${++tooltipIdCounter}`;
   }
 
-  renderTooltipContent() {
-    const { theme, content, className, style, maxWidth, title, image, icon, dir } = this.props;
+  getTooltipId() {
+    return this.props.id || this.fallbackId;
+  }
+
+  getContentValue() {
+    const { content } = this.props;
     if (!content) {
       // don't render empty tooltip
       return null;
     }
-    let contentValue;
     if (isFunction(content)) {
-      contentValue = content();
-    } else if (isValidElement(content)) {
-      contentValue = content;
-    } else if (typeof content === "string" && content) {
-      contentValue = content;
-    } else if (Array.isArray(content) && content.length > 0) {
-      // allow array of elements
-      contentValue = content;
+      return content();
     }
+    if (isValidElement(content)) {
+      return content;
+    }
+    if (typeof content === "string" && content) {
+      return content;
+    }
+    if (Array.isArray(content) && content.length > 0) {
+      // allow array of elements
+      return content;
+    }
+    return null;
+  }
+
+  renderTooltipContent() {
+    const { theme, className, style, maxWidth, title, image, icon, dir } = this.props;
+    const contentValue = this.getContentValue();
 
     if (!contentValue) {
       return null;
@@ -169,6 +189,8 @@ export default class Tooltip extends PureComponent<TooltipProps> {
 
     return (
       <div
+        id={this.getTooltipId()}
+        role="tooltip"
         style={maxWidth ? ({ ...style, "--tooltip-max-width": `${maxWidth}px` } as CSSProperties) : style}
         className={cx(styles.tooltip, getStyle(styles, camelCase(theme)), className)}
         dir={dir}
@@ -185,6 +207,30 @@ export default class Tooltip extends PureComponent<TooltipProps> {
         </div>
       </div>
     );
+  }
+
+  getDescription() {
+    const { content, title, disable, children } = this.props;
+    if (disable || !this.state.isFocused || typeof content !== "string" || !content) {
+      return null;
+    }
+    const description = title ? `${title} ${content}` : content;
+    const isRepeatingTrigger = React.Children.toArray(children).some(child => {
+      if (!isValidElement(child)) return false;
+      const childProps = child.props as { "aria-label"?: string; "aria-valuetext"?: string };
+      return childProps["aria-label"] === description || childProps["aria-valuetext"] === description;
+    });
+    return isRepeatingTrigger ? null : description;
+  }
+
+  onTriggerFocus(e: React.FocusEvent) {
+    this.setState({ isFocused: true });
+    this.props.onFocus?.(e);
+  }
+
+  onTriggerBlur(e: React.FocusEvent) {
+    this.setState({ isFocused: false });
+    this.props.onBlur?.(e);
   }
 
   onTooltipShow() {
@@ -239,7 +285,8 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       arrowClassName,
       id,
       "data-testid": dataTestId,
-      position
+      position,
+      "aria-describedby": ariaDescribedBy
     } = this.props;
 
     if (!children && !forceRenderWithoutChildren) {
@@ -254,6 +301,9 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       return <>{children}</>;
     }
 
+    const descriptionId = `${this.getTooltipId()}-description`;
+    const description = this.getDescription();
+
     const content = this.renderTooltipContent;
     const dialogProps = {
       ...this.props,
@@ -264,12 +314,20 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       tooltipClassName: cx(styles.arrow, getStyle(styles, theme), arrowClassName),
       onDialogDidHide: this.onTooltipHide,
       onDialogDidShow: this.onTooltipShow,
-      getDynamicShowDelay: this.getShowDelay
+      getDynamicShowDelay: this.getShowDelay,
+      onFocus: this.onTriggerFocus,
+      onBlur: this.onTriggerBlur,
+      ...(description && {
+        "aria-describedby": ariaDescribedBy ? `${ariaDescribedBy} ${descriptionId}` : descriptionId
+      })
     };
     return (
-      <Dialog {...dialogProps} animationType="expand">
-        {children}
-      </Dialog>
+      <>
+        <Dialog {...dialogProps} animationType="expand">
+          {children}
+        </Dialog>
+        {description && <HiddenText id={descriptionId} text={description} />}
+      </>
     );
   }
 }
