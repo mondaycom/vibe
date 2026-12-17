@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.14...@vibe/text-inputs@4.0.15) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** TextField — role={searchResultsContainerId && "combobox"} renders role="" on every input that is not a search  ([#3586](https://github.com/mondaycom/vibe/issues/3586)) ([75828d3](https://github.com/mondaycom/vibe/commit/75828d3061fac05d5561709d7103b76041ae1ebf))
+
+
+
+
+
 ## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.13...@vibe/text-inputs@4.0.14) (2026-12-17)
 
 
