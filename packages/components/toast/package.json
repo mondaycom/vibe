@@ -1,6 +1,6 @@
 {
   "name": "@vibe/toast",
-  "version": "4.0.12",
+  "version": "4.0.13",
   "description": "Vibe sub-package for Toast component",
   "repository": {
     "type": "git",
@@ -44,7 +44,7 @@
     "@vibe/icon-button": "4.0.28",
     "@vibe/icons": "4.2.1",
     "@vibe/layout": "4.0.18",
-    "@vibe/link": "4.0.16",
+    "@vibe/link": "4.0.17",
     "@vibe/loader": "4.0.12",
     "@vibe/shared": "4.0.12",
     "@vibe/typography": "4.0.28",

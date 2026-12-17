@@ -1,6 +1,6 @@
 {
   "name": "@vibe/link",
-  "version": "4.0.16",
+  "version": "4.0.17",
   "description": "Vibe sub-package for Link component",
   "repository": {
     "type": "git",
