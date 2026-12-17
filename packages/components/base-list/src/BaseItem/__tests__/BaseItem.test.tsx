@@ -74,6 +74,32 @@ describe("BaseItem", () => {
       expect(getByText("Default Item").parentNode).toHaveClass("selected");
     });
 
+    it("uses primary text colour for suffix description when selected", () => {
+      const { getByText, rerender } = render(
+        <BaseItem
+          item={{
+            label,
+            value: "item1",
+            endElement: { type: "suffix", value: "Can edit" }
+          }}
+        />
+      );
+      expect(getByText("Can edit").className).toMatch(/secondary/i);
+
+      rerender(
+        <BaseItem
+          selected
+          item={{
+            label,
+            value: "item1",
+            endElement: { type: "suffix", value: "Can edit" }
+          }}
+        />
+      );
+      expect(getByText("Can edit").className).toMatch(/primary/i);
+      expect(getByText("Can edit").className).not.toMatch(/secondary/i);
+    });
+
     it("should apply the disabled class", () => {
       const { getByText } = renderBaseItem({
         item: {

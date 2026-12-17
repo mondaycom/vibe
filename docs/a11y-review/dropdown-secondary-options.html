@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dropdown — secondary on selected · options</title>
+<style>
+  :root {
+    --bg: #f3f1eb;
+    --surface: #fff;
+    --ink: #242424;
+    --muted: #6e6e6e;
+    --line: #e0ddd4;
+    --secondary: #6e6e6e;          /* rebrand muted — fails on selected sand */
+    --secondary-ok: #323338;       /* darker / primary-ish on selected */
+    --selected: #edebe3;           /* sand-ish selected */
+    --selected-hl: #e4e0d4;        /* selected + highlight wash */
+    --focus: #3543fc;
+    --ok: #0f6b3d;
+    --bad: #9b2c2c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Figtree, system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 72px; }
+  h1 { font-size: 22px; font-weight: 650; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .meta a { color: #1f4b99; }
+  .pick {
+    font-size: 14px;
+    background: #fff8e6;
+    border: 1px solid #f0e0a8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 16px 0 22px;
+  }
+  .today {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .today h2 { margin: 0 0 4px; font-size: 15px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .badge.bad { background: #fdecec; color: var(--bad); }
+  .badge.ok { background: #e8f6ee; color: var(--ok); }
+  .opts {
+    display: grid;
+    gap: 14px;
+  }
+  .opt {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .opt h2 { margin: 0 0 4px; font-size: 16px; font-weight: 650; }
+  .opt .why { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 700px) { .pair { grid-template-columns: 1fr; } }
+  .pane {
+    background: #f7f6f2;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .pane .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .pane.before .label { color: var(--bad); }
+  .pane.after .label { color: var(--ok); }
+  .menu {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .row + .row { border-top: 1px solid #f0efe9; }
+  .row .title { font-weight: 500; }
+  .row .sec {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--secondary);
+    flex-shrink: 0;
+  }
+  .row.sel { background: var(--selected); }
+  .row.sel-hl { background: var(--selected-hl); }
+  .row.sel .sec-fix,
+  .row.sel-hl .sec-fix { color: var(--secondary-ok); font-weight: 500; }
+  .row.sel .sec-gone,
+  .row.sel-hl .sec-gone { display: none; }
+  .row.sel-strong {
+    background: #d9e8ff; /* stronger selected so muted secondary would pass — illustrative */
+  }
+  .row.sel-strong .sec { color: var(--secondary); }
+  .hint {
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--muted);
+  }
+  .hint.fail { color: var(--bad); }
+  .hint.pass { color: var(--ok); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Dropdown — secondary text on selected</h1>
+    <p class="meta">
+      Board:
+      <a href="https://monday.monday.com/boards/18428773755/pulses/13559278711" target="_blank" rel="noopener">Vibe Tasks item</a>
+      · Progress:
+      <a href="https://monday.monday.com/boards/18444574707/pulses/13817086381" target="_blank" rel="noopener">tracker</a>
+      · Don’t retune global secondary — only how selected rows use it.
+    </p>
+    <p class="pick"><strong>Your call:</strong> pick A1, A2, or A3. Recommended: <strong>A1</strong> (darker secondary only on selected).</p>
+
+    <section class="today">
+      <span class="badge bad">Today — problem</span>
+      <h2>Selected row keeps muted secondary</h2>
+      <div class="menu" style="max-width: 420px">
+        <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+        <div class="row sel">
+          <span class="title">Member</span>
+          <span class="sec">Can edit</span>
+        </div>
+        <div class="row sel-hl">
+          <span class="title">Member + keyboard highlight</span>
+          <span class="sec">Can edit</span>
+        </div>
+        <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+      </div>
+      <p class="hint fail">“Can edit” on sand/selected ≈ 4.27:1 — under 4.5:1. Same secondary on white is fine (~5.1:1).</p>
+      <div class="legend">
+        <span class="swatch"><i style="background:#edebe3"></i> Selected</span>
+        <span class="swatch"><i style="background:#e4e0d4"></i> Selected + highlight</span>
+        <span class="swatch"><i style="background:#6e6e6e"></i> Secondary muted</span>
+      </div>
+    </section>
+
+    <div class="opts">
+
+      <section class="opt" id="a1">
+        <span class="badge ok">Option A1 · recommended</span>
+        <h2>Darker secondary only when selected</h2>
+        <p class="why">Keep muted secondary on normal rows. On selected (and selected + highlight), use a darker text (primary / fixed-dark). Smallest usage change.</p>
+        <div class="pair">
+          <div class="pane before">
+            <div class="label">Before</div>
+            <div class="menu">
+              <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+              <div class="row sel"><span class="title">Member</span><span class="sec">Can edit</span></div>
+              <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+            </div>
+            <p class="hint fail">Fails on selected</p>
+          </div>
+          <div class="pane after">
+            <div class="label">After</div>
+            <div class="menu">
+              <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+              <div class="row sel"><span class="title">Member</span><span class="sec sec-fix">Can edit</span></div>
+              <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+            </div>
+            <p class="hint pass">Passes on selected · unselected rows unchanged</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="opt" id="a2">
+        <span class="badge ok">Option A2</span>
+        <h2>Hide description on selected rows</h2>
+        <p class="why">Selected row shows title only. No contrast issue — but you lose the secondary info on the row you’re looking at.</p>
+        <div class="pair">
+          <div class="pane before">
+            <div class="label">Before</div>
+            <div class="menu">
+              <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+              <div class="row sel"><span class="title">Member</span><span class="sec">Can edit</span></div>
+              <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+            </div>
+            <p class="hint fail">Fails on selected</p>
+          </div>
+          <div class="pane after">
+            <div class="label">After</div>
+            <div class="menu">
+              <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+              <div class="row sel"><span class="title">Member</span><span class="sec sec-gone">Can edit</span></div>
+              <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+            </div>
+            <p class="hint pass">Passes · selected loses “Can edit”</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="opt" id="a3">
+        <span class="badge ok">Option A3</span>
+        <h2>Stronger selected surface so muted secondary passes</h2>
+        <p class="why">Keep the same muted secondary colour; change the selected fill until 4.5:1 clears. Touches selected tokens / rebrand layers — bigger than usage-only.</p>
+        <div class="pair">
+          <div class="pane before">
+            <div class="label">Before</div>
+            <div class="menu">
+              <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+              <div class="row sel"><span class="title">Member</span><span class="sec">Can edit</span></div>
+              <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+            </div>
+            <p class="hint fail">Sand selected + muted ≈ fail</p>
+          </div>
+          <div class="pane after">
+            <div class="label">After (illustrative stronger fill)</div>
+            <div class="menu">
+              <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+              <div class="row sel-strong"><span class="title">Member</span><span class="sec">Can edit</span></div>
+              <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+            </div>
+            <p class="hint pass">Muted secondary can pass — but selected look changes everywhere that token is used</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</body>
+</html>
