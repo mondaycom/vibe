@@ -78,12 +78,14 @@ const BaseItem = forwardRef(
             itemRenderer(item)
           ) : (
             <>
-              {startElement && renderSideElement(startElement, disabled, textVariant)}
+              {startElement && renderSideElement(startElement, disabled, textVariant, selected)}
               <Text type={textVariant} color="inherit" tooltipProps={{ containerSelector: "body" }}>
                 {label}
               </Text>
               {endElement && (
-                <div className={styles.endElement}>{renderSideElement(endElement, disabled, textVariant)}</div>
+                <div className={styles.endElement}>
+                  {renderSideElement(endElement, disabled, textVariant, selected)}
+                </div>
               )}
             </>
           )}
