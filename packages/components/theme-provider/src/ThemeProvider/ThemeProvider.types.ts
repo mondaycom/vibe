@@ -18,4 +18,5 @@ export type ThemeColor =
   | "accent-color"
   | "accent-hover-color"
   | "accent-selected-color"
+  | "accent-selected-hover-color"
   | "text-color-on-accent";

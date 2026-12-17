@@ -37,6 +37,7 @@ export const colorsMap = [
     color: "--accent-selected-color",
     description: "Use as a light fill for selected accent items, such as a slider track"
   },
+  { color: "--accent-selected-hover-color", description: "Use only as a hover on accent selected color" },
   { color: "--primary-text-color", description: "Use for default text color" },
   {
     color: "--primary-text-on-secondary-color",
