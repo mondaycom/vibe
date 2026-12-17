@@ -13,6 +13,7 @@ export interface DatePickerHeaderProps {
   setDisplayMonth: (displayMonth: Date) => void;
   monthSelectionAriaLabel?: string;
   yearSelectionAriaLabel?: string;
+  hasDescriptiveSelectionLabels?: boolean;
   nextButtonAriaLabel?: string;
   prevButtonAriaLabel?: string;
   locale?: Locale;
@@ -25,6 +26,7 @@ const DatePickerHeader: FC<DatePickerHeaderProps> = ({
   setDisplayMonth,
   monthSelectionAriaLabel,
   yearSelectionAriaLabel,
+  hasDescriptiveSelectionLabels,
   nextButtonAriaLabel,
   prevButtonAriaLabel,
   locale,
@@ -42,6 +44,12 @@ const DatePickerHeader: FC<DatePickerHeaderProps> = ({
   const years = useMemo(() => yearsData.map(item => ({ ...item, value: item.id })), [yearsData]);
   const monthButtonLabel = useMemo(() => getMonthButtonLabel(displayMonth, locale), [displayMonth, locale]);
   const yearsButtonLabel = useMemo(() => getYearButtonLabel(displayMonth, locale), [displayMonth, locale]);
+  const monthDropdownAriaLabel = hasDescriptiveSelectionLabels
+    ? `${monthSelectionAriaLabel}, ${format(displayMonth, "LLLL yyyy", { locale })}`
+    : monthSelectionAriaLabel;
+  const yearDropdownAriaLabel = hasDescriptiveSelectionLabels
+    ? `${yearSelectionAriaLabel}, ${yearsButtonLabel}`
+    : yearSelectionAriaLabel;
 
   const onMonthSelect = useCallback(
     (option: DatePickerDropdownItem) => {
@@ -77,7 +85,7 @@ const DatePickerHeader: FC<DatePickerHeaderProps> = ({
       <Flex gap="small">
         <Dropdown
           className={styles.monthButtonDropdown}
-          aria-label={monthSelectionAriaLabel}
+          aria-label={monthDropdownAriaLabel}
           options={months}
           value={selectedMonth}
           onChange={onMonthSelect}
@@ -90,7 +98,7 @@ const DatePickerHeader: FC<DatePickerHeaderProps> = ({
         />
         <Dropdown
           className={styles.yearButtonDropdown}
-          aria-label={yearSelectionAriaLabel}
+          aria-label={yearDropdownAriaLabel}
           options={years}
           value={selectedYear}
           onChange={onYearSelect}

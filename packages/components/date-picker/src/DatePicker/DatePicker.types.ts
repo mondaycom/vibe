@@ -9,6 +9,14 @@ interface DatePickerBaseProps extends VibeComponentProps {
   showWeekNumber?: boolean;
   isDateDisabled?: (date: Date) => boolean;
   locale?: Locale;
+  /**
+   * Opts the month and year dropdowns into accessible names that include the displayed value, e.g.
+   * "Month, March 2023" and "Year, 2023" instead of the bare "Month" / "Year". The names follow
+   * navigation and are formatted with `locale`; `monthSelectionAriaLabel` / `yearSelectionAriaLabel` stay as the prefix.
+   * The bare names hide the displayed month from screen readers, which fails WCAG 2.1 AA 4.1.2 (Name, Role, Value).
+   * Defaults to `false` to keep the existing names.
+   */
+  hasDescriptiveSelectionLabels?: boolean;
   monthSelectionAriaLabel?: string;
   yearSelectionAriaLabel?: string;
   nextButtonAriaLabel?: string;
