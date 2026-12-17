@@ -5,11 +5,10 @@ import BreadcrumbsBar from "../BreadcrumbsBar";
 import BreadcrumbItem from "../BreadcrumbItem/BreadcrumbItem";
 import BreadcrumbMenu from "../BreadcrumbMenu/BreadcrumbMenu";
 import BreadcrumbMenuItem from "../BreadcrumbMenu/BreadcrumbMenuItem/BreadcrumbMenuItem";
-import { type BreadcrumbsBarSeparatorPlacement } from "../Breadcrumbs.types";
 
-const renderBar = (separatorPlacement?: BreadcrumbsBarSeparatorPlacement) =>
+const renderBar = () =>
   render(
-    <BreadcrumbsBar type="navigation" separatorPlacement={separatorPlacement}>
+    <BreadcrumbsBar type="navigation">
       <BreadcrumbItem text="Workspace" />
       <BreadcrumbMenu>
         <BreadcrumbMenuItem title="Item 1" />
@@ -18,43 +17,27 @@ const renderBar = (separatorPlacement?: BreadcrumbsBarSeparatorPlacement) =>
     </BreadcrumbsBar>
   );
 
-const childTagNames = (list: HTMLElement) => Array.from(list.children).map(child => child.tagName.toLowerCase());
-
-const separatorListItems = (list: HTMLElement) =>
-  Array.from(list.children).filter(child => child.getAttribute("aria-hidden") === "true");
-
-describe("BreadcrumbsBar separatorPlacement", () => {
-  it("renders the separator as a sibling of the breadcrumb list items by default", () => {
+describe("BreadcrumbsBar list structure", () => {
+  it("renders only list items inside the list", () => {
     const { getByRole } = renderBar();
+    const tagNames = Array.from(getByRole("list").children).map(child => child.tagName.toLowerCase());
 
-    expect(childTagNames(getByRole("list"))).toEqual(["li", "svg", "li", "svg", "li"]);
+    expect(tagNames).toEqual(["li", "li", "li", "li", "li"]);
   });
 
-  it('renders the separator as a sibling of the breadcrumb list items when separatorPlacement is "list-sibling"', () => {
-    const { getByRole } = renderBar("list-sibling");
+  it("exposes one list item per breadcrumb", () => {
+    const { getAllByRole } = renderBar();
 
-    expect(childTagNames(getByRole("list"))).toEqual(["li", "svg", "li", "svg", "li"]);
+    expect(getAllByRole("listitem")).toHaveLength(3);
   });
 
-  it('wraps the separator in a list item when separatorPlacement is "list-item", so the list has only list-item children', () => {
-    const { getByRole } = renderBar("list-item");
+  it("hides the separator list items from assistive technology", () => {
+    const { getByRole } = renderBar();
+    const separators = Array.from(getByRole("list").children).filter(
+      child => child.getAttribute("aria-hidden") === "true"
+    );
 
-    expect(childTagNames(getByRole("list"))).toEqual(["li", "li", "li", "li", "li"]);
-  });
-
-  it('hides the separator list items from assistive technology when separatorPlacement is "list-item"', () => {
-    const { getByRole } = renderBar("list-item");
-    const list = getByRole("list");
-
-    expect(separatorListItems(list)).toHaveLength(2);
-    expect(list.children).toHaveLength(separatorListItems(list).length + 3);
-  });
-
-  it('keeps the separator icon rendered and styled when separatorPlacement is "list-item"', () => {
-    const { getByRole } = renderBar("list-item");
-
-    separatorListItems(getByRole("list")).forEach(separatorItem => {
-      expect(separatorItem.querySelector("svg.separatorIcon")).toBeInTheDocument();
-    });
+    expect(separators).toHaveLength(2);
+    separators.forEach(separator => expect(separator.querySelector("svg")).toBeInTheDocument());
   });
 });
