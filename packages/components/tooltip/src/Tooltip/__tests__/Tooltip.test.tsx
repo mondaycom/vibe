@@ -181,6 +181,18 @@ describe("Tooltip accessible description", () => {
     expect(trigger).not.toHaveAttribute("aria-describedby");
   });
 
+  it("Shouldn't describe the trigger with content that repeats its aria-label when there are several children", () => {
+    render(
+      <Tooltip id="described" content="Delete">
+        <button type="button" aria-label="Delete" />
+        {null}
+      </Tooltip>
+    );
+    const trigger = screen.getByRole("button", { name: "Delete" });
+    fireEvent.focus(trigger);
+    expect(trigger).not.toHaveAttribute("aria-describedby");
+  });
+
   it("Shouldn't describe the trigger with content that repeats its aria-valuetext", () => {
     render(
       <Tooltip id="described" content="20%">

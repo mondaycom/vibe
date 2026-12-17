@@ -215,10 +215,11 @@ export default class Tooltip extends PureComponent<TooltipProps, { isFocused: bo
       return null;
     }
     const description = title ? `${title} ${content}` : content;
-    const triggerProps = isValidElement(children)
-      ? (children.props as { "aria-label"?: string; "aria-valuetext"?: string })
-      : {};
-    const isRepeatingTrigger = [triggerProps["aria-label"], triggerProps["aria-valuetext"]].includes(description);
+    const isRepeatingTrigger = React.Children.toArray(children).some(child => {
+      if (!isValidElement(child)) return false;
+      const childProps = child.props as { "aria-label"?: string; "aria-valuetext"?: string };
+      return childProps["aria-label"] === description || childProps["aria-valuetext"] === description;
+    });
     return isRepeatingTrigger ? null : description;
   }
 
