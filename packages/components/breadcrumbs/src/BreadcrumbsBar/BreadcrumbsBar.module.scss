@@ -9,3 +9,10 @@
   color: var(--secondary-text-color);
   flex-shrink: 0;
 }
+
+.breadcrumbsBar ol .separatorListItem {
+  display: inline-flex;
+  align-items: center;
+  list-style-type: none;
+  flex-shrink: 0;
+}

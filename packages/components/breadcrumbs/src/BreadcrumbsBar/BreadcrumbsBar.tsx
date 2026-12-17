@@ -39,7 +39,11 @@ const BreadcrumbsBar = ({
         React.Children.map(children, (child, index) =>
           React.isValidElement(child)
             ? [
-                index > 0 && <NavigationChevronRight className={styles.separatorIcon} size="14" aria-hidden="true" />,
+                index > 0 && (
+                  <li className={styles.separatorListItem} aria-hidden="true">
+                    <NavigationChevronRight className={styles.separatorIcon} size="14" aria-hidden="true" />
+                  </li>
+                ),
                 React.cloneElement(child, {
                   ...child?.props,
                   isClickable: type !== "indication"
