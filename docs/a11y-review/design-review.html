@@ -486,7 +486,7 @@
         <a class="card" href="#datepicker">
           <div>
             <h2>DatePicker out-of-month days</h2>
-            <p>Outside days use disabled text (~2.1:1) but stay clickable</p>
+            <p>Outside days ~2.1:1 — A non-clickable or B secondary (verified)</p>
             <span class="status-pill" data-key="datepicker" data-status="">Pending</span>
           </div>
           <span class="go">Open →</span>
@@ -718,8 +718,13 @@
       <p class="lede">Days from the previous / next month use <code>--disabled-text-color</code> (~2.1:1). Today they remain clickable (select date / change month), so contrast rules still apply.</p>
 
       <p class="proposal">
-        <strong>Proposed:</strong> make outside days <strong>non-clickable</strong> — keep the muted look, change month only via header nav. Cleanest a11y path; no token retune.<br><br>
-        <strong>Fallback:</strong> if product must keep them clickable, raise text to pass 4.5:1 (e.g. secondary) while still looking “other month.”
+        Two working options (pick one):
+        <br><br>
+        <strong>A — Non-clickable (recommended):</strong> keep muted / disabled look; outside days not actionable; month via header. Matches Spectrum / Carbon.
+        <br><br>
+        <strong>B — Secondary text (also verified):</strong> use <code>--secondary-text-color</code> on outside days so they can stay clickable.
+        Checked on rebrand calendar surface: light <strong>5.1:1</strong>, dark/black <strong>≥9:1</strong> — passes 4.5:1.
+        Include: <strong>no hover fill</strong> on outside days (hover wash drops secondary to ~4.4:1).
       </p>
 
       <p class="meta">
@@ -743,7 +748,7 @@
           </div>
         </div>
         <div class="pane">
-          <div class="label">After — non-clickable (recommended)</div>
+          <div class="label">Option A — non-clickable (recommended)</div>
           <div class="cal" aria-hidden="true">
             <div class="cal-head">March 2026</div>
             <div class="cal-grid">
@@ -758,17 +763,28 @@
         </div>
       </div>
 
-      <p class="row-label">Fallback if they must stay clickable — darker outside text</p>
-      <div class="pane" style="max-width: 312px">
-        <div class="cal" aria-hidden="true">
-          <div class="cal-head">March 2026</div>
-          <div class="cal-grid">
-            <span class="cal-dow">S</span><span class="cal-dow">M</span><span class="cal-dow">T</span><span class="cal-dow">W</span><span class="cal-dow">T</span><span class="cal-dow">F</span><span class="cal-dow">S</span>
-            <span class="cal-day out-ok">23</span><span class="cal-day out-ok">24</span><span class="cal-day out-ok">25</span><span class="cal-day out-ok">26</span><span class="cal-day out-ok">27</span><span class="cal-day out-ok">28</span><span class="cal-day">1</span>
-            <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day sel">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
-            <span class="cal-day">30</span><span class="cal-day">31</span><span class="cal-day out-ok">1</span><span class="cal-day out-ok">2</span><span class="cal-day out-ok">3</span><span class="cal-day out-ok">4</span><span class="cal-day out-ok">5</span>
+      <p class="row-label">Option B — secondary text (verified: works)</p>
+      <div class="pair">
+        <div class="pane">
+          <div class="label">After — <code>--secondary-text-color</code></div>
+          <div class="cal" aria-hidden="true">
+            <div class="cal-head">March 2026</div>
+            <div class="cal-grid">
+              <span class="cal-dow">S</span><span class="cal-dow">M</span><span class="cal-dow">T</span><span class="cal-dow">W</span><span class="cal-dow">T</span><span class="cal-dow">F</span><span class="cal-dow">S</span>
+              <span class="cal-day out-ok">23</span><span class="cal-day out-ok">24</span><span class="cal-day out-ok">25</span><span class="cal-day out-ok">26</span><span class="cal-day out-ok">27</span><span class="cal-day out-ok">28</span><span class="cal-day">1</span>
+              <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day sel">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
+              <span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span>
+              <span class="cal-day">30</span><span class="cal-day">31</span><span class="cal-day out-ok">1</span><span class="cal-day out-ok">2</span><span class="cal-day out-ok">3</span><span class="cal-day out-ok">4</span><span class="cal-day out-ok">5</span>
+            </div>
+            <p class="cal-note">#6e6e6e on white ≈ 5.1:1 · still “other month”</p>
           </div>
-          <p class="cal-note">Secondary-level contrast · still looks “other month”</p>
+        </div>
+        <div class="pane">
+          <div class="label">Required with B if clickable</div>
+          <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45">
+            Skip hover background on outside days. With the rebrand hover wash, secondary drops to ~4.4:1 and fails.
+            Resting state on calendar bg is fine across light / dark / black.
+          </p>
         </div>
       </div>
 
@@ -819,7 +835,7 @@
 
       <div class="decision" data-decision="datepicker">
         <h3>Decision</h3>
-        <p class="hint">Approve recommended path (outside days non-clickable)?</p>
+        <p class="hint">Approve a working path? (A non-clickable, or B secondary + no outside hover)</p>
         <div class="decision-options" role="radiogroup" aria-label="DatePicker decision">
           <label>
             <input type="radio" name="decision-datepicker" value="yes">
