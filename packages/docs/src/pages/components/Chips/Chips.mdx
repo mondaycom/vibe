@@ -43,8 +43,13 @@ import { Chips } from "@vibe/core";
       the remove button (defaults to "Remove", but should be more specific like "Remove John Smith" or "Delete tag").
     </>,
     <>
-      Use the <code>ariaLabel</code> prop when the visible <code>label</code> text alone doesn't provide enough context
-      for screen readers to understand the chip's purpose or when chips contain complex content.
+      On clickable chips, use the <code>ariaLabel</code> prop when the visible <code>label</code> text alone doesn't
+      provide enough context for screen readers to understand the chip's purpose or when chips contain complex content.
+    </>,
+    <>
+      On non-clickable chips, set <code>shouldOmitWrapperAriaLabel</code>. Their root element has no role, so an{" "}
+      <code>aria-label</code> on it is prohibited and only repeats the visible text. Put any extra context in the
+      visible <code>label</code> instead; <code>ariaLabel</code> is ignored when this prop is set.
     </>,
     <>
       For clickable chips, ensure the <code>ariaLabel</code> describes the action that will occur when clicked.
@@ -62,6 +67,10 @@ import { Chips } from "@vibe/core";
 ### With read only state
 
 <Canvas of={ChipsStories.ChipsWithReadOnlyState} />
+
+A read only chip has no role, so it should not carry an <code>aria-label</code>. Set the <code>shouldOmitWrapperAriaLabel</code> prop to keep the visible label as the chip's only accessible text.
+
+<Canvas of={ChipsStories.ReadOnlyWithoutWrapperAriaLabel} />
 
 ### With icons
 
