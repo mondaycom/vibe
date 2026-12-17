@@ -164,7 +164,7 @@ export const DefinitionTooltip = () => (
 );
 
 export const AccessibleDescription = () => (
-  <Tooltip id="accessible-description-tooltip" hasAccessibleDescription content="Hidden columns">
+  <Tooltip id="accessible-description-tooltip" content="Hidden columns">
     <IconButton
       id="accessible-description-trigger"
       aria-label="Hide columns"

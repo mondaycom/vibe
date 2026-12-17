@@ -4,6 +4,7 @@ import { camelCase } from "es-toolkit";
 import cx from "classnames";
 import React, { type CSSProperties, isValidElement, PureComponent, type ReactElement } from "react";
 import { Dialog, type DialogProps } from "@vibe/dialog";
+import { HiddenText } from "@vibe/a11y";
 import { type ElementContent, getStyle, ComponentDefaultTestId, getTestId } from "@vibe/shared";
 import styles from "./Tooltip.module.scss";
 import { Icon, type SubIcon } from "@vibe/icon";
@@ -103,21 +104,10 @@ interface TooltipBaseProps extends Omit<DialogProps, "position" | "content" | "c
    * The text direction of the tooltip: "ltr", "rtl", or "auto".
    */
   dir?: "ltr" | "rtl" | "auto";
-  /**
-   * If true, exposes the tooltip to assistive technologies: the tooltip container is given
-   * `role="tooltip"` along with the `id` prop, and a visually hidden copy of the content is kept in
-   * the DOM and referenced from the trigger via `aria-describedby`. Because the visible tooltip is
-   * portaled only while shown, the hidden copy is what lets the description be announced the moment
-   * the trigger is focused.
-   *
-   * Defaults to `false`, which leaves the rendered markup and screen reader announcements unchanged.
-   */
-  hasAccessibleDescription?: boolean;
 }
 // When last tooltip was shown in the last 1.5 second - the next tooltip will be shown immediately
 const IMMEDIATE_SHOW_THRESHOLD_MS = 1500;
 
-// Fallback source of unique ids for tooltips rendered without an explicit `id`
 let tooltipIdCounter = 0;
 
 // Shared state across multiple tooltip instances (i.e last tooltip shown time)
@@ -126,7 +116,7 @@ const globalState: { lastTooltipHideTS: number; openTooltipsCount: number } = {
   openTooltipsCount: 0
 };
 
-export default class Tooltip extends PureComponent<TooltipProps> {
+export default class Tooltip extends PureComponent<TooltipProps, { isFocused: boolean }> {
   wasShown: boolean;
   fallbackId: string;
   /* eslint-disable react/default-props-match-prop-types -- props inherited from DialogProps via Omit<> */
@@ -155,7 +145,10 @@ export default class Tooltip extends PureComponent<TooltipProps> {
     this.getShowDelay = this.getShowDelay.bind(this);
     this.onTooltipShow = this.onTooltipShow.bind(this);
     this.onTooltipHide = this.onTooltipHide.bind(this);
+    this.onTriggerFocus = this.onTriggerFocus.bind(this);
+    this.onTriggerBlur = this.onTriggerBlur.bind(this);
 
+    this.state = { isFocused: false };
     this.wasShown = false;
     this.fallbackId = `vibe-tooltip-${++tooltipIdCounter}`;
   }
@@ -187,7 +180,7 @@ export default class Tooltip extends PureComponent<TooltipProps> {
   }
 
   renderTooltipContent() {
-    const { theme, className, style, maxWidth, title, image, icon, dir, hasAccessibleDescription } = this.props;
+    const { theme, className, style, maxWidth, title, image, icon, dir } = this.props;
     const contentValue = this.getContentValue();
 
     if (!contentValue) {
@@ -196,8 +189,8 @@ export default class Tooltip extends PureComponent<TooltipProps> {
 
     return (
       <div
-        id={hasAccessibleDescription ? this.getTooltipId() : undefined}
-        role={hasAccessibleDescription ? "tooltip" : undefined}
+        id={this.getTooltipId()}
+        role="tooltip"
         style={maxWidth ? ({ ...style, "--tooltip-max-width": `${maxWidth}px` } as CSSProperties) : style}
         className={cx(styles.tooltip, getStyle(styles, camelCase(theme)), className)}
         dir={dir}
@@ -214,6 +207,29 @@ export default class Tooltip extends PureComponent<TooltipProps> {
         </div>
       </div>
     );
+  }
+
+  getDescription() {
+    const { content, title, disable, children } = this.props;
+    if (disable || !this.state.isFocused || typeof content !== "string" || !content) {
+      return null;
+    }
+    const description = title ? `${title} ${content}` : content;
+    const triggerProps = isValidElement(children)
+      ? (children.props as { "aria-label"?: string; "aria-valuetext"?: string })
+      : {};
+    const isRepeatingTrigger = [triggerProps["aria-label"], triggerProps["aria-valuetext"]].includes(description);
+    return isRepeatingTrigger ? null : description;
+  }
+
+  onTriggerFocus(e: React.FocusEvent) {
+    this.setState({ isFocused: true });
+    this.props.onFocus?.(e);
+  }
+
+  onTriggerBlur(e: React.FocusEvent) {
+    this.setState({ isFocused: false });
+    this.props.onBlur?.(e);
   }
 
   onTooltipShow() {
@@ -269,8 +285,6 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       id,
       "data-testid": dataTestId,
       position,
-      title,
-      hasAccessibleDescription,
       "aria-describedby": ariaDescribedBy
     } = this.props;
 
@@ -287,7 +301,7 @@ export default class Tooltip extends PureComponent<TooltipProps> {
     }
 
     const descriptionId = `${this.getTooltipId()}-description`;
-    const description = hasAccessibleDescription ? this.getContentValue() : null;
+    const description = this.getDescription();
 
     const content = this.renderTooltipContent;
     const dialogProps = {
@@ -300,6 +314,8 @@ export default class Tooltip extends PureComponent<TooltipProps> {
       onDialogDidHide: this.onTooltipHide,
       onDialogDidShow: this.onTooltipShow,
       getDynamicShowDelay: this.getShowDelay,
+      onFocus: this.onTriggerFocus,
+      onBlur: this.onTriggerBlur,
       ...(description && {
         "aria-describedby": ariaDescribedBy ? `${ariaDescribedBy} ${descriptionId}` : descriptionId
       })
@@ -309,12 +325,7 @@ export default class Tooltip extends PureComponent<TooltipProps> {
         <Dialog {...dialogProps} animationType="expand">
           {children}
         </Dialog>
-        {description && (
-          <span id={descriptionId} className={styles.hiddenDescription}>
-            {title ? `${title} ` : null}
-            {description}
-          </span>
-        )}
+        {description && <HiddenText id={descriptionId} text={description} />}
       </>
     );
   }

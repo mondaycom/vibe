@@ -18,6 +18,8 @@ exports[`Tooltip renders correctly > with data-testid 1`] = `
     >
       <div
         class="tooltip dark"
+        id="vibe-tooltip-7"
+        role="tooltip"
       >
         <div
           class="content"
@@ -52,6 +54,8 @@ exports[`Tooltip renders correctly > with hideWhenReferenceHidden 1`] = `
     >
       <div
         class="tooltip dark"
+        id="vibe-tooltip-5"
+        role="tooltip"
       >
         <div
           class="content"
@@ -86,6 +90,8 @@ exports[`Tooltip renders correctly > with position 1`] = `
     >
       <div
         class="tooltip dark"
+        id="vibe-tooltip-2"
+        role="tooltip"
       >
         <div
           class="content"
@@ -120,6 +126,8 @@ exports[`Tooltip renders correctly > with style 1`] = `
     >
       <div
         class="tooltip dark"
+        id="vibe-tooltip-6"
+        role="tooltip"
         style="width: 200px;"
       >
         <div
@@ -155,6 +163,8 @@ exports[`Tooltip renders correctly > with theme 1`] = `
     >
       <div
         class="tooltip primary"
+        id="vibe-tooltip-1"
+        role="tooltip"
       >
         <div
           class="content"
@@ -174,6 +184,8 @@ exports[`Tooltip renders correctly > with theme 1`] = `
 exports[`Tooltip renders correctly > with withoutDialog 1`] = `
 <div
   class="tooltip dark"
+  id="vibe-tooltip-3"
+  role="tooltip"
 >
   <div
     class="content"
@@ -201,6 +213,8 @@ exports[`Tooltip renders correctly > without arrow 1`] = `
     >
       <div
         class="tooltip dark"
+        id="vibe-tooltip-4"
+        role="tooltip"
       >
         <div
           class="content"

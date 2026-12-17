@@ -28,7 +28,6 @@ export const Refable = React.forwardRef<HTMLElement, RefableProps>(
         return (
           // @ts-expect-error - TypeScript can't infer the correct ref type when using a variable as JSX tag
           <WrapperElement ref={ref} {...rest}>
-            {/* The wrapper only holds the ref and is never focusable, so a description must go to the child instead */}
             {ariaDescribedBy
               ? React.cloneElement(child as React.ReactElement<React.HTMLProps<HTMLElement>>, {
                   "aria-describedby": mergeDescribedBy(child.props as React.HTMLProps<HTMLElement>, ariaDescribedBy)
