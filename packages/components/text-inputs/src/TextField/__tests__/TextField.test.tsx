@@ -3,6 +3,7 @@ import React from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import TextField from "../TextField";
 import { TextFieldAriaLabel } from "../TextFieldConstants";
+import userEvent from "@testing-library/user-event";
 
 describe("TextField Tests", () => {
   let inputComponent;
@@ -477,5 +478,32 @@ describe("TextField Tests", () => {
       expect(input.getAttribute("aria-invalid")).toBe("true");
       expect(queryByText(requiredErrorText)).toBeTruthy();
     });
+  });
+});
+
+describe("TextField clear icon keyboard activation", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it.each(["{space}", "{enter}"])("should clear and refocus the input on %s without typing into it", key => {
+    const { container } = render(
+      <TextField value="Project 1" icon="close" iconLabel="Clear" clearOnIconClick id="clearable" />
+    );
+    const input = container.querySelector("#clearable") as HTMLInputElement;
+    const clearIcon = screen.getByRole("button", { name: "Clear" });
+
+    clearIcon.focus();
+    userEvent.keyboard(key);
+
+    expect(input.value).toBe("");
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("should prevent the Space default action on the clear icon", () => {
+    render(<TextField value="Project 1" icon="close" iconLabel="Clear" clearOnIconClick id="clearable" />);
+    const clearIcon = screen.getByRole("button", { name: "Clear" });
+
+    expect(fireEvent.keyDown(clearIcon, { key: " " })).toBe(false);
   });
 });
