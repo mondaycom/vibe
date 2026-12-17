@@ -14,7 +14,6 @@
     --selected: #edebe3;
     --secondary: #6e6e6e;
     --primary: #242424;
-    --fixed-dark: #323338;
   }
 
   * { box-sizing: border-box; }
@@ -32,46 +31,59 @@
   a { color: var(--ink); text-underline-offset: 3px; }
   a:hover { opacity: 0.65; }
 
-  .page {
+  .shell {
     max-width: 720px;
     margin: 0 auto;
-    padding: 64px 24px 120px;
+    padding: 48px 24px 100px;
   }
 
-  header {
-    margin-bottom: 56px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--line);
+  .topnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-bottom: 40px;
+    font-size: 13px;
+    color: var(--muted);
   }
 
-  header h1 {
+  .topnav a {
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+  }
+
+  .topnav a:hover,
+  .topnav a.is-active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+    opacity: 1;
+  }
+
+  .topnav .sep { color: var(--line); }
+
+  .page { display: none; }
+  .page.is-active { display: block; }
+
+  h1 {
     margin: 0 0 12px;
     font-size: 28px;
     font-weight: 500;
     letter-spacing: -0.02em;
   }
 
-  header p {
-    margin: 0;
+  h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .lede {
+    margin: 0 0 32px;
     color: var(--muted);
-    font-size: 15px;
-    max-width: 36em;
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-top: 28px;
-    font-size: 14px;
-  }
-
-  nav a { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-  nav a:hover { border-bottom-color: var(--ink); opacity: 1; }
-
-  section {
-    margin-bottom: 80px;
-    scroll-margin-top: 24px;
+    max-width: 38em;
   }
 
   .section-label {
@@ -82,31 +94,17 @@
     margin: 0 0 8px;
   }
 
-  section h2 {
-    margin: 0 0 8px;
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-  }
-
-  .lede {
+  .proposal {
     margin: 0 0 28px;
-    color: var(--muted);
-    max-width: 38em;
-  }
-
-  .decision {
-    margin: 0 0 32px;
     padding: 16px 0;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    font-size: 15px;
   }
 
-  .decision strong { font-weight: 500; }
+  .proposal strong { font-weight: 500; }
 
   .meta {
-    margin: 0 0 32px;
+    margin: 0 0 28px;
     font-size: 13px;
     color: var(--muted);
   }
@@ -117,7 +115,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
 
   @media (max-width: 560px) {
@@ -136,7 +134,6 @@
     margin-bottom: 14px;
   }
 
-  /* Avatar */
   .avatars {
     display: flex;
     flex-wrap: wrap;
@@ -156,13 +153,12 @@
     letter-spacing: 0.02em;
   }
 
-  .av-row-label {
+  .row-label {
     font-size: 12px;
     color: var(--muted);
-    margin: 20px 0 10px;
+    margin: 24px 0 10px;
   }
 
-  /* Dropdown menus */
   .menu {
     background: #fff;
     border: 1px solid var(--line);
@@ -189,11 +185,11 @@
   .row.sel { background: var(--selected); }
   .row.sel .sec-fix { color: var(--primary); }
 
-  /* Peer DS */
   .peers {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
+    margin-bottom: 8px;
   }
 
   @media (max-width: 560px) {
@@ -223,13 +219,10 @@
 
   .peer[data-sys="m3"] .row.sel { background: #e8def8; }
   .peer[data-sys="m3"] .row.sel .sec { color: #4a4458; }
-
   .peer[data-sys="carbon"] .row.sel { background: #e0e0e0; }
   .peer[data-sys="carbon"] .row.sel .sec { color: #161616; }
-
   .peer[data-sys="spectrum"] .row.sel { background: #e8e8e8; }
   .peer[data-sys="spectrum"] .row.sel .sec { color: #2c2c2c; }
-
   .peer[data-sys="primer"] .row {
     display: grid;
     grid-template-columns: 16px 1fr auto;
@@ -247,46 +240,178 @@
   .peer[data-sys="primer"] .row.sel { background: #ddf4ff; }
   .peer[data-sys="primer"] .row.sel .sec { color: #656d76; }
 
-  .peer-avatars {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  .footnote {
+    margin: 20px 0 0;
+    font-size: 12px;
+    color: var(--muted);
   }
 
-  .footnote {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
+  /* Home cards */
+  .cards {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card:hover {
+    opacity: 1;
+    border-color: #cfcfcf;
+  }
+
+  .card h2 {
+    font-size: 17px;
+    margin: 0 0 4px;
+  }
+
+  .card p {
+    margin: 0;
     font-size: 13px;
     color: var(--muted);
   }
 
-  .ask {
-    margin-top: 28px;
-    font-size: 15px;
+  .card .go {
+    font-size: 13px;
+    color: var(--muted);
   }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--muted);
+  }
+
+  .status-pill[data-status="yes"] { color: #1a7f37; }
+  .status-pill[data-status="no"] { color: #cf222e; }
+
+  /* Decision block */
+  .decision {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .decision h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .decision .hint {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .decision-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .decision-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+  }
+
+  .decision-options label:hover { border-color: #cfcfcf; }
+
+  .decision-options input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .decision-options label:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+
+  .decision .saved {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 1.2em;
+  }
+
+  .decision .saved[data-status="yes"] { color: #1a7f37; }
+  .decision .saved[data-status="no"] { color: #cf222e; }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .pager a { text-decoration: none; }
 </style>
 </head>
 <body>
-  <div class="page">
-    <header>
+  <div class="shell">
+    <nav class="topnav" aria-label="Review pages">
+      <a href="#home" data-nav="home">Overview</a>
+      <span class="sep">/</span>
+      <a href="#avatar" data-nav="avatar">Avatar</a>
+      <span class="sep">/</span>
+      <a href="#dropdown" data-nav="dropdown">Dropdown</a>
+    </nav>
+
+    <!-- HOME -->
+    <div class="page" id="page-home" data-page="home">
       <h1>Design review</h1>
-      <p>Two contrast fixes from the rebrand a11y audit. Usage-only — no global token retunes. Please approve or flag each decision.</p>
-      <nav>
-        <a href="#avatar">1. Avatar</a>
-        <a href="#dropdown">2. Dropdown</a>
-        <a href="#peers">Peer systems</a>
-      </nav>
-    </header>
+      <p class="lede">Two contrast fixes from the rebrand a11y audit. Open each page, review the proposal, then mark Yes or No.</p>
+
+      <div class="cards">
+        <a class="card" href="#avatar">
+          <div>
+            <h2>Avatar initials on pale fills</h2>
+            <p>White initials on peach, yolk, chili-blue… fail 4.5:1</p>
+            <span class="status-pill" data-key="avatar" data-status="">Pending</span>
+          </div>
+          <span class="go">Open →</span>
+        </a>
+        <a class="card" href="#dropdown">
+          <div>
+            <h2>Dropdown description on selected</h2>
+            <p>Muted secondary on sand selected fails 4.5:1</p>
+            <span class="status-pill" data-key="dropdown" data-status="">Pending</span>
+          </div>
+          <span class="go">Open →</span>
+        </a>
+      </div>
+    </div>
 
     <!-- AVATAR -->
-    <section id="avatar">
-      <p class="section-label">Decision 1</p>
+    <div class="page" id="page-avatar" data-page="avatar">
+      <p class="section-label">Page 1 of 2</p>
       <h2>Avatar initials on pale fills</h2>
-      <p class="lede">Pale content colours (peach, egg yolk, chili-blue, sky…) used white initials and failed 4.5:1 (~1.8–2.8:1).</p>
+      <p class="lede">Pale content colours used white initials and failed 4.5:1 (~1.8–2.8:1).</p>
 
-      <p class="decision">
-        <strong>Proposed:</strong> pale fills use <code>--fixed-dark-color</code> for initials; dark / strong fills keep white (<code>--text-color-on-primary</code>). Same pattern as Toast warning.
+      <p class="proposal">
+        <strong>Proposed:</strong> pale fills use <code>--fixed-dark-color</code> for initials; dark / strong fills keep white. Same pattern as Toast warning.
       </p>
 
       <p class="meta">
@@ -320,7 +445,7 @@
         </div>
       </div>
 
-      <p class="av-row-label">Dark fills stay white (unchanged)</p>
+      <p class="row-label">Dark fills stay white (unchanged)</p>
       <div class="avatars">
         <span class="av" style="background:#5559df;color:#fff">MN</span>
         <span class="av" style="background:#bb3354;color:#fff">OP</span>
@@ -328,16 +453,35 @@
         <span class="av" style="background:#037f4c;color:#fff">ST</span>
       </div>
 
-      <p class="ask">Approve dark initials on pale fills?</p>
-    </section>
+      <div class="decision" data-decision="avatar">
+        <h3>Decision</h3>
+        <p class="hint">Approve dark initials on pale fills?</p>
+        <div class="decision-options" role="radiogroup" aria-label="Avatar decision">
+          <label>
+            <input type="radio" name="decision-avatar" value="yes">
+            Yes — approve
+          </label>
+          <label>
+            <input type="radio" name="decision-avatar" value="no">
+            No — needs change
+          </label>
+        </div>
+        <p class="saved" data-key="avatar" aria-live="polite"></p>
+      </div>
+
+      <div class="pager">
+        <a href="#home">← Overview</a>
+        <a href="#dropdown">Dropdown →</a>
+      </div>
+    </div>
 
     <!-- DROPDOWN -->
-    <section id="dropdown">
-      <p class="section-label">Decision 2</p>
+    <div class="page" id="page-dropdown" data-page="dropdown">
+      <p class="section-label">Page 2 of 2</p>
       <h2>Dropdown description on selected</h2>
-      <p class="lede">Option descriptions use muted secondary. On selected (sand) fills they fail 4.5:1 (~4.27:1). Same secondary on white is fine.</p>
+      <p class="lede">Option descriptions use muted secondary. On selected (sand) fills they fail 4.5:1 (~4.27:1).</p>
 
-      <p class="decision">
+      <p class="proposal">
         <strong>Proposed (A1):</strong> keep secondary when unselected; use primary text when selected. No change to selected fill or global secondary.
       </p>
 
@@ -365,16 +509,7 @@
         </div>
       </div>
 
-      <p class="ask">Approve A1 (primary description when selected)?</p>
-    </section>
-
-    <!-- PEERS -->
-    <section id="peers">
-      <p class="section-label">Reference</p>
-      <h2>How other systems handle this</h2>
-      <p class="lede">Same situation elsewhere — supporting or muted text sitting on a selected surface.</p>
-
-      <p class="av-row-label" style="margin-top:0">Selected row + supporting text</p>
+      <p class="row-label">How other systems handle selected + supporting text</p>
       <div class="peers">
         <div class="peer" data-sys="m3">
           <h3>Material 3</h3>
@@ -413,51 +548,108 @@
           </div>
         </div>
       </div>
+      <p class="footnote">Illustrative peer colours. Intent matches documented patterns (Material Lists, Carbon Structured list, Spectrum tokens, Primer ActionList).</p>
 
-      <p class="av-row-label">Avatar / content colour on pale surfaces</p>
-      <div class="peers">
-        <div class="peer">
-          <h3>Material 3</h3>
-          <p class="how">Content uses on-* roles matched to the container — light containers get dark “on” text</p>
-          <div class="peer-avatars">
-            <span class="av" style="background:#e8def8;color:#1d192b">AB</span>
-            <span class="av" style="background:#ffdad6;color:#410002">CD</span>
-            <span class="av" style="background:#4f378b;color:#fff">EF</span>
-          </div>
+      <div class="decision" data-decision="dropdown">
+        <h3>Decision</h3>
+        <p class="hint">Approve A1 (primary description when selected)?</p>
+        <div class="decision-options" role="radiogroup" aria-label="Dropdown decision">
+          <label>
+            <input type="radio" name="decision-dropdown" value="yes">
+            Yes — approve
+          </label>
+          <label>
+            <input type="radio" name="decision-dropdown" value="no">
+            No — needs change
+          </label>
         </div>
-        <div class="peer">
-          <h3>Spectrum</h3>
-          <p class="how">Label colour chosen for contrast against the fill; pale badges use gray-800-class text</p>
-          <div class="peer-avatars">
-            <span class="av" style="background:#ffd5c8;color:#2c2c2c">AB</span>
-            <span class="av" style="background:#cce9ff;color:#2c2c2c">CD</span>
-            <span class="av" style="background:#5258cf;color:#fff">EF</span>
-          </div>
-        </div>
-        <div class="peer">
-          <h3>Primer</h3>
-          <p class="how">Counter / label on soft fills uses fgColor-default (dark), not white</p>
-          <div class="peer-avatars">
-            <span class="av" style="background:#ffebe9;color:#1f2328">AB</span>
-            <span class="av" style="background:#ddf4ff;color:#1f2328">CD</span>
-            <span class="av" style="background:#8250df;color:#fff">EF</span>
-          </div>
-        </div>
-        <div class="peer">
-          <h3>Carbon</h3>
-          <p class="how">Tag / label on light support colours uses text-primary; inverse only on high-contrast fills</p>
-          <div class="peer-avatars">
-            <span class="av" style="background:#d2e6ff;color:#161616">AB</span>
-            <span class="av" style="background:#a7f0ba;color:#161616">CD</span>
-            <span class="av" style="background:#0043ce;color:#fff">EF</span>
-          </div>
-        </div>
+        <p class="saved" data-key="dropdown" aria-live="polite"></p>
       </div>
 
-      <p class="footnote">
-        Illustrative colours for peer systems — intent matches their documented patterns (paired on-roles, primary on selected, contrast-aware label colour). Sources: Material Lists, Carbon Structured list / Tags, Spectrum tokens, Primer ActionList / Labels.
-      </p>
-    </section>
+      <div class="pager">
+        <a href="#avatar">← Avatar</a>
+        <a href="#home">Overview →</a>
+      </div>
+    </div>
   </div>
+
+  <script>
+    (function () {
+      var STORAGE_PREFIX = "vibe-a11y-design-review:";
+      var KEYS = ["avatar", "dropdown"];
+      var LABELS = {
+        yes: "Yes — approved",
+        no: "No — needs change",
+        "": "Pending"
+      };
+
+      function get(key) {
+        try {
+          return localStorage.getItem(STORAGE_PREFIX + key) || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function set(key, value) {
+        try {
+          if (!value) localStorage.removeItem(STORAGE_PREFIX + key);
+          else localStorage.setItem(STORAGE_PREFIX + key, value);
+        } catch (e) {}
+      }
+
+      function currentPage() {
+        var hash = (location.hash || "#home").replace(/^#/, "");
+        if (KEYS.indexOf(hash) === -1 && hash !== "home") return "home";
+        return hash || "home";
+      }
+
+      function showPage(id) {
+        document.querySelectorAll(".page").forEach(function (el) {
+          el.classList.toggle("is-active", el.getAttribute("data-page") === id);
+        });
+        document.querySelectorAll(".topnav a[data-nav]").forEach(function (el) {
+          el.classList.toggle("is-active", el.getAttribute("data-nav") === id);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function renderStatus() {
+        KEYS.forEach(function (key) {
+          var value = get(key);
+          document.querySelectorAll('[data-key="' + key + '"]').forEach(function (el) {
+            el.setAttribute("data-status", value);
+            if (el.classList.contains("status-pill")) {
+              el.textContent = LABELS[value] || LABELS[""];
+            } else if (el.classList.contains("saved")) {
+              el.textContent = value ? ("Saved: " + LABELS[value]) : "";
+            }
+          });
+          var radio = document.querySelector('input[name="decision-' + key + '"][value="' + value + '"]');
+          if (radio) radio.checked = true;
+          if (!value) {
+            document.querySelectorAll('input[name="decision-' + key + '"]').forEach(function (r) {
+              r.checked = false;
+            });
+          }
+        });
+      }
+
+      document.querySelectorAll(".decision-options input").forEach(function (input) {
+        input.addEventListener("change", function () {
+          var key = input.name.replace("decision-", "");
+          set(key, input.value);
+          renderStatus();
+        });
+      });
+
+      window.addEventListener("hashchange", function () {
+        showPage(currentPage());
+      });
+
+      showPage(currentPage());
+      renderStatus();
+    })();
+  </script>
 </body>
 </html>
