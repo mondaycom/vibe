@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus rollout — visual drafts</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e8e8e8;
+    --bg: #fff;
+    --surface: #fafafa;
+    --wash: #f0efeb;
+    --brand: #792cdc;
+    --border: #94908c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 720px; margin: 0 auto; padding: 48px 24px 100px; }
+  h1 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 40px; max-width: 38em; }
+  .section-label {
+    font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 6px;
+  }
+  h2 { font-size: 20px; font-weight: 500; margin: 0 0 8px; letter-spacing: -0.015em; }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .pr { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .pr a { color: var(--ink); }
+  section { margin-bottom: 64px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+  .pane { background: var(--surface); border-radius: 6px; padding: 16px; }
+  .pane .label { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .stage { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; min-height: 56px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 36px; min-width: 36px; padding: 0 14px; border-radius: 4px;
+    border: none; background: transparent; font-size: 13px; font-weight: 500; color: var(--ink);
+  }
+  .btn.icon { width: 36px; padding: 0; }
+  .btn.wash { background: var(--wash); }
+  .btn.ring { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--brand); }
+  .field {
+    width: 100%; height: 40px; border-radius: 4px; border: 1px solid var(--border);
+    background: #fff; padding: 0 12px; font-size: 14px; color: var(--ink);
+  }
+  .field.border-focus { border-color: var(--ink); }
+  .field.ring { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .field.error { border-color: #cd0026; }
+  .field.error.ring { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .menu {
+    background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; width: 100%;
+  }
+  .row { padding: 10px 12px; font-size: 14px; border-top: 1px solid #f0f0f0; }
+  .row:first-child { border-top: none; }
+  .row.wash { background: var(--wash); }
+  .row.inset { box-shadow: inset 0 0 0 2px var(--brand); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 4px 0 12px;
+    border-radius: 20px; background: #ffcb00; font-size: 13px; font-weight: 500; color: #323338;
+  }
+  .chip .x {
+    width: 22px; height: 22px; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 12px;
+  }
+  .chip .x.bad { box-shadow: 0 0 0 3px rgba(255,255,255,0.45); }
+  .chip .x.ok { box-shadow: 0 0 0 2px #ffcb00, 0 0 0 4px var(--brand); }
+  .menu-item {
+    padding: 10px 12px; font-size: 14px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 4px; display: inline-block;
+  }
+  .menu-item.ring { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--brand); color: var(--muted); }
+  .cue { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .cue::before { content: "— "; }
+  .order {
+    background: var(--surface); border-radius: 6px; padding: 16px 18px; margin-bottom: 40px;
+    font-size: 14px;
+  }
+  .order ol { margin: 8px 0 0; padding-left: 1.2em; }
+  .order li { margin: 4px 0; }
+  a { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>Focus rollout — visual drafts</h1>
+    <p class="lede">What changes after Elad’s shared ring (#3626). Hover stays soft; keyboard focus uses the brand outline. Draft PRs depend on that merge.</p>
+
+    <div class="order">
+      <strong>Order</strong>
+      <ol>
+        <li>IconButton tertiary — <a href="https://github.com/mondaycom/vibe/pull/3639">#3639</a></li>
+        <li>TextField ring — <a href="https://github.com/mondaycom/vibe/pull/3640">#3640</a></li>
+        <li>Dropdown keyboard highlight — <a href="https://github.com/mondaycom/vibe/pull/3641">#3641</a></li>
+        <li>Chips close + disabled MenuItem — design first (shown for context)</li>
+      </ol>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:13px">All three draft PRs base on <a href="https://github.com/mondaycom/vibe/pull/3626">#3626</a>. Retarget to <code>master</code> after that merges.</p>
+    </div>
+
+    <section id="iconbutton">
+      <p class="section-label">1 · Easy</p>
+      <h2>Tertiary IconButton</h2>
+      <p class="note">Stop treating <code>:focus</code> like hover. Wash = mouse only. Ring = keyboard.</p>
+      <p class="pr" id="pr-iconbutton">Draft PR: <a href="https://github.com/mondaycom/vibe/pull/3639">#3639</a></p>
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — focus = wash</div>
+          <div class="stage">
+            <span class="btn icon wash" title="focused">⋯</span>
+            <span class="btn wash">Tertiary</span>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — focus = shared ring</div>
+          <div class="stage">
+            <span class="btn icon ring" title="focused">⋯</span>
+            <span class="btn ring">Tertiary</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="textfield">
+      <p class="section-label">2 · Easy</p>
+      <h2>TextField keyboard focus</h2>
+      <p class="note">Today only a border colour swap. Add Elad’s ring on <code>:focus-visible</code> so error/success states stay obvious.</p>
+      <p class="pr" id="pr-textfield">Draft PR: <a href="https://github.com/mondaycom/vibe/pull/3640">#3640</a></p>
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — border only</div>
+          <input class="field border-focus" value="Project name" readonly>
+          <div style="height:12px"></div>
+          <input class="field error border-focus" value="Error state" readonly>
+        </div>
+        <div class="pane">
+          <div class="label">After — ring on focus-visible</div>
+          <input class="field ring" value="Project name" readonly>
+          <div style="height:12px"></div>
+          <input class="field error ring" value="Error state" readonly>
+        </div>
+      </div>
+    </section>
+
+    <section id="dropdown">
+      <p class="section-label">3 · Medium</p>
+      <h2>Dropdown option keyboard highlight</h2>
+      <p class="note">Arrow keys use a soft wash today. Reuse focus colour as an inset outline on the highlighted option. Mouse hover can keep the wash.</p>
+      <p class="pr" id="pr-dropdown">Draft PR: <a href="https://github.com/mondaycom/vibe/pull/3641">#3641</a></p>
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — soft wash</div>
+          <div class="menu">
+            <div class="row">Admin</div>
+            <div class="row wash">Member</div>
+            <div class="row">Viewer</div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — inset focus colour</div>
+          <div class="menu">
+            <div class="row">Admin</div>
+            <div class="row inset">Member</div>
+            <div class="row">Viewer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="later">
+      <p class="section-label">4 · Later · design first</p>
+      <h2>Chips close + disabled MenuItem</h2>
+      <p class="note">Shown for direction only — not drafting PRs until a short design call.</p>
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Chips close on light fill</div>
+          <div class="stage">
+            <span class="chip">Label <span class="x bad">×</span></span>
+            <span style="color:var(--muted);font-size:12px">→</span>
+            <span class="chip">Label <span class="x ok">×</span></span>
+          </div>
+          <p class="cue">Stop on-primary on light chips, or extend focus tokens</p>
+        </div>
+        <div class="pane">
+          <div class="label">Disabled MenuItem</div>
+          <div class="stage">
+            <span class="menu-item">Disabled (no focus)</span>
+            <span style="color:var(--muted);font-size:12px">→</span>
+            <span class="menu-item ring">Disabled + ring</span>
+          </div>
+          <p class="cue">Allow focus + non-colour cue + shared ring</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
