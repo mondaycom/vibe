@@ -208,7 +208,7 @@ const Avatar = ({
   const overrideTabIndex = tabIndex ?? defaultTabIndex;
 
   const isFocusable = overrideTabIndex >= 0;
-  const focusableElementRole = isFocusable ? (role ?? "button") : undefined;
+  const focusableElementRole = isFocusable ? role ?? "button" : undefined;
 
   const clickHandler = useCallback(
     (event: React.MouseEvent | React.KeyboardEvent) => {
