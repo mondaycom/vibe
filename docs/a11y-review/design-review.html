@@ -539,7 +539,7 @@
         <a class="card" href="#avatar">
           <div>
             <h2>Avatar initials on pale fills</h2>
-            <p>White initials on peach, yolk, chili-blue… fail 4.5:1</p>
+            <p>White initials on pale fills fail 4.5:1 — PR paused (scope TBD)</p>
             <span class="status-pill" data-key="avatar" data-status="">Pending</span>
           </div>
           <span class="go">Open →</span>
@@ -583,16 +583,17 @@
     <div class="page" id="page-avatar" data-page="avatar">
       <p class="section-label">Page 1 of 5</p>
       <h2>Avatar initials on pale fills</h2>
-      <p class="lede">Pale content colours used white initials and failed 4.5:1 (~1.8–2.8:1).</p>
+      <p class="lede">Pale content colours used white initials and failed 4.5:1 (~1.8–2.8:1). Scope is larger than a simple usage swap — PR paused while we rethink.</p>
 
       <p class="proposal">
-        <strong>Proposed:</strong> pale fills use <code>--fixed-dark-color</code> for initials; dark / strong fills keep white. Same pattern as Toast warning.
+        <strong>Earlier proposal (paused):</strong> pale fills use <code>--fixed-dark-color</code> for initials; dark / strong fills keep white. Same pattern as Toast warning.<br><br>
+        <strong>Status:</strong> <a href="https://github.com/mondaycom/vibe/pull/3634" target="_blank" rel="noopener">PR #3634 closed</a> — not merging for now. Keep reviewing direction; expect a bigger design pass (palette / on-fill rules / edge cases) before reopening.
       </p>
 
       <p class="meta">
-        <a href="https://github.com/mondaycom/vibe/pull/3634" target="_blank" rel="noopener">PR #3634</a>
-        <a href="https://62037c72e0e4d6004a9a450f-yfdtdtsvnj.chromatic.com/?path=/story/components-avatar--avatar-with-text" target="_blank" rel="noopener">Chromatic</a>
-        <a href="https://vibe.monday.com/?path=/story/components-avatar--avatar-with-text" target="_blank" rel="noopener">Production (before)</a>
+        <a href="https://github.com/mondaycom/vibe/pull/3634" target="_blank" rel="noopener">Closed PR #3634</a>
+        <a href="https://monday.monday.com/boards/18444574707/pulses/13817068709" target="_blank" rel="noopener">Progress item</a>
+        <a href="https://vibe.monday.com/?path=/story/components-avatar--avatar-with-text" target="_blank" rel="noopener">Production (current)</a>
       </p>
 
       <div class="pair">
@@ -671,15 +672,15 @@
 
       <div class="decision" data-decision="avatar">
         <h3>Decision</h3>
-        <p class="hint">Approve dark initials on pale fills?</p>
+        <p class="hint">Still want dark-on-pale as the direction, knowing the PR is paused for a fuller pass?</p>
         <div class="decision-options" role="radiogroup" aria-label="Avatar decision">
           <label>
             <input type="radio" name="decision-avatar" value="yes">
-            Yes — approve
+            Yes — direction OK
           </label>
           <label>
             <input type="radio" name="decision-avatar" value="no">
-            No — needs change
+            No — rethink
           </label>
         </div>
         <p class="saved" data-key="avatar" aria-live="polite"></p>
