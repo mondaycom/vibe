@@ -1,5 +1,6 @@
 import React, { type FC, createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import cx from "classnames";
+import { isSameMonth } from "date-fns";
 import { type DateRange, DayPicker as ReactDatePicker, InternalModifier as DayModifier } from "react-day-picker";
 import styles from "./DatePicker.module.scss";
 import DatePickerHeader, { type DatePickerHeaderProps } from "./DatePickerHeader";
@@ -145,6 +146,18 @@ const DatePicker: FC<DatePickerProps> = ({
     [dayClassName]
   );
 
+  // Outside-month days stay visible for calendar shape but are not operable.
+  // Muted (--disabled-text-color) is then exempt from 4.5:1 operable contrast.
+  const isDayDisabled = useCallback(
+    (day: Date) => {
+      if (!isSameMonth(day, displayMonth)) {
+        return true;
+      }
+      return isDateDisabled?.(day) ?? false;
+    },
+    [displayMonth, isDateDisabled]
+  );
+
   return (
     <div
       id={id}
@@ -165,7 +178,7 @@ const DatePicker: FC<DatePickerProps> = ({
                   mode={mode as "single"} // cast to avoid type errors from ReactDatePicker
                   required
                   weekStartsOn={firstDayOfWeek}
-                  disabled={isDateDisabled}
+                  disabled={isDayDisabled}
                   selected={selected as Date} // cast to avoid type errors from ReactDatePicker
                   onSelect={onPickerDateChange}
                   month={displayMonth}

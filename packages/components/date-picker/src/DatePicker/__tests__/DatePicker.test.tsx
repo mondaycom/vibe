@@ -122,6 +122,24 @@ describe("DatePicker tests", () => {
     expect(selectedDay).toHaveAttribute("aria-selected", "true");
   });
 
+  it("should not select outside-month days", () => {
+    // Feb 1992 starts mid-week, so January days appear as outside cells
+    const date = new Date(1992, 1, 15);
+    const onDateChange = vi.fn();
+    const { container } = renderDatePicker({ date, onDateChange });
+
+    const outsideDay = container.querySelector(".datePickerDayOutside");
+    expect(outsideDay).toBeTruthy();
+    expect(outsideDay).toHaveAttribute("disabled");
+    expect(outsideDay).toHaveClass("datePickerDayDisabled");
+
+    fireEvent.click(outsideDay as Element);
+
+    expect(onDateChange).not.toHaveBeenCalled();
+    expect(screen.getByText("Feb")).toBeInTheDocument();
+    expect(screen.getByRole("gridcell", { name: "15" })).toHaveAttribute("aria-selected", "true");
+  });
+
   it("should support locale", () => {
     const date = new Date(1992, 2, 17);
     renderDatePicker({ date, locale: ja });
