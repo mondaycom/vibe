@@ -551,6 +551,47 @@
         <span class="av" style="background:#037f4c;color:#fff">ST</span>
       </div>
 
+      <p class="row-label">How other systems handle text on pale fills</p>
+      <div class="peers">
+        <div class="peer">
+          <h3>Material 3</h3>
+          <p class="how">Paired “on” roles — light containers get dark on-container text</p>
+          <div class="avatars">
+            <span class="av" style="background:#e8def8;color:#1d192b">AB</span>
+            <span class="av" style="background:#ffdad6;color:#410002">CD</span>
+            <span class="av" style="background:#4f378b;color:#fff">EF</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Spectrum</h3>
+          <p class="how">Label colour chosen for contrast against the fill; pale → gray-800</p>
+          <div class="avatars">
+            <span class="av" style="background:#ffd5c8;color:#2c2c2c">AB</span>
+            <span class="av" style="background:#cce9ff;color:#2c2c2c">CD</span>
+            <span class="av" style="background:#5258cf;color:#fff">EF</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Primer</h3>
+          <p class="how">Soft fills use fgColor-default (dark), not white</p>
+          <div class="avatars">
+            <span class="av" style="background:#ffebe9;color:#1f2328">AB</span>
+            <span class="av" style="background:#ddf4ff;color:#1f2328">CD</span>
+            <span class="av" style="background:#8250df;color:#fff">EF</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Carbon</h3>
+          <p class="how">Light support colours → text-primary; inverse only on high-contrast fills</p>
+          <div class="avatars">
+            <span class="av" style="background:#d2e6ff;color:#161616">AB</span>
+            <span class="av" style="background:#a7f0ba;color:#161616">CD</span>
+            <span class="av" style="background:#0043ce;color:#fff">EF</span>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">Sources: <a href="https://m3.material.io/styles/color/roles" target="_blank" rel="noopener">Material color roles</a> · <a href="https://opensource.adobe.com/spectrum-design-data/s2-tokens-viewer/" target="_blank" rel="noopener">Spectrum tokens</a> · <a href="https://primer.style/product/getting-started/foundations/color-usage/" target="_blank" rel="noopener">Primer color</a> · <a href="https://www.carbondesignsystem.com/building-blocks/core/components/tag/usage" target="_blank" rel="noopener">Carbon Tag</a></p>
+
       <div class="decision" data-decision="avatar">
         <h3>Decision</h3>
         <p class="hint">Approve dark initials on pale fills?</p>
@@ -646,7 +687,7 @@
           </div>
         </div>
       </div>
-      <p class="footnote">Illustrative peer colours. Intent matches documented patterns (Material Lists, Carbon Structured list, Spectrum tokens, Primer ActionList).</p>
+      <p class="footnote">Sources: <a href="https://md3.io/components/list/specs/" target="_blank" rel="noopener">Material Lists</a> · <a href="https://www.carbondesignsystem.com/building-blocks/core/components/structured-list/specifications" target="_blank" rel="noopener">Carbon Structured list</a> · <a href="https://opensource.adobe.com/spectrum-design-data/s2-tokens-viewer/" target="_blank" rel="noopener">Spectrum tokens</a> · <a href="https://www.primer.style/product/components/action-list/" target="_blank" rel="noopener">Primer ActionList</a></p>
 
       <div class="decision" data-decision="dropdown">
         <h3>Decision</h3>
@@ -731,6 +772,51 @@
         </div>
       </div>
 
+      <p class="row-label">How other systems handle outside / other-month days</p>
+      <div class="peers">
+        <div class="peer">
+          <h3>Spectrum (Adobe)</h3>
+          <p class="how">Outside-month days are <strong>not selectable</strong>. Team declined making them clickable — dimming interactive days fails contrast.</p>
+          <div class="cal" aria-hidden="true" style="max-width:100%">
+            <div class="cal-grid">
+              <span class="cal-day out-off">28</span><span class="cal-day">1</span><span class="cal-day sel">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day out-off">1</span>
+            </div>
+            <p class="cal-note">Non-interactive · muted OK</p>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Carbon</h3>
+          <p class="how">Prev/next-month days styled disabled. Marked <code>aria-disabled</code> so muted colour is exempt from operable contrast checks.</p>
+          <div class="cal" aria-hidden="true" style="max-width:100%">
+            <div class="cal-grid">
+              <span class="cal-day out-off">28</span><span class="cal-day">1</span><span class="cal-day sel">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day out-off">1</span>
+            </div>
+            <p class="cal-note">Disabled + aria-disabled</p>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Material 3</h3>
+          <p class="how">Shows “outside month” dates. Keyboard focus stays on valid in-month days; disabled dates should not take focus.</p>
+          <div class="cal" aria-hidden="true" style="max-width:100%">
+            <div class="cal-grid">
+              <span class="cal-day out-off">28</span><span class="cal-day">1</span><span class="cal-day sel">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day out-off">1</span>
+            </div>
+            <p class="cal-note">Focus skips non-valid days</p>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Atlassian</h3>
+          <p class="how">Month change via previous/next. Disabled dates are not selectable; navigate with header controls.</p>
+          <div class="cal" aria-hidden="true" style="max-width:100%">
+            <div class="cal-grid">
+              <span class="cal-day out-off">28</span><span class="cal-day">1</span><span class="cal-day sel">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day out-off">1</span>
+            </div>
+            <p class="cal-note">Nav via month arrows</p>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">Sources: <a href="https://github.com/adobe/react-spectrum/issues/3257" target="_blank" rel="noopener">Spectrum outside-month decision</a> · <a href="https://github.com/carbon-design-system/carbon-components-svelte/pull/3425" target="_blank" rel="noopener">Carbon aria-disabled for out-of-range</a> · <a href="https://m3.material.io/components/date-pickers/accessibility" target="_blank" rel="noopener">Material date picker a11y</a> · <a href="https://atlassian.design/components/datetime-picker/date-picker/usage" target="_blank" rel="noopener">Atlassian Date picker</a></p>
+
       <div class="decision" data-decision="datepicker">
         <h3>Decision</h3>
         <p class="hint">Approve recommended path (outside days non-clickable)?</p>
@@ -799,6 +885,43 @@
         <span class="chip" style="background:#225091;color:#fff">Navy</span>
         <span class="chip" style="background:#037f4c;color:#fff">Green</span>
       </div>
+
+      <p class="row-label">How other systems handle chip / tag text on colour</p>
+      <div class="peers">
+        <div class="peer">
+          <h3>Material 3</h3>
+          <p class="how">Chip label uses paired on-* roles (e.g. on-secondary-container on secondary-container)</p>
+          <div class="chips">
+            <span class="chip" style="background:#e8def8;color:#4a4458">Filter</span>
+            <span class="chip" style="background:#4f378b;color:#e8def8">Selected</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Polaris</h3>
+          <p class="how">Fills have explicit <strong>on-fill</strong> text — never mix fill with a random text token</p>
+          <div class="chips">
+            <span class="chip" style="background:#ffea8a;color:#4f4700">Badge</span>
+            <span class="chip" style="background:#2c6ecb;color:#fff">Info</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Spectrum</h3>
+          <p class="how">Tag content darkened to gray-800 for contrast on light tag fills</p>
+          <div class="chips">
+            <span class="chip" style="background:#e9e9e9;color:#292929">Tag</span>
+            <span class="chip" style="background:#d3edf8;color:#292929">Info</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Carbon</h3>
+          <p class="how">Coloured tags use designed component tokens — text paired to each tag colour</p>
+          <div class="chips">
+            <span class="chip" style="background:#d2e6ff;color:#0043ce">Blue</span>
+            <span class="chip" style="background:#a7f0ba;color:#0e6027">Green</span>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">Sources: <a href="https://m3.material.io/components/chips/specs" target="_blank" rel="noopener">Material Chips</a> · <a href="https://polaris.shopify.com/design/colors/using-color" target="_blank" rel="noopener">Polaris using color</a> · <a href="https://github.com/adobe/spectrum-web-components/pull/6020" target="_blank" rel="noopener">Spectrum tag contrast</a> · <a href="https://www.carbondesignsystem.com/building-blocks/core/components/tag/usage" target="_blank" rel="noopener">Carbon Tag</a></p>
 
       <div class="decision" data-decision="chip">
         <h3>Decision</h3>
