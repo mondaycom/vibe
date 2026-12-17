@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design review — a11y contrast</title>
+<title>Design review — a11y contrast &amp; focus</title>
 <style>
   :root {
     --ink: #1a1a1a;
@@ -445,6 +445,73 @@
     font-size: 13px;
     font-weight: 500;
   }
+
+  /* Focus demos */
+  .focus-stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .focus-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 4px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .focus-btn.primary {
+    background: #242424;
+    border-color: #242424;
+    color: #fff;
+  }
+
+  .focus-btn.wash {
+    background: #f0efeb;
+    border-color: transparent;
+  }
+
+  .focus-btn.before-ring {
+    box-shadow: 0 0 0 3px hsl(209deg 100% 50% / 50%);
+  }
+
+  .focus-btn.after-ring {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3543fc;
+  }
+
+  .focus-btn.after-ring-on-dark {
+    box-shadow: 0 0 0 2px #181716, 0 0 0 4px #ffffff;
+  }
+
+  .focus-btn.after-ring-inset {
+    box-shadow: inset 0 0 0 2px #3543fc;
+  }
+
+  .focus-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .focus-list li {
+    padding: 4px 0;
+    padding-left: 1em;
+    text-indent: -1em;
+  }
+
+  .focus-list li::before {
+    content: "→ ";
+  }
 </style>
 </head>
 <body>
@@ -459,12 +526,14 @@
       <a href="#datepicker" data-nav="datepicker">DatePicker</a>
       <span class="sep">/</span>
       <a href="#chip" data-nav="chip">Chip</a>
+      <span class="sep">/</span>
+      <a href="#focus" data-nav="focus">Focus</a>
     </nav>
 
     <!-- HOME -->
     <div class="page" id="page-home" data-page="home">
       <h1>Design review</h1>
-      <p class="lede">Contrast fixes from the rebrand a11y audit. Open each page, review the proposal, then mark Yes or No.</p>
+      <p class="lede">Contrast and keyboard-focus fixes from the rebrand a11y audit. Open each page, review the proposal, then mark Yes or No.</p>
 
       <div class="cards">
         <a class="card" href="#avatar">
@@ -499,12 +568,20 @@
           </div>
           <span class="go">Open →</span>
         </a>
+        <a class="card" href="#focus">
+          <div>
+            <h2>Shared focus ring system</h2>
+            <p>Hardcoded translucent blue ring ~1.9:1 — unblocks 5 more focus items</p>
+            <span class="status-pill" data-key="focus" data-status="">Pending</span>
+          </div>
+          <span class="go">Open →</span>
+        </a>
       </div>
     </div>
 
     <!-- AVATAR -->
     <div class="page" id="page-avatar" data-page="avatar">
-      <p class="section-label">Page 1 of 4</p>
+      <p class="section-label">Page 1 of 5</p>
       <h2>Avatar initials on pale fills</h2>
       <p class="lede">Pale content colours used white initials and failed 4.5:1 (~1.8–2.8:1).</p>
 
@@ -616,7 +693,7 @@
 
     <!-- DROPDOWN -->
     <div class="page" id="page-dropdown" data-page="dropdown">
-      <p class="section-label">Page 2 of 4</p>
+      <p class="section-label">Page 2 of 5</p>
       <h2>Dropdown description on selected</h2>
       <p class="lede">Option descriptions use muted secondary. On selected (sand) fills they fail 4.5:1 (~4.27:1).</p>
 
@@ -713,7 +790,7 @@
 
     <!-- DATEPICKER -->
     <div class="page" id="page-datepicker" data-page="datepicker">
-      <p class="section-label">Page 3 of 4</p>
+      <p class="section-label">Page 3 of 5</p>
       <h2>DatePicker out-of-month days</h2>
       <p class="lede">Days from the previous / next month use <code>--disabled-text-color</code> (~2.1:1). Today they remain clickable (select date / change month), so contrast rules still apply.</p>
 
@@ -857,7 +934,7 @@
 
     <!-- CHIP -->
     <div class="page" id="page-chip" data-page="chip">
-      <p class="section-label">Page 4 of 4</p>
+      <p class="section-label">Page 4 of 5</p>
       <h2>Chip text on pale fills</h2>
       <p class="lede">Chips use <code>--primary-text-color</code> on coloured fills. In dark theme that becomes light text on pale colours (worst yellow ~3.5–4.5:1).</p>
 
@@ -957,6 +1034,125 @@
 
       <div class="pager">
         <a href="#datepicker">← DatePicker</a>
+        <a href="#focus">Focus →</a>
+      </div>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="page" id="page-focus" data-page="focus">
+      <p class="section-label">Page 5 of 5</p>
+      <h2>Shared focus ring system</h2>
+      <p class="lede">The shared focus mixin uses a hardcoded half-transparent blue (~1.91:1). There are no focus tokens. ~20 components inherit this weak ring. Keyboard highlight on lists is often just a soft hover wash (~1.1–1.3:1).</p>
+
+      <p class="proposal">
+        <strong>Proposed:</strong> add opaque per-theme focus tokens (default + on-primary / inverse), point <code>_states.scss</code> at them, ship as the shared <code>:focus-visible</code> ring. Target ≥<strong>3:1</strong> change of contrast (WCAG non-text / focus appearance). Hover stays a soft wash — focus is a real ring.
+        <br><br>
+        This is the kickoff decision. It unblocks:
+      </p>
+      <ul class="focus-list" style="margin:-16px 0 28px">
+        <li>Tertiary IconButton (stop using hover wash as focus)</li>
+        <li>TextField real <code>:focus-visible</code> ring</li>
+        <li>Chips close-button focus on light fills</li>
+        <li>Disabled MenuItem focus + non-colour disabled cue</li>
+        <li>Dropdown option keyboard highlight ≥3:1</li>
+      </ul>
+
+      <p class="meta">
+        <a href="https://monday.monday.com/boards/18444574707/pulses/13817085943" target="_blank" rel="noopener">Progress item</a>
+        <a href="https://monday.monday.com/boards/18428773755/pulses/12969503326" target="_blank" rel="noopener">Vibe Tasks</a>
+      </p>
+
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — translucent blue (~1.9:1)</div>
+          <div class="focus-stage">
+            <span class="focus-btn before-ring">Button</span>
+            <span class="focus-btn primary before-ring">Primary</span>
+            <span class="focus-btn wash">Icon-like wash</span>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — opaque token ring (≥3:1)</div>
+          <div class="focus-stage">
+            <span class="focus-btn after-ring">Button</span>
+            <span class="focus-btn primary after-ring-on-dark">Primary</span>
+            <span class="focus-btn after-ring">IconButton</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="row-label">List / option keyboard highlight (Dropdown, Menu)</p>
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — soft wash only</div>
+          <div class="menu">
+            <div class="row"><span class="title">Admin</span></div>
+            <div class="row" style="background:#f0efeb"><span class="title">Member</span></div>
+            <div class="row"><span class="title">Viewer</span></div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — ≥3:1 outline / inset</div>
+          <div class="menu">
+            <div class="row"><span class="title">Admin</span></div>
+            <div class="row focus-btn after-ring-inset" style="display:flex;border:none;border-radius:0;height:auto;padding:10px 12px;box-shadow:inset 0 0 0 2px #3543fc;background:#fff"><span class="title">Member</span></div>
+            <div class="row"><span class="title">Viewer</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="row-label">How other systems handle focus</p>
+      <div class="peers">
+        <div class="peer">
+          <h3>Carbon</h3>
+          <p class="how">Dedicated <code>$focus</code>, <code>$focus-inset</code>, <code>$focus-inverse</code> tokens — opaque blue / white pairs</p>
+          <div class="focus-stage">
+            <span class="focus-btn" style="box-shadow:0 0 0 2px #0f62fe">Focus</span>
+            <span class="focus-btn primary" style="box-shadow:0 0 0 2px #fff,0 0 0 4px #0f62fe">Inverse</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Material 3</h3>
+          <p class="how">Shared focus-ring component · tokenized colour &amp; width (default 3px) · <code>:focus-visible</code> heuristics</p>
+          <div class="focus-stage">
+            <span class="focus-btn" style="box-shadow:0 0 0 3px #625b71">Ring</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Primer</h3>
+          <p class="how">Focus tokens with inset/outer rings that clear ≥3:1 change of contrast</p>
+          <div class="focus-stage">
+            <span class="focus-btn" style="box-shadow:0 0 0 2px #fff,0 0 0 4px #0969da">Focus</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Spectrum</h3>
+          <p class="how">Focus indicator is a system token, not a per-component colour hack; keyboard-only visibility</p>
+          <div class="focus-stage">
+            <span class="focus-btn" style="box-shadow:0 0 0 2px #fff,0 0 0 4px #2680eb">Focus</span>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">Sources: <a href="https://www.carbondesignsystem.com/building-blocks/foundations/color/tokens" target="_blank" rel="noopener">Carbon focus tokens</a> · <a href="https://github.com/material-components/material-web/blob/main/docs/components/focus-ring.md" target="_blank" rel="noopener">Material focus ring</a> · <a href="https://primer.style/product/getting-started/foundations/color-usage/" target="_blank" rel="noopener">Primer color</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html" target="_blank" rel="noopener">WCAG Focus Appearance</a></p>
+
+      <div class="decision" data-decision="focus">
+        <h3>Decision</h3>
+        <p class="hint">Approve adding opaque focus tokens + shared <code>:focus-visible</code> ring as the system kickoff?</p>
+        <div class="decision-options" role="radiogroup" aria-label="Focus system decision">
+          <label>
+            <input type="radio" name="decision-focus" value="yes">
+            Yes — approve
+          </label>
+          <label>
+            <input type="radio" name="decision-focus" value="no">
+            No — needs change
+          </label>
+        </div>
+        <p class="saved" data-key="focus" aria-live="polite"></p>
+      </div>
+
+      <div class="pager">
+        <a href="#chip">← Chip</a>
         <a href="#home">Overview →</a>
       </div>
     </div>
@@ -965,7 +1161,7 @@
   <script>
     (function () {
       var STORAGE_PREFIX = "vibe-a11y-design-review:";
-      var KEYS = ["avatar", "dropdown", "datepicker", "chip"];
+      var KEYS = ["avatar", "dropdown", "datepicker", "chip", "focus"];
       var LABELS = {
         yes: "Yes — approved",
         no: "No — needs change",
