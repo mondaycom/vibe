@@ -2,6 +2,7 @@ import { camelCase, isNil } from "es-toolkit";
 import {
   getStyle,
   getElementColor,
+  getContrastingTextColorForElementColor,
   ComponentDefaultTestId,
   getTestId,
   ComponentVibeId,
@@ -148,7 +149,12 @@ const Avatar = ({
 }: AvatarProps) => {
   const backgroundColorStyle = useMemo(() => {
     if (customBackgroundColor) return { backgroundColor: customBackgroundColor };
-    return src ? {} : { backgroundColor: getElementColor(backgroundColor) };
+    if (src) return {};
+    return {
+      backgroundColor: getElementColor(backgroundColor),
+      // Pale content fills fail 4.5:1 with white initials — use fixed dark text instead
+      color: getContrastingTextColorForElementColor(backgroundColor)
+    };
   }, [src, backgroundColor, customBackgroundColor]);
   const sizeStyle = useMemo(() => {
     return customSize ? { height: customSize, width: customSize } : {};
