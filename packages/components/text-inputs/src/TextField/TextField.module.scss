@@ -84,6 +84,11 @@
   border-color: var(--primary-text-color);
 }
 
+/* Border colour on focus stays for active/error/success; shared ring covers keyboard visibility. */
+.textField .inputWrapper .input {
+  @include focus-style();
+}
+
 .textField .inputWrapper .input:focus,
 .textField .inputWrapper .input:active,
 .textField .inputWrapper .input.inputActive {
