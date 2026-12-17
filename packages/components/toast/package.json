@@ -1,6 +1,6 @@
 {
   "name": "@vibe/toast",
-  "version": "4.0.11",
+  "version": "4.0.12",
   "description": "Vibe sub-package for Toast component",
   "repository": {
     "type": "git",
@@ -38,16 +38,16 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/button": "4.0.19",
-    "@vibe/hooks": "4.0.15",
-    "@vibe/icon": "4.0.13",
-    "@vibe/icon-button": "4.0.27",
+    "@vibe/button": "4.0.20",
+    "@vibe/hooks": "4.0.16",
+    "@vibe/icon": "4.0.14",
+    "@vibe/icon-button": "4.0.28",
     "@vibe/icons": "4.2.1",
-    "@vibe/layout": "4.0.17",
-    "@vibe/link": "4.0.15",
-    "@vibe/loader": "4.0.11",
-    "@vibe/shared": "4.0.11",
-    "@vibe/typography": "4.0.27",
+    "@vibe/layout": "4.0.18",
+    "@vibe/link": "4.0.16",
+    "@vibe/loader": "4.0.12",
+    "@vibe/shared": "4.0.12",
+    "@vibe/typography": "4.0.28",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10",
     "react-transition-group": "^4.4.5"

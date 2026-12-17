@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/shared@4.0.11...@vibe/shared@4.0.12) (2026-12-17)
+
+
+### Bug Fixes
+
+* **Button:** on-primary hover keeps label contrast ([#3546](https://github.com/mondaycom/vibe/issues/3546)) ([2650733](https://github.com/mondaycom/vibe/commit/265073337255c4047a540e801dbf50311c47ae2b))
+* **Checkbox:** rebrand disabled checkbox uses a soft border ([#3625](https://github.com/mondaycom/vibe/issues/3625)) ([875ef48](https://github.com/mondaycom/vibe/commit/875ef486fcdf0ee06beb8b02d40919c6ccfa641a))
+* **style:** rebrand dividers use the layout border ([#3624](https://github.com/mondaycom/vibe/issues/3624)) ([7a18038](https://github.com/mondaycom/vibe/commit/7a180385ef9f59470bbdaeda9a4e0fb319c4f2ba))
+
+
+
+
+
 ## [4.0.11](https://github.com/mondaycom/vibe/compare/@vibe/shared@4.0.10...@vibe/shared@4.0.11) (2026-12-08)
 
 

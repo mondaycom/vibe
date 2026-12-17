@@ -1,6 +1,6 @@
 {
   "name": "@vibe/label",
-  "version": "4.0.21",
+  "version": "4.0.22",
   "description": "Vibe sub-package for Label component",
   "repository": {
     "type": "git",
@@ -38,11 +38,11 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/clickable": "4.0.16",
-    "@vibe/hooks": "4.0.15",
-    "@vibe/shared": "4.0.11",
-    "@vibe/style": "4.3.1",
-    "@vibe/typography": "4.0.27",
+    "@vibe/clickable": "4.0.17",
+    "@vibe/hooks": "4.0.16",
+    "@vibe/shared": "4.0.12",
+    "@vibe/style": "4.4.0",
+    "@vibe/typography": "4.0.28",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
   },

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/checkbox@4.0.21...@vibe/checkbox@4.0.22) (2026-12-17)
+
+
+### Bug Fixes
+
+* **Checkbox:** rebrand disabled checkbox uses a soft border ([#3625](https://github.com/mondaycom/vibe/issues/3625)) ([875ef48](https://github.com/mondaycom/vibe/commit/875ef486fcdf0ee06beb8b02d40919c6ccfa641a))
+
+
+
+
+
 ## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/checkbox@4.0.20...@vibe/checkbox@4.0.21) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/checkbox

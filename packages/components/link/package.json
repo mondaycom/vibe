@@ -1,6 +1,6 @@
 {
   "name": "@vibe/link",
-  "version": "4.0.15",
+  "version": "4.0.16",
   "description": "Vibe sub-package for Link component",
   "repository": {
     "type": "git",
@@ -38,9 +38,9 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/icon": "4.0.13",
-    "@vibe/shared": "4.0.11",
-    "@vibe/style": "4.3.1",
+    "@vibe/icon": "4.0.14",
+    "@vibe/shared": "4.0.12",
+    "@vibe/style": "4.4.0",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
   },

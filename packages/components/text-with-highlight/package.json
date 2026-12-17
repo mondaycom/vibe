@@ -1,6 +1,6 @@
 {
   "name": "@vibe/text-with-highlight",
-  "version": "4.0.16",
+  "version": "4.0.17",
   "description": "Vibe sub-package for TextWithHighlight component",
   "repository": {
     "type": "git",
@@ -38,10 +38,10 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/hooks": "4.0.15",
-    "@vibe/shared": "4.0.11",
-    "@vibe/style": "4.3.1",
-    "@vibe/tooltip": "4.0.27",
+    "@vibe/hooks": "4.0.16",
+    "@vibe/shared": "4.0.12",
+    "@vibe/style": "4.4.0",
+    "@vibe/tooltip": "4.0.28",
     "classnames": "^2.5.1"
   },
   "devDependencies": {

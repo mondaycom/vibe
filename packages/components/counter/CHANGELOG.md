@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/counter@4.0.16...@vibe/counter@4.0.17) (2026-12-17)
+
+
+### Bug Fixes
+
+* **Counter:** primary color follows the brand ([#3622](https://github.com/mondaycom/vibe/issues/3622)) ([3c7e9d4](https://github.com/mondaycom/vibe/commit/3c7e9d4aa261ce30582afd02c581f76087e8edca))
+
+
+
+
+
 ## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/counter@4.0.15...@vibe/counter@4.0.16) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/counter
