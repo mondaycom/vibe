@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design review — Avatar &amp; Dropdown</title>
+<title>Design review — a11y contrast</title>
 <style>
   :root {
     --ink: #1a1a1a;
@@ -14,6 +14,8 @@
     --selected: #edebe3;
     --secondary: #6e6e6e;
     --primary: #242424;
+    --disabled-text: #b0b0b0;
+    --outside-ok: #6e6e6e;
   }
 
   * { box-sizing: border-box; }
@@ -41,7 +43,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 20px;
+    gap: 8px 16px;
     margin-bottom: 40px;
     font-size: 13px;
     color: var(--muted);
@@ -246,7 +248,6 @@
     color: var(--muted);
   }
 
-  /* Home cards */
   .cards {
     display: grid;
     gap: 12px;
@@ -296,7 +297,6 @@
   .status-pill[data-status="yes"] { color: #1a7f37; }
   .status-pill[data-status="no"] { color: #cf222e; }
 
-  /* Decision block */
   .decision {
     margin-top: 48px;
     padding-top: 28px;
@@ -367,6 +367,84 @@
   }
 
   .pager a { text-decoration: none; }
+
+  /* DatePicker calendar mock */
+  .cal {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px;
+    max-width: 280px;
+  }
+
+  .cal-head {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+
+  .cal-dow {
+    font-size: 10px;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+
+  .cal-day {
+    font-size: 12px;
+    padding: 8px 0;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+
+  .cal-day.out {
+    color: var(--disabled-text);
+  }
+
+  .cal-day.out-ok {
+    color: var(--outside-ok);
+  }
+
+  .cal-day.out-off {
+    color: var(--disabled-text);
+    opacity: 0.85;
+  }
+
+  .cal-day.sel {
+    background: var(--selected);
+    font-weight: 500;
+  }
+
+  .cal-note {
+    margin: 10px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
 </style>
 </head>
 <body>
@@ -377,12 +455,16 @@
       <a href="#avatar" data-nav="avatar">Avatar</a>
       <span class="sep">/</span>
       <a href="#dropdown" data-nav="dropdown">Dropdown</a>
+      <span class="sep">/</span>
+      <a href="#datepicker" data-nav="datepicker">DatePicker</a>
+      <span class="sep">/</span>
+      <a href="#chip" data-nav="chip">Chip</a>
     </nav>
 
     <!-- HOME -->
     <div class="page" id="page-home" data-page="home">
       <h1>Design review</h1>
-      <p class="lede">Two contrast fixes from the rebrand a11y audit. Open each page, review the proposal, then mark Yes or No.</p>
+      <p class="lede">Contrast fixes from the rebrand a11y audit. Open each page, review the proposal, then mark Yes or No.</p>
 
       <div class="cards">
         <a class="card" href="#avatar">
@@ -401,12 +483,28 @@
           </div>
           <span class="go">Open →</span>
         </a>
+        <a class="card" href="#datepicker">
+          <div>
+            <h2>DatePicker out-of-month days</h2>
+            <p>Outside days use disabled text (~2.1:1) but stay clickable</p>
+            <span class="status-pill" data-key="datepicker" data-status="">Pending</span>
+          </div>
+          <span class="go">Open →</span>
+        </a>
+        <a class="card" href="#chip">
+          <div>
+            <h2>Chip text on pale fills</h2>
+            <p>Light text on pale chips in dark fails (worst yellow ~3.5:1)</p>
+            <span class="status-pill" data-key="chip" data-status="">Pending</span>
+          </div>
+          <span class="go">Open →</span>
+        </a>
       </div>
     </div>
 
     <!-- AVATAR -->
     <div class="page" id="page-avatar" data-page="avatar">
-      <p class="section-label">Page 1 of 2</p>
+      <p class="section-label">Page 1 of 4</p>
       <h2>Avatar initials on pale fills</h2>
       <p class="lede">Pale content colours used white initials and failed 4.5:1 (~1.8–2.8:1).</p>
 
@@ -477,7 +575,7 @@
 
     <!-- DROPDOWN -->
     <div class="page" id="page-dropdown" data-page="dropdown">
-      <p class="section-label">Page 2 of 2</p>
+      <p class="section-label">Page 2 of 4</p>
       <h2>Dropdown description on selected</h2>
       <p class="lede">Option descriptions use muted secondary. On selected (sand) fills they fail 4.5:1 (~4.27:1).</p>
 
@@ -568,6 +666,158 @@
 
       <div class="pager">
         <a href="#avatar">← Avatar</a>
+        <a href="#datepicker">DatePicker →</a>
+      </div>
+    </div>
+
+    <!-- DATEPICKER -->
+    <div class="page" id="page-datepicker" data-page="datepicker">
+      <p class="section-label">Page 3 of 4</p>
+      <h2>DatePicker out-of-month days</h2>
+      <p class="lede">Days from the previous / next month use <code>--disabled-text-color</code> (~2.1:1). Today they remain clickable (select date / change month), so contrast rules still apply.</p>
+
+      <p class="proposal">
+        <strong>Proposed:</strong> make outside days <strong>non-clickable</strong> — keep the muted look, change month only via header nav. Cleanest a11y path; no token retune.<br><br>
+        <strong>Fallback:</strong> if product must keep them clickable, raise text to pass 4.5:1 (e.g. secondary) while still looking “other month.”
+      </p>
+
+      <p class="meta">
+        <a href="https://monday.monday.com/boards/18444574707/pulses/13817081377" target="_blank" rel="noopener">Progress item</a>
+        <a href="https://vibe.monday.com/?path=/story/components-datepicker--" target="_blank" rel="noopener">DatePicker Storybook</a>
+      </p>
+
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — muted + clickable</div>
+          <div class="cal" aria-hidden="true">
+            <div class="cal-head">March 2026</div>
+            <div class="cal-grid">
+              <span class="cal-dow">S</span><span class="cal-dow">M</span><span class="cal-dow">T</span><span class="cal-dow">W</span><span class="cal-dow">T</span><span class="cal-dow">F</span><span class="cal-dow">S</span>
+              <span class="cal-day out">23</span><span class="cal-day out">24</span><span class="cal-day out">25</span><span class="cal-day out">26</span><span class="cal-day out">27</span><span class="cal-day out">28</span><span class="cal-day">1</span>
+              <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day sel">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
+              <span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span>
+              <span class="cal-day">30</span><span class="cal-day">31</span><span class="cal-day out">1</span><span class="cal-day out">2</span><span class="cal-day out">3</span><span class="cal-day out">4</span><span class="cal-day out">5</span>
+            </div>
+            <p class="cal-note">Outside days ~2.1:1 — fail if operable</p>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — non-clickable (recommended)</div>
+          <div class="cal" aria-hidden="true">
+            <div class="cal-head">March 2026</div>
+            <div class="cal-grid">
+              <span class="cal-dow">S</span><span class="cal-dow">M</span><span class="cal-dow">T</span><span class="cal-dow">W</span><span class="cal-dow">T</span><span class="cal-dow">F</span><span class="cal-dow">S</span>
+              <span class="cal-day out-off">23</span><span class="cal-day out-off">24</span><span class="cal-day out-off">25</span><span class="cal-day out-off">26</span><span class="cal-day out-off">27</span><span class="cal-day out-off">28</span><span class="cal-day">1</span>
+              <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day sel">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
+              <span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span>
+              <span class="cal-day">30</span><span class="cal-day">31</span><span class="cal-day out-off">1</span><span class="cal-day out-off">2</span><span class="cal-day out-off">3</span><span class="cal-day out-off">4</span><span class="cal-day out-off">5</span>
+            </div>
+            <p class="cal-note">Muted look kept · not actionable · month via header</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="row-label">Fallback if they must stay clickable — darker outside text</p>
+      <div class="pane" style="max-width: 312px">
+        <div class="cal" aria-hidden="true">
+          <div class="cal-head">March 2026</div>
+          <div class="cal-grid">
+            <span class="cal-dow">S</span><span class="cal-dow">M</span><span class="cal-dow">T</span><span class="cal-dow">W</span><span class="cal-dow">T</span><span class="cal-dow">F</span><span class="cal-dow">S</span>
+            <span class="cal-day out-ok">23</span><span class="cal-day out-ok">24</span><span class="cal-day out-ok">25</span><span class="cal-day out-ok">26</span><span class="cal-day out-ok">27</span><span class="cal-day out-ok">28</span><span class="cal-day">1</span>
+            <span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day sel">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
+            <span class="cal-day">30</span><span class="cal-day">31</span><span class="cal-day out-ok">1</span><span class="cal-day out-ok">2</span><span class="cal-day out-ok">3</span><span class="cal-day out-ok">4</span><span class="cal-day out-ok">5</span>
+          </div>
+          <p class="cal-note">Secondary-level contrast · still looks “other month”</p>
+        </div>
+      </div>
+
+      <div class="decision" data-decision="datepicker">
+        <h3>Decision</h3>
+        <p class="hint">Approve recommended path (outside days non-clickable)?</p>
+        <div class="decision-options" role="radiogroup" aria-label="DatePicker decision">
+          <label>
+            <input type="radio" name="decision-datepicker" value="yes">
+            Yes — approve
+          </label>
+          <label>
+            <input type="radio" name="decision-datepicker" value="no">
+            No — needs change
+          </label>
+        </div>
+        <p class="saved" data-key="datepicker" aria-live="polite"></p>
+      </div>
+
+      <div class="pager">
+        <a href="#dropdown">← Dropdown</a>
+        <a href="#chip">Chip →</a>
+      </div>
+    </div>
+
+    <!-- CHIP -->
+    <div class="page" id="page-chip" data-page="chip">
+      <p class="section-label">Page 4 of 4</p>
+      <h2>Chip text on pale fills</h2>
+      <p class="lede">Chips use <code>--primary-text-color</code> on coloured fills. In dark theme that becomes light text on pale colours (worst yellow ~3.5–4.5:1).</p>
+
+      <p class="proposal">
+        <strong>Proposed:</strong> reuse the Avatar contrast rule — pale fills get <code>--fixed-dark-color</code>; dark / strong fills keep light text. Same helper as Avatar / Toast. No new tokens.
+      </p>
+
+      <p class="meta">
+        <a href="https://monday.monday.com/boards/18444574707/pulses/13817086344" target="_blank" rel="noopener">Progress item</a>
+        <a href="https://vibe.monday.com/?path=/story/components-chips--" target="_blank" rel="noopener">Chips Storybook</a>
+        <a href="https://github.com/mondaycom/vibe/pull/3634" target="_blank" rel="noopener">Avatar PR (same pattern)</a>
+      </p>
+
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — light text on pale (dark theme)</div>
+          <div class="chips">
+            <span class="chip" style="background:#ffcb00;color:#f5f5f5">Yellow</span>
+            <span class="chip" style="background:#fdab3d;color:#f5f5f5">Orange</span>
+            <span class="chip" style="background:#ffadad;color:#f5f5f5">Peach</span>
+            <span class="chip" style="background:#66ccff;color:#f5f5f5">Sky</span>
+            <span class="chip" style="background:#9cd326;color:#f5f5f5">Grass</span>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — fixed dark on pale</div>
+          <div class="chips">
+            <span class="chip" style="background:#ffcb00;color:#323338">Yellow</span>
+            <span class="chip" style="background:#fdab3d;color:#323338">Orange</span>
+            <span class="chip" style="background:#ffadad;color:#323338">Peach</span>
+            <span class="chip" style="background:#66ccff;color:#323338">Sky</span>
+            <span class="chip" style="background:#9cd326;color:#323338">Grass</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="row-label">Dark fills stay light text (unchanged)</p>
+      <div class="chips">
+        <span class="chip" style="background:#5559df;color:#fff">Purple</span>
+        <span class="chip" style="background:#bb3354;color:#fff">Berry</span>
+        <span class="chip" style="background:#225091;color:#fff">Navy</span>
+        <span class="chip" style="background:#037f4c;color:#fff">Green</span>
+      </div>
+
+      <div class="decision" data-decision="chip">
+        <h3>Decision</h3>
+        <p class="hint">Approve reusing the Avatar contrast rule on Chips?</p>
+        <div class="decision-options" role="radiogroup" aria-label="Chip decision">
+          <label>
+            <input type="radio" name="decision-chip" value="yes">
+            Yes — approve
+          </label>
+          <label>
+            <input type="radio" name="decision-chip" value="no">
+            No — needs change
+          </label>
+        </div>
+        <p class="saved" data-key="chip" aria-live="polite"></p>
+      </div>
+
+      <div class="pager">
+        <a href="#datepicker">← DatePicker</a>
         <a href="#home">Overview →</a>
       </div>
     </div>
@@ -576,7 +826,7 @@
   <script>
     (function () {
       var STORAGE_PREFIX = "vibe-a11y-design-review:";
-      var KEYS = ["avatar", "dropdown"];
+      var KEYS = ["avatar", "dropdown", "datepicker", "chip"];
       var LABELS = {
         yes: "Yes — approved",
         no: "No — needs change",
