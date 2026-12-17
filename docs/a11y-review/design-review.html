@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design review — Avatar &amp; Dropdown</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e8e8e8;
+    --bg: #fff;
+    --surface: #fafafa;
+    --selected: #edebe3;
+    --secondary: #6e6e6e;
+    --primary: #242424;
+    --fixed-dark: #323338;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { opacity: 0.65; }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 120px;
+  }
+
+  header {
+    margin-bottom: 56px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  header h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 36em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 28px;
+    font-size: 14px;
+  }
+
+  nav a { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  nav a:hover { border-bottom-color: var(--ink); opacity: 1; }
+
+  section {
+    margin-bottom: 80px;
+    scroll-margin-top: 24px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  section h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .lede {
+    margin: 0 0 28px;
+    color: var(--muted);
+    max-width: 38em;
+  }
+
+  .decision {
+    margin: 0 0 32px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+
+  .decision strong { font-weight: 500; }
+
+  .meta {
+    margin: 0 0 32px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .meta a { margin-right: 16px; }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+  }
+
+  .pane {
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 16px;
+  }
+
+  .pane .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* Avatar */
+  .avatars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .av {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .av-row-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 20px 0 10px;
+  }
+
+  /* Dropdown menus */
+  .menu {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .row + .row { border-top: 1px solid #f0f0f0; }
+  .row .title { font-weight: 500; }
+  .row .sec {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--secondary);
+    flex-shrink: 0;
+  }
+  .row.sel { background: var(--selected); }
+  .row.sel .sec-fix { color: var(--primary); }
+
+  /* Peer DS */
+  .peers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .peers { grid-template-columns: 1fr; }
+  }
+
+  .peer {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px;
+  }
+
+  .peer h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .peer .how {
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 2.6em;
+  }
+
+  .peer .menu { border-color: #ebebeb; }
+
+  .peer[data-sys="m3"] .row.sel { background: #e8def8; }
+  .peer[data-sys="m3"] .row.sel .sec { color: #4a4458; }
+
+  .peer[data-sys="carbon"] .row.sel { background: #e0e0e0; }
+  .peer[data-sys="carbon"] .row.sel .sec { color: #161616; }
+
+  .peer[data-sys="spectrum"] .row.sel { background: #e8e8e8; }
+  .peer[data-sys="spectrum"] .row.sel .sec { color: #2c2c2c; }
+
+  .peer[data-sys="primer"] .row {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    align-items: start;
+    gap: 8px;
+  }
+  .peer[data-sys="primer"] .row .title { grid-column: 2; }
+  .peer[data-sys="primer"] .row .sec { margin-left: 0; grid-column: 2; grid-row: 2; }
+  .peer[data-sys="primer"] .check {
+    grid-row: 1 / span 2;
+    color: #0969da;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .peer[data-sys="primer"] .row.sel { background: #ddf4ff; }
+  .peer[data-sys="primer"] .row.sel .sec { color: #656d76; }
+
+  .peer-avatars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footnote {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .ask {
+    margin-top: 28px;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Design review</h1>
+      <p>Two contrast fixes from the rebrand a11y audit. Usage-only — no global token retunes. Please approve or flag each decision.</p>
+      <nav>
+        <a href="#avatar">1. Avatar</a>
+        <a href="#dropdown">2. Dropdown</a>
+        <a href="#peers">Peer systems</a>
+      </nav>
+    </header>
+
+    <!-- AVATAR -->
+    <section id="avatar">
+      <p class="section-label">Decision 1</p>
+      <h2>Avatar initials on pale fills</h2>
+      <p class="lede">Pale content colours (peach, egg yolk, chili-blue, sky…) used white initials and failed 4.5:1 (~1.8–2.8:1).</p>
+
+      <p class="decision">
+        <strong>Proposed:</strong> pale fills use <code>--fixed-dark-color</code> for initials; dark / strong fills keep white (<code>--text-color-on-primary</code>). Same pattern as Toast warning.
+      </p>
+
+      <p class="meta">
+        <a href="https://github.com/mondaycom/vibe/pull/3634" target="_blank" rel="noopener">PR #3634</a>
+        <a href="https://62037c72e0e4d6004a9a450f-yfdtdtsvnj.chromatic.com/?path=/story/components-avatar--avatar-with-text" target="_blank" rel="noopener">Chromatic</a>
+        <a href="https://vibe.monday.com/?path=/story/components-avatar--avatar-with-text" target="_blank" rel="noopener">Production (before)</a>
+      </p>
+
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before — white on pale</div>
+          <div class="avatars">
+            <span class="av" style="background:#ffadad;color:#fff">AB</span>
+            <span class="av" style="background:#fdab3d;color:#fff">CD</span>
+            <span class="av" style="background:#66ccff;color:#fff">EF</span>
+            <span class="av" style="background:#ffcb00;color:#fff">GH</span>
+            <span class="av" style="background:#9cd326;color:#fff">IJ</span>
+            <span class="av" style="background:#a1e3f6;color:#fff">KL</span>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — fixed dark on pale</div>
+          <div class="avatars">
+            <span class="av" style="background:#ffadad;color:#323338">AB</span>
+            <span class="av" style="background:#fdab3d;color:#323338">CD</span>
+            <span class="av" style="background:#66ccff;color:#323338">EF</span>
+            <span class="av" style="background:#ffcb00;color:#323338">GH</span>
+            <span class="av" style="background:#9cd326;color:#323338">IJ</span>
+            <span class="av" style="background:#a1e3f6;color:#323338">KL</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="av-row-label">Dark fills stay white (unchanged)</p>
+      <div class="avatars">
+        <span class="av" style="background:#5559df;color:#fff">MN</span>
+        <span class="av" style="background:#bb3354;color:#fff">OP</span>
+        <span class="av" style="background:#225091;color:#fff">QR</span>
+        <span class="av" style="background:#037f4c;color:#fff">ST</span>
+      </div>
+
+      <p class="ask">Approve dark initials on pale fills?</p>
+    </section>
+
+    <!-- DROPDOWN -->
+    <section id="dropdown">
+      <p class="section-label">Decision 2</p>
+      <h2>Dropdown description on selected</h2>
+      <p class="lede">Option descriptions use muted secondary. On selected (sand) fills they fail 4.5:1 (~4.27:1). Same secondary on white is fine.</p>
+
+      <p class="decision">
+        <strong>Proposed (A1):</strong> keep secondary when unselected; use primary text when selected. No change to selected fill or global secondary.
+      </p>
+
+      <p class="meta">
+        <a href="https://github.com/mondaycom/vibe/pull/3636" target="_blank" rel="noopener">PR #3636 (draft)</a>
+        <a href="https://monday.monday.com/boards/18444574707/pulses/13817086381" target="_blank" rel="noopener">Progress item</a>
+      </p>
+
+      <div class="pair">
+        <div class="pane">
+          <div class="label">Before</div>
+          <div class="menu">
+            <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+            <div class="row sel"><span class="title">Member</span><span class="sec">Can edit</span></div>
+            <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="label">After — A1</div>
+          <div class="menu">
+            <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+            <div class="row sel"><span class="title">Member</span><span class="sec sec-fix">Can edit</span></div>
+            <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ask">Approve A1 (primary description when selected)?</p>
+    </section>
+
+    <!-- PEERS -->
+    <section id="peers">
+      <p class="section-label">Reference</p>
+      <h2>How other systems handle this</h2>
+      <p class="lede">Same situation elsewhere — supporting or muted text sitting on a selected surface.</p>
+
+      <p class="av-row-label" style="margin-top:0">Selected row + supporting text</p>
+      <div class="peers">
+        <div class="peer" data-sys="m3">
+          <h3>Material 3</h3>
+          <p class="how">Supporting text swaps to an on-selected-container role</p>
+          <div class="menu">
+            <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+            <div class="row sel"><span class="title">Member</span><span class="sec">Can edit</span></div>
+            <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+          </div>
+        </div>
+        <div class="peer" data-sys="carbon">
+          <h3>Carbon</h3>
+          <p class="how">Selected row text → text-primary (same as our A1)</p>
+          <div class="menu">
+            <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+            <div class="row sel"><span class="title">Member</span><span class="sec">Can edit</span></div>
+            <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+          </div>
+        </div>
+        <div class="peer" data-sys="spectrum">
+          <h3>Spectrum</h3>
+          <p class="how">Dedicated subdued-on-selected token — keep hierarchy, darken muted</p>
+          <div class="menu">
+            <div class="row"><span class="title">Admin</span><span class="sec">Full access</span></div>
+            <div class="row sel"><span class="title">Member</span><span class="sec">Can edit</span></div>
+            <div class="row"><span class="title">Viewer</span><span class="sec">Read only</span></div>
+          </div>
+        </div>
+        <div class="peer" data-sys="primer">
+          <h3>Primer</h3>
+          <p class="how">Muted stays; selection via checkmark + fill (only if fill still clears 4.5:1)</p>
+          <div class="menu">
+            <div class="row"><span class="check"></span><span class="title">Admin</span><span class="sec">Full access</span></div>
+            <div class="row sel"><span class="check">✓</span><span class="title">Member</span><span class="sec">Can edit</span></div>
+            <div class="row"><span class="check"></span><span class="title">Viewer</span><span class="sec">Read only</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="av-row-label">Avatar / content colour on pale surfaces</p>
+      <div class="peers">
+        <div class="peer">
+          <h3>Material 3</h3>
+          <p class="how">Content uses on-* roles matched to the container — light containers get dark “on” text</p>
+          <div class="peer-avatars">
+            <span class="av" style="background:#e8def8;color:#1d192b">AB</span>
+            <span class="av" style="background:#ffdad6;color:#410002">CD</span>
+            <span class="av" style="background:#4f378b;color:#fff">EF</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Spectrum</h3>
+          <p class="how">Label colour chosen for contrast against the fill; pale badges use gray-800-class text</p>
+          <div class="peer-avatars">
+            <span class="av" style="background:#ffd5c8;color:#2c2c2c">AB</span>
+            <span class="av" style="background:#cce9ff;color:#2c2c2c">CD</span>
+            <span class="av" style="background:#5258cf;color:#fff">EF</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Primer</h3>
+          <p class="how">Counter / label on soft fills uses fgColor-default (dark), not white</p>
+          <div class="peer-avatars">
+            <span class="av" style="background:#ffebe9;color:#1f2328">AB</span>
+            <span class="av" style="background:#ddf4ff;color:#1f2328">CD</span>
+            <span class="av" style="background:#8250df;color:#fff">EF</span>
+          </div>
+        </div>
+        <div class="peer">
+          <h3>Carbon</h3>
+          <p class="how">Tag / label on light support colours uses text-primary; inverse only on high-contrast fills</p>
+          <div class="peer-avatars">
+            <span class="av" style="background:#d2e6ff;color:#161616">AB</span>
+            <span class="av" style="background:#a7f0ba;color:#161616">CD</span>
+            <span class="av" style="background:#0043ce;color:#fff">EF</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="footnote">
+        Illustrative colours for peer systems — intent matches their documented patterns (paired on-roles, primary on selected, contrast-aware label colour). Sources: Material Lists, Carbon Structured list / Tags, Spectrum tokens, Primer ActionList / Labels.
+      </p>
+    </section>
+  </div>
+</body>
+</html>
