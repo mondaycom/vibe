@@ -533,29 +533,29 @@
     <!-- HOME -->
     <div class="page" id="page-home" data-page="home">
       <h1>Design review</h1>
-      <p class="lede">Contrast and keyboard-focus fixes from the rebrand a11y audit. Open each page, review the proposal, then mark Yes or No.</p>
+      <p class="lede">Contrast and keyboard-focus fixes from the rebrand a11y audit. Updated after Elad review (17 Dec).</p>
 
       <div class="cards">
         <a class="card" href="#avatar">
           <div>
             <h2>Avatar initials on pale fills</h2>
-            <p>White initials on pale fills fail 4.5:1 — PR paused (scope TBD)</p>
-            <span class="status-pill" data-key="avatar" data-status="">Pending</span>
+            <p>Needs new solutions — content-colour scope (PR closed)</p>
+            <span class="status-pill" data-key="avatar" data-status="no">Rethink</span>
           </div>
           <span class="go">Open →</span>
         </a>
         <a class="card" href="#dropdown">
           <div>
             <h2>Dropdown description on selected</h2>
-            <p>Muted secondary on sand selected fails 4.5:1</p>
-            <span class="status-pill" data-key="dropdown" data-status="">Pending</span>
+            <p>Approved A1 — PR #3636 ready for review</p>
+            <span class="status-pill" data-key="dropdown" data-status="yes">Yes — approved</span>
           </div>
           <span class="go">Open →</span>
         </a>
         <a class="card" href="#datepicker">
           <div>
             <h2>DatePicker out-of-month days</h2>
-            <p>Outside days ~2.1:1 — A non-clickable or B secondary (verified)</p>
+            <p>Leaning A (non-clickable) — draft PR #3638, not settled</p>
             <span class="status-pill" data-key="datepicker" data-status="">Pending</span>
           </div>
           <span class="go">Open →</span>
@@ -563,15 +563,15 @@
         <a class="card" href="#chip">
           <div>
             <h2>Chip text on pale fills</h2>
-            <p>Light text on pale chips in dark fails (worst yellow ~3.5:1)</p>
-            <span class="status-pill" data-key="chip" data-status="">Pending</span>
+            <p>Needs new solutions — same content-colour family as Avatar</p>
+            <span class="status-pill" data-key="chip" data-status="no">Rethink</span>
           </div>
           <span class="go">Open →</span>
         </a>
         <a class="card" href="#focus">
           <div>
             <h2>Shared focus ring system</h2>
-            <p>Hardcoded translucent blue ring ~1.9:1 — unblocks 5 more focus items</p>
+            <p>Elad PR #3626 in flight — reassess leftovers after merge</p>
             <span class="status-pill" data-key="focus" data-status="">Pending</span>
           </div>
           <span class="go">Open →</span>
@@ -699,11 +699,11 @@
       <p class="lede">Option descriptions use muted secondary. On selected (sand) fills they fail 4.5:1 (~4.27:1).</p>
 
       <p class="proposal">
-        <strong>Proposed (A1):</strong> keep secondary when unselected; use primary text when selected. No change to selected fill or global secondary.
+        <strong>Approved with Elad (A1):</strong> keep secondary when unselected; use primary text when selected. No change to selected fill or global secondary.
       </p>
 
       <p class="meta">
-        <a href="https://github.com/mondaycom/vibe/pull/3636" target="_blank" rel="noopener">PR #3636 (draft)</a>
+        <a href="https://github.com/mondaycom/vibe/pull/3636" target="_blank" rel="noopener">PR #3636 (ready for review)</a>
         <a href="https://monday.monday.com/boards/18444574707/pulses/13817086381" target="_blank" rel="noopener">Progress item</a>
       </p>
 
@@ -806,9 +806,11 @@
       </p>
 
       <p class="meta">
+        <a href="https://github.com/mondaycom/vibe/pull/3638" target="_blank" rel="noopener">Draft PR #3638 (tentative)</a>
         <a href="https://monday.monday.com/boards/18444574707/pulses/13817081377" target="_blank" rel="noopener">Progress item</a>
         <a href="https://vibe.monday.com/?path=/story/components-datepicker--" target="_blank" rel="noopener">DatePicker Storybook</a>
       </p>
+      <p class="lede" style="margin-top:-12px">Elad review: not locked yet — leaning Option A. Draft PR is for preview only.</p>
 
       <div class="pair">
         <div class="pane">
@@ -937,10 +939,11 @@
     <div class="page" id="page-chip" data-page="chip">
       <p class="section-label">Page 4 of 5</p>
       <h2>Chip text on pale fills</h2>
-      <p class="lede">Chips use <code>--primary-text-color</code> on coloured fills. In dark theme that becomes light text on pale colours (worst yellow ~3.5–4.5:1).</p>
+      <p class="lede">Chips use <code>--primary-text-color</code> on coloured fills. In dark theme that becomes light text on pale colours (worst yellow ~3.5–4.5:1). Same content-colour problem family as Avatar — simple helper reuse is not enough.</p>
 
       <p class="proposal">
-        <strong>Proposed:</strong> reuse the Avatar contrast rule — pale fills get <code>--fixed-dark-color</code>; dark / strong fills keep light text. Same helper as Avatar / Toast. No new tokens.
+        <strong>Earlier proposal (paused):</strong> reuse the Avatar contrast rule — pale fills get <code>--fixed-dark-color</code>; dark / strong fills keep light text.<br><br>
+        <strong>Status (Elad):</strong> needs a fuller content-colour / text-on-fill review with Avatar before shipping a Chip-only fix.
       </p>
 
       <p class="meta">
@@ -1043,22 +1046,25 @@
     <div class="page" id="page-focus" data-page="focus">
       <p class="section-label">Page 5 of 5</p>
       <h2>Shared focus ring system</h2>
-      <p class="lede">The shared focus mixin uses a hardcoded half-transparent blue (~1.91:1). There are no focus tokens. ~20 components inherit this weak ring. Keyboard highlight on lists is often just a soft hover wash (~1.1–1.3:1).</p>
+      <p class="lede">The shared focus mixin used a hardcoded half-transparent blue (~1.91:1). Elad opened a PR for themeable tokens + rebrand brand outline — reassess leftovers after that lands.</p>
 
       <p class="proposal">
-        <strong>Proposed:</strong> add opaque per-theme focus tokens (default + on-primary / inverse), point <code>_states.scss</code> at them, ship as the shared <code>:focus-visible</code> ring. Target ≥<strong>3:1</strong> change of contrast (WCAG non-text / focus appearance). Hover stays a soft wash — focus is a real ring.
+        <strong>In flight — Elad:</strong> <a href="https://github.com/mondaycom/vibe/pull/3626" target="_blank" rel="noopener">PR #3626</a> — themeable <code>--focus-ring-*</code> tokens; rebrand uses a 2px <code>--brand-color</code> outline (≈6.6:1 on light). Shared mixin + RadioButton. Base themes unchanged.
         <br><br>
-        This is the kickoff decision. It unblocks:
+        <strong>Explicitly out of scope in #3626:</strong> TextField / fields that use border-colour focus (active-border decision).
+        <br><br>
+        <strong>Likely still ours after #3626</strong> (confirm once merged):
       </p>
       <ul class="focus-list" style="margin:-16px 0 28px">
-        <li>Tertiary IconButton (stop using hover wash as focus)</li>
-        <li>TextField real <code>:focus-visible</code> ring</li>
+        <li>Tertiary IconButton — if it still uses hover wash instead of the shared ring</li>
+        <li>TextField real <code>:focus-visible</code> ring (called out as out of scope)</li>
         <li>Chips close-button focus on light fills</li>
         <li>Disabled MenuItem focus + non-colour disabled cue</li>
-        <li>Dropdown option keyboard highlight ≥3:1</li>
+        <li>Dropdown option keyboard highlight ≥3:1 (activedescendant wash, not the mixin ring)</li>
       </ul>
 
       <p class="meta">
+        <a href="https://github.com/mondaycom/vibe/pull/3626" target="_blank" rel="noopener">PR #3626 (Elad)</a>
         <a href="https://monday.monday.com/boards/18444574707/pulses/13817085943" target="_blank" rel="noopener">Progress item</a>
         <a href="https://monday.monday.com/boards/18428773755/pulses/12969503326" target="_blank" rel="noopener">Vibe Tasks</a>
       </p>
@@ -1138,11 +1144,11 @@
 
       <div class="decision" data-decision="focus">
         <h3>Decision</h3>
-        <p class="hint">Approve adding opaque focus tokens + shared <code>:focus-visible</code> ring as the system kickoff?</p>
+        <p class="hint">After #3626 merges, revisit leftovers listed above?</p>
         <div class="decision-options" role="radiogroup" aria-label="Focus system decision">
           <label>
             <input type="radio" name="decision-focus" value="yes">
-            Yes — approve
+            Yes — track leftovers
           </label>
           <label>
             <input type="radio" name="decision-focus" value="no">
@@ -1163,17 +1169,29 @@
     (function () {
       var STORAGE_PREFIX = "vibe-a11y-design-review:";
       var KEYS = ["avatar", "dropdown", "datepicker", "chip", "focus"];
+      // Elad session defaults (17 Dec) — only applied when nothing saved yet
+      var SESSION_DEFAULTS = {
+        avatar: "no",
+        dropdown: "yes",
+        datepicker: "",
+        chip: "no",
+        focus: ""
+      };
       var LABELS = {
         yes: "Yes — approved",
-        no: "No — needs change",
+        no: "Rethink / needs change",
         "": "Pending"
       };
 
       function get(key) {
         try {
-          return localStorage.getItem(STORAGE_PREFIX + key) || "";
+          var stored = localStorage.getItem(STORAGE_PREFIX + key);
+          if (stored === null || stored === undefined) {
+            return SESSION_DEFAULTS[key] || "";
+          }
+          return stored;
         } catch (e) {
-          return "";
+          return SESSION_DEFAULTS[key] || "";
         }
       }
 
