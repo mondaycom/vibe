@@ -14,4 +14,8 @@ export type ThemeColor =
   | "brand-hover-color"
   | "brand-selected-color"
   | "brand-selected-hover-color"
-  | "text-color-on-brand";
+  | "text-color-on-brand"
+  | "accent-color"
+  | "accent-hover-color"
+  | "accent-selected-color"
+  | "text-color-on-accent";

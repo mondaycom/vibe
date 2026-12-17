@@ -16,6 +16,9 @@
   --secondary-text-color: #9699a6;
   --text-color-on-inverted: #323338;
   --text-color-on-primary: #ffffff;
+  /* Transition token (see rebrand-theme.scss): the current grey here, the state layer in the rebrand.
+   * At the next major it takes the state layer here too. */
+  --on-primary-hover-color: #e6e9ef;
   --disabled-text-color: rgba(213, 216, 223, var(--disabled-component-opacity));
   --inverted-color-background: #ffffff;
 
@@ -31,16 +34,28 @@
   --ui-background-color: #434660;
   --ui-background-hover-color: #35384d;
   --layout-border-color: #4b4e69;
+  /* Transition token (see rebrand-theme.scss): the UI border here, the layout border in the rebrand.
+   * At the next major it takes the layout border here too. */
+  --divider-color: var(--ui-border-color);
 
   --placeholder-color: #c3c6d4;
   --icon-color: #c3c6d4;
   --disabled-background-color: #3c3f59;
+  /* Transition token (see rebrand-theme.scss): the UI border here, the layout border in the rebrand.
+   * At the next major it takes the layout border here too. */
+  --disabled-border-color: var(--ui-border-color);
   --link-color: #69a7ef;
 
   --brand-color: #0073ea;
   --brand-hover-color: #0060b9;
   --brand-selected-color: #133774;
   --brand-selected-hover-color: #0d2e65;
+
+  /* Transition token (see rebrand-theme.scss). Accent: selected, checked, on and progress states.
+   * Aliases primary here, the brand in the rebrand. At the next major it follows the brand here too. */
+  --accent-color: var(--primary-color);
+  --accent-hover-color: var(--primary-hover-color);
+  --accent-selected-color: var(--primary-selected-color);
 
   --positive-color: #00854d;
   --positive-color-hover: #007038;
@@ -57,6 +72,7 @@
 
   --grey-background-color: #181b34;
   --text-color-on-brand: #ffffff;
+  --text-color-on-accent: var(--text-color-on-primary);
   --color-surface: #292f4c;
 
   --box-shadow-xs: 0px 4px 6px -4px rgba(9, 11, 25, 0.5);

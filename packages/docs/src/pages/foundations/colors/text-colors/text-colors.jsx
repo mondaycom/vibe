@@ -10,6 +10,7 @@ export const TextColors = () => {
       "secondary-text-on-secondary-color",
       "text-color-on-inverted",
       "text-color-on-primary",
+      "text-color-on-accent",
       "disabled-text-color",
       "placeholder-color",
       "link-color"

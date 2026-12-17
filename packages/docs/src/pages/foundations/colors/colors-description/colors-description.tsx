@@ -7,6 +7,7 @@ const colorsWithBorder = new Set([
   "text-color-on-primary",
   "fixed-light-color",
   "text-color-on-brand",
+  "text-color-on-accent",
   "primary-background-color",
   "secondary-background-color"
 ]);

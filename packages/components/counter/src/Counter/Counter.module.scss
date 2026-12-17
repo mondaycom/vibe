@@ -60,8 +60,8 @@
 }
 
 .kindFill.colorPrimary {
-  color: var(--fixed-light-color);
-  background-color: var(--primary-color);
+  color: var(--text-color-on-accent);
+  background-color: var(--accent-color);
 }
 
 .kindFill.colorDark {
@@ -84,7 +84,7 @@
 }
 
 .kindLine.colorPrimary {
-  color: var(--primary-color);
+  color: var(--accent-color);
 }
 
 .kindLine.colorDark {
