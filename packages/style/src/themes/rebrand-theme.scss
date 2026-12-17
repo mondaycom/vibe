@@ -73,8 +73,31 @@
 
 /* Typography and radius: identical in every rebrand theme. */
 @mixin rebrand-shared {
-  /* Typography */
+  /* Typography
+   * Restate every shorthand that embeds var(--title-font-family). Custom properties inherit their
+   * *computed* value, so :root's --font-h2-medium would otherwise keep Poppins forever after
+   * resolving against :root — overriding --title-font-family alone is not enough for Heading/Modal.
+   */
   --title-font-family: "monday Saans", Figtree, Roboto, Noto Sans Hebrew, Noto Kufi Arabic, Noto Sans JP, sans-serif;
+  --h1-font-family: var(--title-font-family);
+
+  --font-h1: var(--font-weight-bold) var(--font-size-h1) / var(--font-line-height-h1) var(--title-font-family);
+  --font-h2: var(--font-weight-bold) var(--font-size-h2) / var(--font-line-height-h2) var(--title-font-family);
+  --font-h3: var(--font-weight-light) var(--font-size-h3) / var(--font-line-height-h3) var(--title-font-family);
+  --font-h4: var(--font-weight-bold) var(--font-size-h4) / var(--font-line-height-h4) var(--title-font-family);
+
+  --font-h1-bold: 700 32px/40px var(--title-font-family);
+  --font-h1-medium: 600 32px/40px var(--title-font-family);
+  --font-h1-normal: 500 32px/40px var(--title-font-family);
+  --font-h1-light: 300 32px/40px var(--title-font-family);
+  --font-h2-bold: 700 24px/30px var(--title-font-family);
+  --font-h2-medium: 600 24px/30px var(--title-font-family);
+  --font-h2-normal: 500 24px/30px var(--title-font-family);
+  --font-h2-light: 300 24px/30px var(--title-font-family);
+  --font-h3-bold: 700 18px/24px var(--title-font-family);
+  --font-h3-medium: 600 18px/24px var(--title-font-family);
+  --font-h3-normal: 500 18px/24px var(--title-font-family);
+  --font-h3-light: 300 18px/24px var(--title-font-family);
 
   /* Radius */
   --border-radius-xsmall: 4px;
