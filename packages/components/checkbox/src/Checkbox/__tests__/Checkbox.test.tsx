@@ -253,6 +253,81 @@ describe("Checkbox tests", () => {
     });
   });
 
+  describe.each([false, true])('focusTarget="input" (separateLabel=%s)', separateLabel => {
+    afterEach(() => {
+      cleanup();
+    });
+
+    const renderInputTarget = (props: Partial<React.ComponentProps<typeof Checkbox>> = {}) =>
+      render(
+        <Checkbox
+          id="cb-input-target"
+          label="Option"
+          data-testid="cb"
+          separateLabel={separateLabel}
+          focusTarget="input"
+          {...props}
+        />
+      );
+
+    it("should make the native input the only Tab stop", () => {
+      const { getByLabelText, container } = renderInputTarget();
+      const input = getByLabelText<HTMLInputElement>("Option");
+      expect(input).toHaveAttribute("tabindex", "0");
+      expect(container.querySelectorAll("[tabindex]")).toHaveLength(1);
+    });
+
+    it("should apply a custom tabIndex to the input", () => {
+      const { getByLabelText } = renderInputTarget({ tabIndex: 3 });
+      expect(getByLabelText<HTMLInputElement>("Option").tabIndex).toBe(3);
+    });
+
+    it("should have no tabIndex anywhere when disabled", () => {
+      const { container } = renderInputTarget({ disabled: true });
+      expect(container.querySelectorAll("[tabindex]")).toHaveLength(0);
+    });
+
+    it("should expose the checkbox role and accessible name on the focused element", () => {
+      const { getByRole } = renderInputTarget();
+      const input = getByRole("checkbox", { name: "Option" });
+      input.focus();
+      expect(input).toHaveFocus();
+    });
+
+    it("should not toggle via script when Space is pressed on a label", () => {
+      const onChange = vi.fn();
+      const { container } = renderInputTarget({ onChange });
+      container.querySelectorAll("label").forEach(label => fireEvent.keyDown(label, { key: " " }));
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("should still toggle on label click", () => {
+      const onChange = vi.fn();
+      const { getByText, getByLabelText } = renderInputTarget({ onChange });
+      fireEvent.click(getByText("Option"));
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(getByLabelText<HTMLInputElement>("Option").checked).toBe(true);
+    });
+  });
+
+  describe.each([false, true])("focusTarget default (separateLabel=%s)", separateLabel => {
+    afterEach(() => {
+      cleanup();
+    });
+
+    it('should keep the label as the Tab stop when focusTarget is omitted or "label"', () => {
+      [undefined, "label" as const].forEach(focusTarget => {
+        const { getByLabelText, container, unmount } = render(
+          <Checkbox id="cb-default" label="Option" separateLabel={separateLabel} focusTarget={focusTarget} />
+        );
+        expect(getByLabelText<HTMLInputElement>("Option").tabIndex).toBe(-1);
+        const tabStop = container.querySelector('[tabindex="0"]');
+        expect(tabStop?.tagName).toBe("LABEL");
+        unmount();
+      });
+    });
+  });
+
   describe("specific firefox checkbox tests", () => {
     const {
       formName,

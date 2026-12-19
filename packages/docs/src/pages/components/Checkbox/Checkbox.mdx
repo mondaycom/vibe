@@ -62,6 +62,10 @@ import { Checkbox } from "@vibe/core";
       label association.
     </>,
     <>
+      Set <code>focusTarget="input"</code> so the native checkbox input is the Tab stop. Screen readers then focus an
+      element with the checkbox role, and Space toggles it natively, so the new state is announced once.
+    </>,
+    <>
       Use <code>ariaLabel</code> prop when you need to provide a custom accessible name.
     </>,
     <>
@@ -199,6 +203,12 @@ Has 4 states: regular, hover, selected, and disabled.
 Allows the user to choose a single option. For example: accept terms of use.
 
 <Canvas of={CheckboxStories.SingleCheckbox} />
+
+### Input focus target
+
+With <code>focusTarget="input"</code> the native input, rather than the label, receives keyboard focus.
+
+<Canvas of={CheckboxStories.InputFocusTarget} />
 
 ## Related components
 
