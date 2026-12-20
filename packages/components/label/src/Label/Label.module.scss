@@ -42,16 +42,16 @@
 
 .kindFill {
   &.colorPrimary {
-    background-color: var(--accent-color);
-    color: var(--text-color-on-accent);
+    background-color: var(--accent-color, var(--primary-color));
+    color: var(--text-color-on-accent, var(--text-color-on-primary));
 
     svg path {
-      fill: var(--accent-color);
+      fill: var(--accent-color, var(--primary-color));
     }
 
     &.clickable:hover,
     &.clickable:active {
-      background-color: var(--accent-hover-color);
+      background-color: var(--accent-hover-color, var(--primary-hover-color));
     }
   }
 
@@ -100,10 +100,10 @@
   }
 
   &.colorPrimary {
-    color: var(--accent-color);
+    color: var(--accent-color, var(--primary-color));
 
     svg path {
-      fill: var(--accent-color);
+      fill: var(--accent-color, var(--primary-color));
     }
 
     &.clickable:hover,

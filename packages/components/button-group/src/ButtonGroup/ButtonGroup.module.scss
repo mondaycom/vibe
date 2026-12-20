@@ -35,13 +35,13 @@
     // }
 
     &.activeButton {
-      background-color: var(--accent-selected-color);
-      border-color: var(--accent-color);
+      background-color: var(--accent-selected-color, var(--primary-selected-color));
+      border-color: var(--accent-color, var(--primary-color));
       border-inline-start-width: 1px;
       border-inline-end-width: 1px;
 
       &:hover {
-        background-color: var(--accent-selected-color);
+        background-color: var(--accent-selected-color, var(--primary-selected-color));
       }
     }
 

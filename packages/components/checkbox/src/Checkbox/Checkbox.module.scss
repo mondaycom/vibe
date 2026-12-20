@@ -2,7 +2,7 @@
 $checkbox-size: 16px;
 
 @mixin hover-selected {
-  background-color: var(--accent-hover-color);
+  background-color: var(--accent-hover-color, var(--primary-hover-color));
   border-color: transparent;
 }
 
@@ -53,7 +53,7 @@ $checkbox-size: 16px;
 
 .icon {
   width: 100%;
-  color: var(--text-color-on-accent);
+  color: var(--text-color-on-accent, var(--text-color-on-primary));
   visibility: hidden;
 }
 
@@ -87,13 +87,13 @@ $checkbox-size: 16px;
 
 .input:checked:focus + .checkbox:after,
 .input:indeterminate:focus + .checkbox:after {
-  background-color: var(--accent-hover-color);
+  background-color: var(--accent-hover-color, var(--primary-hover-color));
 }
 
 .input:checked + .checkbox,
 .input:indeterminate + .checkbox {
   animation: checkboxGrowAnimation var(--motion-productive-short);
-  background-color: var(--accent-color);
+  background-color: var(--accent-color, var(--primary-color));
   border-color: transparent;
 }
 
@@ -104,13 +104,13 @@ $checkbox-size: 16px;
 
 .input:checked + .checkbox:hover:after,
 .input:indeterminate + .checkbox:hover:after {
-  background-color: var(--accent-hover-color);
+  background-color: var(--accent-hover-color, var(--primary-hover-color));
 }
 
 .input:checked + .checkbox:after,
 .input:indeterminate + .checkbox:after {
   content: " ";
-  background-color: var(--accent-color);
+  background-color: var(--accent-color, var(--primary-color));
   height: $checkbox-size;
   transform: scaleX(0);
   transition: transform var(--motion-productive-long);
