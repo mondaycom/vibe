@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.15...@vibe/text-inputs@4.0.16) (2026-12-20)
+
+
+### Bug Fixes
+
+* **a11y:** TextField — aria-label falls back to the placeholder (inputAriaLabel || placeholder), overriding the visible t ([#3609](https://github.com/mondaycom/vibe/issues/3609)) ([5dd222a](https://github.com/mondaycom/vibe/commit/5dd222a648e14b647af95633151a958bd1aea1ee))
+
+
+
+
+
 ## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.14...@vibe/text-inputs@4.0.15) (2026-12-17)
 
 
