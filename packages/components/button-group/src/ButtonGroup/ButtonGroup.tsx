@@ -8,7 +8,9 @@ import {
   type MoveBy,
   getTestId,
   ComponentDefaultTestId,
-  ComponentVibeId
+  ComponentVibeId,
+  useKeyEvent,
+  keyCodes
 } from "@vibe/shared";
 import { usePrevious } from "@vibe/hooks";
 
@@ -29,6 +31,10 @@ type ButtonGroupOption = {
   disabled?: boolean;
   tooltipContent?: string;
 };
+
+export type ButtonGroupSelectionPattern = "none" | "toggleGroup";
+
+const NAVIGATION_KEYS = [keyCodes.LEFT_ARROW, keyCodes.RIGHT_ARROW, keyCodes.HOME, keyCodes.END];
 
 export interface ButtonGroupProps extends VibeComponentProps {
   /**
@@ -95,6 +101,12 @@ export interface ButtonGroupProps extends VibeComponentProps {
    * If true, removes focus from the button after clicking.
    */
   blurOnMouseUp?: boolean;
+  /**
+   * Opt-in accessibility pattern for groups of mutually exclusive options.
+   * "toggleGroup" exposes the selected option with `aria-pressed`, makes the group a single tab stop
+   * and enables Arrow/Home/End keyboard navigation between options. "none" keeps the legacy behavior.
+   */
+  selectionPattern?: ButtonGroupSelectionPattern;
 }
 
 const ButtonGroup = forwardRef(
@@ -108,13 +120,14 @@ const ButtonGroup = forwardRef(
       onSelect,
       size = "small",
       kind = "secondary",
-      groupAriaLabel = "",
+      groupAriaLabel,
       tooltipPosition,
       tooltipHideDelay,
       tooltipShowDelay,
       tooltipContainerSelector,
       tooltipMoveBy,
       blurOnMouseUp = true,
+      selectionPattern = "none",
       id,
       "data-testid": dataTestId,
       fullWidth = false
@@ -140,11 +153,63 @@ const ButtonGroup = forwardRef(
       [onSelect, disabled, name]
     );
 
+    const isToggleGroup = selectionPattern === "toggleGroup";
+    const buttonsContainerRef = useRef<HTMLDivElement>(null);
+
     const isOptionActive = (option?: ButtonGroupOption) => option?.value === valueState;
 
     const selectedOption = useMemo(() => {
       return options.find(option => isOptionActive(option));
     }, [options, valueState]);
+
+    // Roving tabindex: the selected option (or the first enabled one when nothing is selected) is the single tab stop
+    const getTabStopIndex = () => {
+      if (!isToggleGroup) return -1;
+      const selectedIndex = options.findIndex(option => isOptionActive(option) && !option.disabled);
+      return selectedIndex !== -1 ? selectedIndex : options.findIndex(option => !option.disabled);
+    };
+    const tabStopIndex = getTabStopIndex();
+
+    const onNavigationKey = useCallback(
+      (event: KeyboardEvent | React.KeyboardEvent) => {
+        const container = buttonsContainerRef.current;
+        if (!container || disabled) return;
+        const buttons = Array.from(container.querySelectorAll("button"));
+        const enabledIndexes = options.map((option, index) => (option.disabled ? -1 : index)).filter(i => i !== -1);
+        if (!enabledIndexes.length || buttons.length !== options.length) return;
+
+        const focusedIndex = buttons.findIndex(button => button === document.activeElement);
+        if (focusedIndex === -1) return;
+
+        const position = enabledIndexes.indexOf(focusedIndex);
+        let nextIndex: number;
+        switch (event.key) {
+          case keyCodes.HOME:
+            nextIndex = enabledIndexes[0];
+            break;
+          case keyCodes.END:
+            nextIndex = enabledIndexes[enabledIndexes.length - 1];
+            break;
+          default: {
+            const step = event.key === keyCodes.RIGHT_ARROW ? 1 : -1;
+            // when the focused option is disabled, start from the nearest enabled one
+            const from = position === -1 ? (step === 1 ? -1 : 0) : position;
+            nextIndex = enabledIndexes[(from + step + enabledIndexes.length) % enabledIndexes.length];
+          }
+        }
+        buttons[nextIndex]?.focus();
+      },
+      [options, disabled]
+    );
+
+    useKeyEvent({
+      keys: NAVIGATION_KEYS,
+      callback: onNavigationKey,
+      ref: isToggleGroup ? buttonsContainerRef : undefined,
+      ignoreDocumentFallback: true,
+      preventDefault: true,
+      withoutAnyModifier: true
+    });
 
     const Buttons = useMemo(() => {
       return options.map((option, index) => {
@@ -166,6 +231,8 @@ const ButtonGroup = forwardRef(
             kind="tertiary"
             preventClickAnimation
             aria-label={option["aria-label"]}
+            aria-pressed={isToggleGroup ? isSelected : undefined}
+            tabIndex={isToggleGroup ? (index === tabStopIndex ? 0 : -1) : undefined}
             tooltipContent={option.tooltipContent}
             tooltipPosition={tooltipPosition}
             tooltipHideDelay={tooltipHideDelay}
@@ -200,7 +267,9 @@ const ButtonGroup = forwardRef(
       blurOnMouseUp,
       disabled,
       fullWidth,
-      onClick
+      onClick,
+      isToggleGroup,
+      tabStopIndex
     ]);
 
     // Effects
@@ -226,6 +295,7 @@ const ButtonGroup = forwardRef(
           aria-label={groupAriaLabel}
           className={cx(styles.buttonsContainer, { [styles.fullWidth]: fullWidth })}
           aria-disabled={disabled}
+          ref={buttonsContainerRef}
         >
           {Buttons}
         </div>

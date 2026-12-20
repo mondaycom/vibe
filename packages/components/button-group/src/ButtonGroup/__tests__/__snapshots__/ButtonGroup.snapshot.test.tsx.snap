@@ -8,7 +8,6 @@ exports[`ButtonGroup renders correctly > when disabled 1`] = `
 >
   <div
     aria-disabled={true}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
@@ -84,7 +83,6 @@ exports[`ButtonGroup renders correctly > with TERTIARY kind 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
@@ -160,7 +158,6 @@ exports[`ButtonGroup renders correctly > with className 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
@@ -312,7 +309,6 @@ exports[`ButtonGroup renders correctly > with large size 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
@@ -388,7 +384,6 @@ exports[`ButtonGroup renders correctly > with name 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
@@ -464,7 +459,6 @@ exports[`ButtonGroup renders correctly > with value 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
