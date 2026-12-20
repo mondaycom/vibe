@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/checkbox@4.0.22...@vibe/checkbox@4.0.23) (2026-12-20)
+
+
+### Bug Fixes
+
+* **a11y:** Checkbox — wrapper label is the Tab stop (tabIndex 0) while the native input is hard-coded tabIndex -1; Space  ([#3597](https://github.com/mondaycom/vibe/issues/3597)) ([edab2f2](https://github.com/mondaycom/vibe/commit/edab2f2a7f4530d33a0fe5a2b751e67b0d8a5c22))
+
+
+
+
+
 ## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/checkbox@4.0.21...@vibe/checkbox@4.0.22) (2026-12-17)
 
 

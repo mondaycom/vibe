@@ -1,6 +1,6 @@
 {
   "name": "@vibe/docs",
-  "version": "4.4.7",
+  "version": "4.4.8",
   "private": true,
   "description": "Vibe documentation",
   "repository": {
@@ -22,7 +22,7 @@
     "chromatic:local": "chromatic -t $CHROMATIC_PROJECT_TOKEN"
   },
   "dependencies": {
-    "@vibe/core": "4.5.47",
+    "@vibe/core": "4.5.48",
     "@vibe/icons": "4.2.1",
     "@vibe/shared": "4.0.12",
     "@vibe/style": "4.4.0",
