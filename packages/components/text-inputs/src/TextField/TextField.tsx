@@ -221,7 +221,7 @@ const TextField = forwardRef(
       setRef = NOOP,
       icon: iconName,
       secondaryIconName,
-      id = "input",
+      id: idProp,
       title = "",
       size = "small",
       validation = null,
@@ -348,9 +348,12 @@ const TextField = forwardRef(
     const shouldFocusOnPrimaryIcon =
       (onIconClick !== NOOP || iconLabel || iconTooltipContent) && inputValue && iconName.length && isPrimary;
     const shouldFocusOnSecondaryIcon = (secondaryIconName || secondaryTooltipContent) && isSecondary && !!inputValue;
+    const id = idProp ?? "input";
     const allowExceedingMaxLengthTextId = allowExceedingMaxLength ? `${id}-allow-exceeding-max-length-text` : undefined;
     const validationTextId = hasValidationText ? `${id}-validation-text` : undefined;
     const describedBy = [validationTextId, allowExceedingMaxLengthTextId].filter(Boolean).join(" ") || undefined;
+    const placeholderAriaLabel = title && idProp ? undefined : placeholder;
+    const ariaLabel = inputAriaLabel || placeholderAriaLabel || undefined;
 
     useEffect(() => {
       if (!inputRef?.current || !autoFocus) {
@@ -403,7 +406,7 @@ const TextField = forwardRef(
               onWheel={onWheel}
               maxLength={typeof maxLength === "number" && !allowExceedingMaxLength ? maxLength : undefined}
               role={searchResultsContainerId ? "combobox" : undefined} // For voice reader
-              aria-label={inputAriaLabel || placeholder}
+              aria-label={ariaLabel}
               aria-invalid={(validation && validation.status === "error") || showRequiredError}
               aria-owns={searchResultsContainerId || undefined}
               aria-activedescendant={activeDescendant || undefined}
