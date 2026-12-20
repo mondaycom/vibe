@@ -417,38 +417,35 @@ describe("TextField Tests", () => {
       expect(container.querySelector("#no-name").hasAttribute("aria-label")).toBe(false);
     });
 
-    it("should keep using the placeholder as aria-label over the title by default", () => {
-      const { container } = render(<TextField id="default-name" title="Board name" placeholder="My first project" />);
-
-      expect(container.querySelector("#default-name")).toHaveAttribute("aria-label", "My first project");
-    });
-
-    it("should name the input by its visible title when shouldUseTitleAsAccessibleName is set", () => {
-      const { container } = render(
-        <TextField id="title-name" title="Board name" placeholder="My first project" shouldUseTitleAsAccessibleName />
-      );
+    it("should name the input by its visible title when an explicit id is provided", () => {
+      const { container } = render(<TextField id="title-name" title="Board name" placeholder="My first project" />);
       const input = container.querySelector("#title-name");
 
       expect(input).not.toHaveAttribute("aria-label");
       expect(screen.getByLabelText("Board name")).toBe(input);
     });
 
-    it("should keep inputAriaLabel when shouldUseTitleAsAccessibleName is set", () => {
+    it("should keep the placeholder as aria-label when there is a title but no explicit id", () => {
+      const { container } = render(<TextField title="Board name" placeholder="My first project" />);
+
+      expect(container.querySelector("#input")).toHaveAttribute("aria-label", "My first project");
+    });
+
+    it("should keep inputAriaLabel over the title", () => {
       const { container } = render(
         <TextField
           id="explicit-name"
           title="Board name"
           placeholder="My first project"
           inputAriaLabel="Board name, required"
-          shouldUseTitleAsAccessibleName
         />
       );
 
       expect(container.querySelector("#explicit-name")).toHaveAttribute("aria-label", "Board name, required");
     });
 
-    it("should fall back to the placeholder when shouldUseTitleAsAccessibleName is set without a title", () => {
-      const { container } = render(<TextField id="no-title" placeholder="Search" shouldUseTitleAsAccessibleName />);
+    it("should use the placeholder as aria-label when there is an id but no title", () => {
+      const { container } = render(<TextField id="no-title" placeholder="Search" />);
 
       expect(container.querySelector("#no-title")).toHaveAttribute("aria-label", "Search");
     });

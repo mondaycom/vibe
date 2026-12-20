@@ -194,21 +194,6 @@ export const InputFieldWithPlaceholderText: Story = {
   name: "Input field with placeholder text"
 };
 
-export const TitleAsAccessibleName: Story = {
-  render: () => (
-    <div style={{ width: 300 }}>
-      <TextField
-        id="title-as-accessible-name-field"
-        title="Board name"
-        placeholder="e.g. Marketing plan"
-        size="medium"
-        shouldUseTitleAsAccessibleName
-      />
-    </div>
-  ),
-  name: "Title as accessible name"
-};
-
 export const RequiredInputField: Story = {
   render: () => (
     <div style={{ width: 300 }}>
