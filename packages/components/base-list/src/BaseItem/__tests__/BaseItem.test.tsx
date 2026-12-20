@@ -100,6 +100,22 @@ describe("BaseItem", () => {
       expect(getByText("Can edit").className).not.toMatch(/secondary/i);
     });
 
+    it("keeps disabled suffix colour when selected and disabled", () => {
+      const { getByText } = render(
+        <BaseItem
+          selected
+          item={{
+            label,
+            value: "item1",
+            disabled: true,
+            endElement: { type: "suffix", value: "Can edit" }
+          }}
+        />
+      );
+      expect(getByText("Can edit").className).toMatch(/inherit/i);
+      expect(getByText("Can edit").className).not.toMatch(/primary/i);
+    });
+
     it("should apply the disabled class", () => {
       const { getByText } = renderBaseItem({
         item: {

@@ -32,9 +32,14 @@ export function renderSideElement(
       return <div className={styles.indent} />;
 
     case "suffix":
-      // Secondary fails 4.5:1 on selected fills — use primary text on selected rows only
+      // Secondary fails 4.5:1 on selected fills — primary on selected only.
+      // Disabled wins over selected so the suffix keeps disabled text (inherit).
       return (
-        <Text type={textVariant} color={selected ? "primary" : "secondary"} style={{ maxWidth: "112px" }}>
+        <Text
+          type={textVariant}
+          color={disabled ? "inherit" : selected ? "primary" : "secondary"}
+          style={{ maxWidth: "112px" }}
+        >
           {element.value}
         </Text>
       );
