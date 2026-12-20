@@ -1,7 +1,7 @@
 .filledTrack {
   position: absolute;
   border-radius: inherit;
-  background-color: var(--accent-color);
+  background-color: var(--accent-color, var(--primary-color));
   height: inherit;
   top: 50%;
   transform: translateY(-50%);
