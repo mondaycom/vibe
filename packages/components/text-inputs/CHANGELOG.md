@@ -3,6 +3,63 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.14...@vibe/text-inputs@4.0.15) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** TextField — role={searchResultsContainerId && "combobox"} renders role="" on every input that is not a search  ([#3586](https://github.com/mondaycom/vibe/issues/3586)) ([75828d3](https://github.com/mondaycom/vibe/commit/75828d3061fac05d5561709d7103b76041ae1ebf))
+
+
+
+
+
+## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.13...@vibe/text-inputs@4.0.14) (2026-12-17)
+
+
+### Bug Fixes
+
+* **TextArea:** validation colors use --negative-color and --positive-color ([#3623](https://github.com/mondaycom/vibe/issues/3623)) ([b409a5b](https://github.com/mondaycom/vibe/commit/b409a5b1ba763b3eef61e84e401bbb66b60d6ebb))
+
+
+
+
+
+## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.12...@vibe/text-inputs@4.0.13) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/text-inputs
+
+
+
+
+
+## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.11...@vibe/text-inputs@4.0.12) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/text-inputs
+
+
+
+
+
+## [4.0.11](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.10...@vibe/text-inputs@4.0.11) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/text-inputs
+
+
+
+
+
+## [4.0.10](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.9...@vibe/text-inputs@4.0.10) (2026-11-25)
+
+
+### Bug Fixes
+
+* **TextField:** clear required error when value is set from outside ([#3563](https://github.com/mondaycom/vibe/issues/3563)) ([4ad19de](https://github.com/mondaycom/vibe/commit/4ad19de51c6875ca49dccdb6325b14d80f6be29f))
+
+
+
+
+
 ## [4.0.9](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.8...@vibe/text-inputs@4.0.9) (2026-11-23)
 
 **Note:** Version bump only for package @vibe/text-inputs

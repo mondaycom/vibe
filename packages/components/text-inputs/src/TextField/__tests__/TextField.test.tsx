@@ -395,6 +395,22 @@ describe("TextField Tests", () => {
     });
   });
 
+  describe("input role", () => {
+    it("should not render an empty role attribute on the input when there is no search results container", () => {
+      const { container } = render(<TextField id="no-role" />);
+
+      expect(container.querySelector("#no-role").hasAttribute("role")).toBe(false);
+    });
+
+    it("should render the combobox role on the input when a search results container is given", () => {
+      const { container } = render(<TextField id="with-role" searchResultsContainerId="results" />);
+      const input = container.querySelector("#with-role");
+
+      expect(input.getAttribute("role")).toBe("combobox");
+      expect(input.getAttribute("aria-owns")).toBe("results");
+    });
+  });
+
   describe("controlled", () => {
     it("should call onChange with the new value when controlled is true", () => {
       const handleChange = vi.fn();
@@ -448,6 +464,75 @@ describe("TextField Tests", () => {
       const { container } = render(<TextField id="no-title" placeholder="Search" />);
 
       expect(container.querySelector("#no-title")).toHaveAttribute("aria-label", "Search");
+    });
+  });
+
+  describe("required error with externally set value", () => {
+    const requiredErrorText = "This field is required";
+
+    const renderBlurredRequiredField = (controlled: boolean) => {
+      const utils = render(
+        <TextField
+          onChange={onChangeStub}
+          id="required"
+          required
+          requiredErrorText={requiredErrorText}
+          value=""
+          controlled={controlled}
+        />
+      );
+      const input = utils.container.querySelector("#required");
+      act(() => {
+        fireEvent.blur(input, { target: { value: "" } });
+      });
+      return { ...utils, input };
+    };
+
+    it.each([true, false])(
+      "should clear the required error when value is set from outside (controlled=%s)",
+      controlled => {
+        const { input, rerender, queryByText } = renderBlurredRequiredField(controlled);
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        expect(queryByText(requiredErrorText)).toBeTruthy();
+
+        rerender(
+          <TextField
+            onChange={onChangeStub}
+            id="required"
+            required
+            requiredErrorText={requiredErrorText}
+            value="Filled from outside"
+            controlled={controlled}
+          />
+        );
+
+        expect(input.value).toBe("Filled from outside");
+        expect(input.getAttribute("aria-invalid")).toBe("false");
+        expect(input.hasAttribute("aria-describedby")).toBe(false);
+        expect(queryByText(requiredErrorText)).toBeNull();
+      }
+    );
+
+    it("should show the required error again when value is cleared from outside after blur", () => {
+      const { input, rerender, queryByText } = renderBlurredRequiredField(true);
+      const renderWithValue = (value: string) =>
+        rerender(
+          <TextField
+            onChange={onChangeStub}
+            id="required"
+            required
+            requiredErrorText={requiredErrorText}
+            value={value}
+            controlled
+          />
+        );
+
+      renderWithValue("Filled from outside");
+      expect(input.getAttribute("aria-invalid")).toBe("false");
+
+      renderWithValue("");
+      expect(input.getAttribute("aria-invalid")).toBe("true");
+      expect(queryByText(requiredErrorText)).toBeTruthy();
     });
   });
 });
