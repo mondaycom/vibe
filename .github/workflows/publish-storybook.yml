@@ -1,35 +1,66 @@
-name: Publish Storybooks
+name: Publish Storybook to GitHub Pages
 
+# Manual only. Publishes https://carlos-angeles.github.io/vibe/ from this fork's default branch.
+# Requires Settings -> Pages -> Source: "GitHub Actions". No custom domain (no CNAME is emitted).
 on:
-  workflow_run:
-    workflows: ["Release new version"]
-    types:
-      - completed
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build-and-deploy:
+  build:
+    name: Build Storybook
+    # Fork + default branch only. Never runs in the upstream repository or from other branches.
+    if: github.repository == 'carlos-angeles/vibe' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # actions/configure-pages reads the Pages site settings
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
       - name: Run Setup
         uses: ./.github/actions/setup
-      - name: Build & deploy Storybooks to GitHub Pages
+      - name: Configure Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Build @vibe/docs dependencies
+        run: yarn lerna run build --scope @vibe/docs --include-dependencies
+      - name: Build Storybook
+        # Storybook's Vite builder emits relative asset URLs, so the output works under /vibe/.
+        run: yarn workspace @vibe/docs build-storybook
+      - name: Prefix root-absolute links with the Pages subpath
+        # The docs source hardcodes "/?path=..." (Related components) and "/logo.svg" (sidebar brand image),
+        # which resolve to the Pages root instead of /vibe/. Rewritten in the build output only; no source changes.
+        working-directory: packages/docs/static_storybook
         run: |
-          yarn lerna run build --include-dependencies
-          yarn lerna run --scope @vibe/docs build-storybook
-          cd packages/docs/static_storybook
-          echo "vibe.monday.com" > ./CNAME
-      - name: Push core Storybook to Github Pages
-        uses: JamesIves/github-pages-deploy-action@65b5dfd4f5bcd3a7403bbc2959c144256167464e # v4.5.0
+          BASE="/${GITHUB_REPOSITORY#*/}"
+          find . -name '*.js' -print0 | xargs -0 perl -pi -e "s{\"/\\?path=}{\"$BASE/?path=}g; s{\"/logo\\.svg\"}{\"$BASE/logo.svg\"}g"
+          grep -rq "\"$BASE/?path=" assets
+      - name: Verify no custom domain is shipped
+        run: |
+          if [ -e packages/docs/static_storybook/CNAME ]; then
+            echo "::error::CNAME found in Storybook output"; exit 1
+          fi
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          clean-exclude: |
-            v2/*
-            v3/*
-            playground/*
-          folder: packages/docs/static_storybook
-          branch: gh-pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          path: packages/docs/static_storybook
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
