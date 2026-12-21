@@ -340,6 +340,17 @@ export const HoverVsClickable: Story = {
   }
 };
 
+export const OnlyClickableAvatarsInteractive: Story = {
+  render: () => (
+    <AvatarGroup size="large" max={4} shouldOnlyWrapClickableAvatars>
+      <Avatar type="img" src={person1} aria-label="Julia Martinez" />
+      <Avatar type="img" src={person2} aria-label="Sophia Johnson" onClick={() => {}} id="sophia" />
+      <Avatar type="img" src={person3} aria-label="Marco DiAngelo" />
+      <Avatar type="img" src={person4} aria-label="Liam Caldwell" />
+    </AvatarGroup>
+  )
+};
+
 export const Disabled: Story = {
   render: () => {
     return (
