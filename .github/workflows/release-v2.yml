@@ -5,6 +5,8 @@ on: workflow_dispatch
 jobs:
   notify-release-start:
     name: Notify Slack - Release Started
+    # Upstream-only: never runs in forks (no npm publishing, Slack or Chromatic credentials here).
+    if: github.repository == 'mondaycom/vibe'
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -25,7 +27,7 @@ jobs:
             }
 
   release:
-    if: github.ref_name == 'version2'
+    if: github.repository == 'mondaycom/vibe' && github.ref_name == 'version2'
     runs-on: ubuntu-latest
     defaults:
       run:

@@ -5,6 +5,8 @@ on: workflow_dispatch
 jobs:
   validate-branch:
     name: Validate Branch
+    # Upstream-only: never runs in forks (no npm publishing, Slack or Chromatic credentials here).
+    if: github.repository == 'mondaycom/vibe'
     runs-on: ubuntu-latest
     steps:
       - name: Ensure running on master
