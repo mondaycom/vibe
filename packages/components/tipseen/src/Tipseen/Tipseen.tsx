@@ -1,17 +1,9 @@
-import React, {
-  forwardRef,
-  Fragment,
-  type ReactElement,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState
-} from "react";
+import React, { forwardRef, Fragment, type ReactElement, useEffect, useMemo, useRef, useState } from "react";
 import cx from "classnames";
 import { type DialogAnimationType, type DialogMiddleware, type DialogTriggerEvent } from "@vibe/dialog";
 import {
   useMergeRef,
+  useIsomorphicLayoutEffect,
   type ElementContent,
   type VibeComponentProps,
   type MoveBy,
@@ -138,7 +130,7 @@ export const TipseenContext = React.createContext<TipseenColor>("primary");
 const TipseenFocusScope = ({ children }: { children: React.ReactNode }) => {
   const scopeRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const scope = scopeRef.current;
     const returnTarget = document.activeElement as HTMLElement | null;
     scope?.focus({ preventScroll: true });
