@@ -10,3 +10,5 @@ export const COLOR_SIZES: Record<BaseSizes, number> = {
 
 export const COLOR_PADDING = 8;
 export const DIALOG_WIDTH_PADDING = 24;
+
+export const DEFAULT_COLORS_LIST_ARIA_LABEL = "Color picker";

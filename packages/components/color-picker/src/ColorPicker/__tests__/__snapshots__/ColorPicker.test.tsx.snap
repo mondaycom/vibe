@@ -23,6 +23,7 @@ exports[`renders correctly with empty props 1`] = `
     tabIndex={-1}
   >
     <ul
+      aria-label="Color picker"
       className="colorsGrid"
       data-testid="color-picker"
       role="listbox"

@@ -170,10 +170,9 @@ describe("ColorPicker", () => {
 });
 
 describe("ColorPicker accessibility", () => {
-  it("should not name the listbox or mark it multi-selectable by default", () => {
+  it('should name the listbox "Color picker" and not mark it multi-selectable by default', () => {
     render(<ColorPicker />);
-    const listbox = screen.getByRole("listbox");
-    expect(listbox).not.toHaveAttribute("aria-label");
+    const listbox = screen.getByRole("listbox", { name: "Color picker" });
     expect(listbox).not.toHaveAttribute("aria-labelledby");
     expect(listbox).not.toHaveAttribute("aria-multiselectable");
   });
@@ -190,7 +189,8 @@ describe("ColorPicker accessibility", () => {
         <ColorPicker aria-labelledby="color-picker-label" />
       </>
     );
-    expect(screen.getByRole("listbox", { name: "Board color" })).toBeInTheDocument();
+    const listbox = screen.getByRole("listbox", { name: "Board color" });
+    expect(listbox).not.toHaveAttribute("aria-label");
   });
 
   it("should name the listbox when ColorPickerContent is used directly", () => {

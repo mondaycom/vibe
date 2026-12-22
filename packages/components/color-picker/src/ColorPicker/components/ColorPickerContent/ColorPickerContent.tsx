@@ -98,7 +98,7 @@ export interface ColorPickerContentProps extends VibeComponentProps {
    */
   showColorNameTooltip?: boolean;
   /**
-   * The accessible name of the colors list, announced by screen readers.
+   * The accessible name of the colors list, announced by screen readers. Defaults to "Color picker" unless `aria-labelledby` is set.
    */
   "aria-label"?: string;
   /**
