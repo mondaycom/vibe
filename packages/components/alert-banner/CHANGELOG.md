@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/alert-banner@4.0.17...@vibe/alert-banner@4.0.18) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/alert-banner
+
+
+
+
+
 ## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/alert-banner@4.0.16...@vibe/alert-banner@4.0.17) (2026-12-17)
 
 

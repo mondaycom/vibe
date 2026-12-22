@@ -1,6 +1,6 @@
 {
   "name": "@vibe/chips",
-  "version": "4.0.15",
+  "version": "4.0.16",
   "description": "Vibe sub-package for Chips component",
   "repository": {
     "type": "git",
@@ -38,15 +38,15 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/avatar": "4.0.21",
-    "@vibe/clickable": "4.0.17",
-    "@vibe/hooks": "4.0.16",
-    "@vibe/icon": "4.0.14",
-    "@vibe/icon-button": "4.0.28",
+    "@vibe/avatar": "4.0.22",
+    "@vibe/clickable": "4.0.18",
+    "@vibe/hooks": "4.0.17",
+    "@vibe/icon": "4.0.15",
+    "@vibe/icon-button": "4.0.29",
     "@vibe/icons": "4.2.1",
-    "@vibe/shared": "4.0.12",
+    "@vibe/shared": "4.0.13",
     "@vibe/style": "4.4.0",
-    "@vibe/typography": "4.0.28",
+    "@vibe/typography": "4.0.29",
     "classnames": "^2.5.1"
   },
   "devDependencies": {

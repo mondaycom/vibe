@@ -1,6 +1,6 @@
 {
   "name": "@vibe/slider",
-  "version": "4.0.16",
+  "version": "4.0.17",
   "description": "Vibe sub-package for slider components",
   "repository": {
     "type": "git",
@@ -38,14 +38,14 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/dialog": "4.1.22",
-    "@vibe/hooks": "4.0.16",
-    "@vibe/icon": "4.0.14",
-    "@vibe/shared": "4.0.12",
+    "@vibe/dialog": "4.1.23",
+    "@vibe/hooks": "4.0.17",
+    "@vibe/icon": "4.0.15",
+    "@vibe/shared": "4.0.13",
     "@vibe/style": "4.4.0",
-    "@vibe/text-inputs": "4.0.16",
-    "@vibe/tooltip": "4.0.28",
-    "@vibe/typography": "4.0.28",
+    "@vibe/text-inputs": "4.0.17",
+    "@vibe/tooltip": "4.0.29",
+    "@vibe/typography": "4.0.29",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
   },
