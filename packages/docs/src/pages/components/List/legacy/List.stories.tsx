@@ -86,16 +86,6 @@ export const ListWithGroups = {
   )
 };
 
-export const ListWithRovingFocusOnly = {
-  render: () => (
-    <List aria-label="Roving focus list" shouldOmitActiveDescendant>
-      <ListItem>List item 1</ListItem>
-      <ListItem selected>List item 2</ListItem>
-      <ListItem>List item 3</ListItem>
-    </List>
-  )
-};
-
 export const ListWithIcons = {
   render: () => (
     <List>

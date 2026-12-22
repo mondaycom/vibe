@@ -75,12 +75,6 @@ export interface ListProps extends VibeComponentProps {
    * The ARIA role of the list.
    */
   role?: AriaRole;
-  /**
-   * If true, the list uses roving tabindex only and doesn't set `aria-activedescendant` on the list element.
-   * DOM focus already moves to the active item, so `aria-activedescendant` on the never-focused list is redundant
-   * and mixes two focus models (WCAG 4.1.2).
-   */
-  shouldOmitActiveDescendant?: boolean;
 }
 
 const List = forwardRef(
@@ -96,7 +90,6 @@ const List = forwardRef(
       renderOnlyVisibleItems = false,
       style,
       role = "listbox",
-      shouldOmitActiveDescendant = false,
       "data-testid": dataTestId
     }: ListProps,
     ref: React.ForwardedRef<HTMLElement>
@@ -109,15 +102,10 @@ const List = forwardRef(
     const [focusIndex, setFocusIndex] = useState(0);
     const Component = component;
 
-    const updateFocusedItem = useCallback(
-      (id: string) => {
-        setFocusIndex(getListItemIndexById(childrenRefs, id));
-        if (!shouldOmitActiveDescendant) {
-          componentRef?.current?.setAttribute("aria-activedescendant", id);
-        }
-      },
-      [shouldOmitActiveDescendant]
-    );
+    const updateFocusedItem = useCallback((id: string) => {
+      setFocusIndex(getListItemIndexById(childrenRefs, id));
+      componentRef?.current?.setAttribute("aria-activedescendant", id);
+    }, []);
 
     const onUpDownArrows = useCallback(
       (event: KeyboardEvent) => {

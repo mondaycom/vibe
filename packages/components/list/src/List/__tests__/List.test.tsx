@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import renderer from "react-test-renderer";
 import { render } from "@testing-library/react";
@@ -128,6 +128,26 @@ describe("List", () => {
       expect(document.getElementById(activeDescendant)).toBe(getAllByRole("option")[0]);
     });
 
+    it("List never writes an aria-activedescendant for an item id that doesn't exist", () => {
+      const written: string[] = [];
+      const setAttribute = Element.prototype.setAttribute;
+      const spy = vi.spyOn(Element.prototype, "setAttribute").mockImplementation(function (name, value) {
+        if (name === "aria-activedescendant") {
+          written.push(value);
+        }
+        return setAttribute.call(this, name, value);
+      });
+      render(
+        <List>
+          <ListItem>1</ListItem>
+          <ListItem>2</ListItem>
+        </List>
+      );
+      spy.mockRestore();
+      expect(written.length).toBeGreaterThan(0);
+      written.forEach(id => expect(id).not.toMatch(/^undefined/));
+    });
+
     it("List aria-activedescendant points at the first item when only the list id is passed", () => {
       const { getByRole } = render(
         <List id="list">
@@ -136,27 +156,6 @@ describe("List", () => {
         </List>
       );
       expect(getByRole("listbox")).toHaveAttribute("aria-activedescendant", "list-item-0");
-    });
-
-    it("List with shouldOmitActiveDescendant uses roving tabindex without aria-activedescendant", () => {
-      const { getByRole, getAllByRole } = render(
-        <List id="list" shouldOmitActiveDescendant>
-          <ListItem>1</ListItem>
-          <ListItem>2</ListItem>
-          <ListItem selected>3</ListItem>
-        </List>
-      );
-      const list = getByRole("listbox");
-      const options = getAllByRole("option");
-      expect(list).not.toHaveAttribute("aria-activedescendant");
-      expect(options[2]).toHaveAttribute("tabindex", "0");
-      userEvent.tab();
-      expect(options[2]).toHaveFocus();
-      userEvent.keyboard("{arrowup}");
-      expect(options[1]).toHaveFocus();
-      expect(options[1]).toHaveAttribute("tabindex", "0");
-      expect(options[2]).toHaveAttribute("tabindex", "-1");
-      expect(list).not.toHaveAttribute("aria-activedescendant");
     });
   });
 
