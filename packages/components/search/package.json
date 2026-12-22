@@ -1,6 +1,6 @@
 {
   "name": "@vibe/search",
-  "version": "4.0.15",
+  "version": "4.0.16",
   "description": "Vibe sub-package for search components",
   "repository": {
     "type": "git",
@@ -44,7 +44,7 @@
     "@vibe/icon-button": "4.0.29",
     "@vibe/icons": "4.2.1",
     "@vibe/loader": "4.0.13",
-    "@vibe/menu-button": "4.0.15",
+    "@vibe/menu-button": "4.0.16",
     "@vibe/shared": "4.0.13",
     "classnames": "^2.5.1"
   },

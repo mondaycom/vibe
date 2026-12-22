@@ -1,6 +1,6 @@
 {
   "name": "@vibe/dropdown",
-  "version": "4.2.11",
+  "version": "4.2.12",
   "description": "Vibe sub-package for Dropdown component",
   "repository": {
     "type": "git",
@@ -40,8 +40,8 @@
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.2",
     "@vibe/base": "4.0.17",
-    "@vibe/base-list": "4.1.10",
-    "@vibe/chips": "4.0.16",
+    "@vibe/base-list": "4.1.11",
+    "@vibe/chips": "4.0.17",
     "@vibe/dialog": "4.1.23",
     "@vibe/divider": "4.0.11",
     "@vibe/icon-button": "4.0.29",

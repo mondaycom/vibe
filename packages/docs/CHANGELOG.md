@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.5.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.11...@vibe/docs@4.5.0) (2026-12-22)
+
+
+### Features
+
+* **BreadcrumbsBar:** accept aria-label and aria-labelledby to name the navigation landmark ([#3581](https://github.com/mondaycom/vibe/issues/3581)) ([e1fc296](https://github.com/mondaycom/vibe/commit/e1fc29689c2aa76feee9114a92e1404a1ee308b4))
+
+
+
+
+
 ## [4.4.11](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.10...@vibe/docs@4.4.11) (2026-12-22)
 
 
