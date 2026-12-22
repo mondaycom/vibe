@@ -16,6 +16,7 @@ const MenuList = <Item extends BaseItemData<Record<string, unknown>>>() => {
     stickyGroupTitle,
     dir,
     noOptionsMessage,
+    isNoOptionsMessageAnnounced,
     maxMenuHeight,
     onScroll,
     menuAriaLabel,
@@ -47,6 +48,7 @@ const MenuList = <Item extends BaseItemData<Record<string, unknown>>>() => {
       dir={dir}
       itemRenderer={optionRenderer}
       noOptionsMessage={noOptionsMessage}
+      isNoOptionsMessageAnnounced={isNoOptionsMessageAnnounced}
       renderOptions={boxMode ? true : isOpen}
       onScroll={onScroll}
       maxMenuHeight={maxMenuHeight}

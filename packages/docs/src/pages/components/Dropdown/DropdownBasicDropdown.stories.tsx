@@ -399,6 +399,33 @@ export const Searchable: Story = {
   }
 };
 
+export const AnnouncedNoOptionsMessage: Story = {
+  render: () => {
+    const options = useMemo(
+      () => [
+        { value: "Item 1", label: "Item 1" },
+        { value: "Item 2", label: "Item 2" },
+        { value: "Item 3", label: "Item 3" }
+      ],
+      []
+    );
+
+    return (
+      <div style={{ width: "300px" }}>
+        <Dropdown
+          id="announced-no-options"
+          aria-label="Searchable with announced no-options message"
+          placeholder={"Type a value that matches nothing"}
+          options={options}
+          searchable
+          noOptionsMessage="No matching items"
+          isNoOptionsMessageAnnounced
+        />
+      </div>
+    );
+  }
+};
+
 export const DropdownWithGroups: Story = {
   render: () => {
     const options = useMemo(

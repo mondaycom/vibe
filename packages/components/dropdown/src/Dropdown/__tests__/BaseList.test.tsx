@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import React from "react";
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import BaseList from "../components/DropdownBaseList/DropdownBaseList";
 import { type DropdownBaseListProps } from "../components/DropdownBaseList/DropdownBaseList.types";
 
@@ -238,6 +238,70 @@ describe("BaseList", () => {
       const { getByTestId } = render(<BaseList<ComplexType> options={complexOptions} itemRenderer={typedRenderer} />);
 
       expect(getByTestId("complex-rendered")).toHaveTextContent("Complex Item (v2): active");
+    });
+  });
+  describe("no-options message announcement", () => {
+    it("should keep the role=status element inside the listbox by default", () => {
+      const { container } = renderBaseList({ options: [], noOptionsMessage: "No items available" });
+
+      const status = container.querySelectorAll('[role="status"]');
+      expect(status).toHaveLength(1);
+      expect(status[0].closest("ul")).not.toBeNull();
+      expect(status[0]).toHaveTextContent("No items available");
+      expect(container.firstElementChild?.tagName).toBe("UL");
+      expect(container.childElementCount).toBe(1);
+    });
+
+    it("should announce the message through a live region outside the listbox when opted in", async () => {
+      const { container } = renderBaseList({
+        options: [],
+        noOptionsMessage: "No items available",
+        isNoOptionsMessageAnnounced: true
+      });
+
+      const list = container.querySelector("ul");
+      const liveRegion = container.querySelector(':scope > [role="status"]');
+      expect(list?.querySelector('[role="status"]')).toBeNull();
+      expect(liveRegion).not.toBeNull();
+      expect(liveRegion).toBeEmptyDOMElement();
+      expect(list?.firstElementChild).toHaveAttribute("aria-hidden", "true");
+      expect(list).toHaveTextContent("No items available");
+
+      await waitFor(() => expect(liveRegion).toHaveTextContent("No items available"));
+    });
+
+    it("should announce the text of a custom no-options node when opted in", async () => {
+      const { container } = renderBaseList({
+        options: [],
+        noOptionsMessage: <span>Nothing matches your search</span>,
+        isNoOptionsMessageAnnounced: true
+      });
+
+      const liveRegion = container.querySelector(':scope > [role="status"]');
+      expect(container.querySelector("ul")?.firstElementChild).not.toHaveAttribute("aria-hidden");
+      await waitFor(() => expect(liveRegion).toHaveTextContent("Nothing matches your search"));
+    });
+
+    it("should clear the live region when options are available or the list is not rendered", async () => {
+      const { container, rerender } = render(
+        <BaseList options={[]} noOptionsMessage="No items available" isNoOptionsMessageAnnounced />
+      );
+      const liveRegion = container.querySelector(':scope > [role="status"]');
+      await waitFor(() => expect(liveRegion).toHaveTextContent("No items available"));
+
+      rerender(<BaseList options={options} noOptionsMessage="No items available" isNoOptionsMessageAnnounced />);
+      expect(liveRegion).toBeEmptyDOMElement();
+
+      rerender(
+        <BaseList
+          options={[]}
+          noOptionsMessage="No items available"
+          isNoOptionsMessageAnnounced
+          renderOptions={false}
+        />
+      );
+      await new Promise(resolve => setTimeout(resolve, 150));
+      expect(liveRegion).toBeEmptyDOMElement();
     });
   });
 });

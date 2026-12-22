@@ -29,6 +29,7 @@ type InheritedDropdownProps<Item extends BaseItemData<Record<string, unknown>>> 
     | "inlineSelectedValue"
     | "menuRenderer"
     | "noOptionsMessage"
+    | "isNoOptionsMessageAnnounced"
     | "placeholder"
     | "withGroupDivider"
     | "stickyGroupTitle"
