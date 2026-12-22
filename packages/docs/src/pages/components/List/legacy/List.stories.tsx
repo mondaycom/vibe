@@ -125,7 +125,7 @@ export const ListWithAvatars = {
 
 export const NavigationListOfLinks = {
   render: () => (
-    <List component="nav" role="navigation" aria-label="Boards" isLinkNavigable>
+    <List component="nav" role="navigation" aria-label="Boards">
       <ListItem component="a" role="link" aria-label="Marketing board">
         <ListItemIcon icon={Board} />
         Marketing
@@ -147,7 +147,7 @@ export const NavigationListOfLinks = {
     docs: {
       description: {
         story:
-          "Opt into `isLinkNavigable` to build a navigation list whose rows are links. Link items then keep their place in the roving tabindex and preserve their own `component`, and each item takes an `aria-label` so it has an accessible name even though its content is an icon plus text."
+          'Give each row `role="link"` and `component="a"` to build a navigation list whose rows are links. Link items take part in the roving tabindex and keep their own `component`, and each item takes an `aria-label` so it has an accessible name even though its content is an icon plus text.'
       },
       liveEdit: {
         scope: { Board }

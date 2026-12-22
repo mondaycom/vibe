@@ -104,25 +104,10 @@ describe("List", () => {
     });
   });
 
-  describe("isLinkNavigable", () => {
-    it("does not make link items focusable by default", () => {
+  describe("link items", () => {
+    it("keeps link items in the roving tabindex", () => {
       const { getByTestId } = render(
         <List role="navigation" component="nav">
-          <ListItem data-testid="link-1" role="link" aria-label="First board">
-            1
-          </ListItem>
-          <ListItem data-testid="link-2" role="link" aria-label="Second board">
-            2
-          </ListItem>
-        </List>
-      );
-      expect(getByTestId("link-1")).toHaveAttribute("tabindex", "-1");
-      expect(getByTestId("link-2")).toHaveAttribute("tabindex", "-1");
-    });
-
-    it("keeps link items in the roving tabindex when enabled", () => {
-      const { getByTestId } = render(
-        <List role="navigation" component="nav" isLinkNavigable>
           <ListItem data-testid="link-1" role="link" aria-label="First board">
             1
           </ListItem>
@@ -135,9 +120,9 @@ describe("List", () => {
       expect(getByTestId("link-2")).toHaveAttribute("tabindex", "-1");
     });
 
-    it("moves focus between link items with arrow keys when enabled", () => {
+    it("moves focus between link items with arrow keys", () => {
       const { getByTestId } = render(
-        <List id="list" role="navigation" component="nav" isLinkNavigable>
+        <List id="list" role="navigation" component="nav">
           <ListItem data-testid="link-1" role="link" aria-label="First board">
             1
           </ListItem>
@@ -151,25 +136,9 @@ describe("List", () => {
       expect(getByTestId("link-2")).toHaveFocus();
     });
 
-    it("does not move focus between link items with arrow keys by default", () => {
+    it("keeps a link item's own component", () => {
       const { getByTestId } = render(
-        <List id="list" role="navigation" component="nav">
-          <ListItem data-testid="link-1" role="link" aria-label="First board">
-            1
-          </ListItem>
-          <ListItem data-testid="link-2" role="link" aria-label="Second board">
-            2
-          </ListItem>
-        </List>
-      );
-      getByTestId("link-1").focus();
-      userEvent.keyboard("{arrowdown}");
-      expect(getByTestId("link-2")).not.toHaveFocus();
-    });
-
-    it("preserves each item's own component when enabled", () => {
-      const { getByTestId } = render(
-        <List role="navigation" component="nav" isLinkNavigable>
+        <List role="navigation" component="nav">
           <ListItem data-testid="link-1" component="a" role="link" aria-label="First board">
             1
           </ListItem>
@@ -178,7 +147,7 @@ describe("List", () => {
       expect(getByTestId("link-1").tagName).toBe("A");
     });
 
-    it("overrides the item's component with the list-derived element by default", () => {
+    it("still derives the element from the list for non-link items", () => {
       const { getByTestId } = render(
         <List role="list" component="ul">
           <ListItem data-testid="item-1" component="a" role="listitem">
@@ -189,9 +158,9 @@ describe("List", () => {
       expect(getByTestId("item-1").tagName).toBe("LI");
     });
 
-    it("omits aria-activedescendant when enabled", () => {
+    it("omits aria-activedescendant when the active item is a link", () => {
       const { getByRole } = render(
-        <List role="navigation" component="nav" isLinkNavigable>
+        <List role="navigation" component="nav">
           <ListItem id="link-1" role="link" aria-label="First board">
             1
           </ListItem>

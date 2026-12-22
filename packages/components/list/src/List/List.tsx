@@ -70,12 +70,6 @@ export interface ListProps extends VibeComponentProps {
    * The ARIA role of the list.
    */
   role?: AriaRole;
-  /**
-   * If true, items rendered with `role="link"` participate in keyboard navigation, and each item's own
-   * `component` is preserved instead of being derived from the list's `component`. Enables accessible
-   * navigation lists whose rows are links (WCAG 4.1.2). Defaults to false to preserve existing behavior.
-   */
-  isLinkNavigable?: boolean;
 }
 
 const List = forwardRef(
@@ -91,7 +85,6 @@ const List = forwardRef(
       renderOnlyVisibleItems = false,
       style,
       role = "listbox",
-      isLinkNavigable = false,
       "data-testid": dataTestId
     }: ListProps,
     ref: React.ForwardedRef<HTMLElement>
@@ -104,17 +97,16 @@ const List = forwardRef(
     const [focusIndex, setFocusIndex] = useState(0);
     const Component = component;
 
-    const updateFocusedItem = useCallback(
-      (id: string) => {
-        setFocusIndex(getListItemIndexById(childrenRefs, id));
-        // Link items are focused directly via the roving tabindex, so aria-activedescendant would be both
-        // redundant and invalid on the list/navigation container roles such items require.
-        if (!isLinkNavigable) {
-          componentRef?.current?.setAttribute("aria-activedescendant", id);
-        }
-      },
-      [isLinkNavigable]
-    );
+    const updateFocusedItem = useCallback((id: string) => {
+      const index = getListItemIndexById(childrenRefs, id);
+      setFocusIndex(index);
+      // Links take DOM focus through the roving tabindex and aren't valid active descendants.
+      if (childrenRefs.current[index]?.getAttribute("role") === "link") {
+        componentRef?.current?.removeAttribute("aria-activedescendant");
+      } else {
+        componentRef?.current?.setAttribute("aria-activedescendant", id);
+      }
+    }, []);
 
     const onUpDownArrows = useCallback(
       (event: KeyboardEvent) => {
@@ -128,16 +120,16 @@ const List = forwardRef(
         let overrideFocusIndex = undefined;
 
         if (isDownKey && focusIndex + 1 < childrenRefs.current.length) {
-          overrideFocusIndex = getNextListItemIndex(focusIndex, childrenRefs, isLinkNavigable);
+          overrideFocusIndex = getNextListItemIndex(focusIndex, childrenRefs);
         } else if (isUpKey && focusIndex > 0) {
-          overrideFocusIndex = getPrevListItemIndex(focusIndex, childrenRefs, isLinkNavigable);
+          overrideFocusIndex = getPrevListItemIndex(focusIndex, childrenRefs);
         }
         if (overrideFocusIndex !== undefined) {
           updateFocusedItem(getListItemIdByIndex(childrenRefs, overrideFocusIndex));
           childrenRefs.current[overrideFocusIndex].focus();
         }
       },
-      [focusIndex, renderOnlyVisibleItems, updateFocusedItem, isLinkNavigable]
+      [focusIndex, renderOnlyVisibleItems, updateFocusedItem]
     );
 
     useKeyEvent({
@@ -148,20 +140,17 @@ const List = forwardRef(
 
     useEffect(() => {
       const selectedItemIndex = childrenRefs.current.findIndex(
-        child =>
-          child instanceof HTMLElement &&
-          isListItem(child, isLinkNavigable) &&
-          child?.getAttribute("aria-selected") === "true"
+        child => child instanceof HTMLElement && isListItem(child) && child?.getAttribute("aria-selected") === "true"
       );
       if (selectedItemIndex !== -1) {
         updateFocusedItem(getListItemIdByIndex(childrenRefs, selectedItemIndex));
       } else {
-        const firstFocusableIndex = childrenRefs.current.findIndex(child => isListItem(child, isLinkNavigable));
+        const firstFocusableIndex = childrenRefs.current.findIndex(child => isListItem(child));
         if (firstFocusableIndex !== -1) {
           updateFocusedItem(getListItemIdByIndex(childrenRefs, firstFocusableIndex));
         }
       }
-    }, [updateFocusedItem, isLinkNavigable]);
+    }, [updateFocusedItem]);
 
     const overrideChildren = useMemo(() => {
       let override: ReactElement | ReactElement[] = Array.isArray(children) ? children : [children];
@@ -176,22 +165,24 @@ const List = forwardRef(
           const childProps = child.props as ListItemProps;
           const id = childProps.id || `${overrideId}-item-${index}`;
           const currentRef = childrenRefs.current[index];
-          const isFocusableItem =
-            currentRef === undefined || currentRef === null || isListItem(currentRef, isLinkNavigable);
+          const isFocusableItem = currentRef === undefined || currentRef === null || isListItem(currentRef);
           return React.cloneElement(child, {
             // @ts-ignore not sure how to deal with ref here
             ref: ref => (childrenRefs.current[index] = ref),
             tabIndex: focusIndex === index && isFocusableItem ? 0 : -1,
             id,
+            // A link row keeps its own element (e.g. "a"); other items follow the list's element.
             component:
-              isLinkNavigable && childProps.component ? childProps.component : getListItemComponentType(component),
+              childProps.role === "link" && childProps.component
+                ? childProps.component
+                : getListItemComponentType(component),
             role: childProps.role
           });
         });
       }
 
       return override;
-    }, [children, component, focusIndex, overrideId, renderOnlyVisibleItems, isLinkNavigable]);
+    }, [children, component, focusIndex, overrideId, renderOnlyVisibleItems]);
 
     return (
       <ListContext.Provider value={{ updateFocusedItem }}>
