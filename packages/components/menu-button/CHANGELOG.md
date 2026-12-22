@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/menu-button@4.0.14...@vibe/menu-button@4.0.15) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/menu-button
+
+
+
+
+
+## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/menu-button@4.0.13...@vibe/menu-button@4.0.14) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/menu-button
+
+
+
+
+
 ## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/menu-button@4.0.12...@vibe/menu-button@4.0.13) (2026-12-17)
 
 **Note:** Version bump only for package @vibe/menu-button

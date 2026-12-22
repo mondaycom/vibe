@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/button-group@4.0.22...@vibe/button-group@4.0.23) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/button-group
+
+
+
+
+
 ## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/button-group@4.0.21...@vibe/button-group@4.0.22) (2026-12-17)
 
 **Note:** Version bump only for package @vibe/button-group

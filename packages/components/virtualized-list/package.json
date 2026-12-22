@@ -1,6 +1,6 @@
 {
   "name": "@vibe/virtualized-list",
-  "version": "4.0.11",
+  "version": "4.0.12",
   "description": "Vibe sub-package for VirtualizedList component",
   "repository": {
     "type": "git",
@@ -38,8 +38,8 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/hooks": "4.0.16",
-    "@vibe/shared": "4.0.12",
+    "@vibe/hooks": "4.0.17",
+    "@vibe/shared": "4.0.13",
     "@vibe/style": "4.4.0",
     "classnames": "^2.5.1",
     "react-virtualized-auto-sizer": "^1.0.7",

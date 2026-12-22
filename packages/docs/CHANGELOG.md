@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.4.11](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.10...@vibe/docs@4.4.11) (2026-12-22)
+
+
+### Bug Fixes
+
+* **DatePicker:** announce the displayed month and name the calendar grid ([#3579](https://github.com/mondaycom/vibe/issues/3579)) ([be930d2](https://github.com/mondaycom/vibe/commit/be930d28fd3b5ffd00c6293329cfddf6f3848ac3))
+
+
+
+
+
+## [4.4.10](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.9...@vibe/docs@4.4.10) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Avatar:** name the focused element and give it a role by default ([#3575](https://github.com/mondaycom/vibe/issues/3575)) ([46db1dd](https://github.com/mondaycom/vibe/commit/46db1ddb4f1368af795d000bd36920b14ccc303c))
+
+
+
+
+
 ## [4.4.9](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.8...@vibe/docs@4.4.9) (2026-12-20)
 
 **Note:** Version bump only for package @vibe/docs
