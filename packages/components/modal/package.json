@@ -1,6 +1,6 @@
 {
   "name": "@vibe/modal",
-  "version": "4.0.11",
+  "version": "4.0.12",
   "description": "Vibe sub-package for modal components",
   "repository": {
     "type": "git",
@@ -45,7 +45,7 @@
     "@vibe/icons": "4.2.1",
     "@vibe/layer": "4.0.16",
     "@vibe/layout": "4.0.18",
-    "@vibe/menu-button": "4.0.13",
+    "@vibe/menu-button": "4.0.14",
     "@vibe/shared": "4.0.12",
     "@vibe/style": "4.4.0",
     "@vibe/tooltip": "4.0.28",
