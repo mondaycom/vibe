@@ -28,6 +28,15 @@ export const colorsMap = [
     color: "--primary-selected-on-secondary-color",
     description: "Use to indicate selected state of primary items on secondary background color"
   },
+  {
+    color: "--accent-color",
+    description: "Use for selected, checked, on and progress states, such as a checked checkbox or the selected tab"
+  },
+  { color: "--accent-hover-color", description: "Use only as a hover on accent color" },
+  {
+    color: "--accent-selected-color",
+    description: "Use as a light fill for selected accent items, such as a slider track"
+  },
   { color: "--primary-text-color", description: "Use for default text color" },
   {
     color: "--primary-text-on-secondary-color",
@@ -46,6 +55,8 @@ export const colorsMap = [
   },
   { color: "--text-color-on-inverted", description: "Inverted text color (opposite of primary text color)" },
   { color: "--text-color-on-primary", description: "Use for text on primary color" },
+  { color: "--text-color-on-accent", description: "Use for text on accent color" },
+  { color: "--on-primary-hover-color", description: "Use as hover on elements filled with the on-primary color" },
   { color: "--fixed-light-color", description: "Use as color that should remain light in all themes" },
   { color: "--fixed-dark-color", description: "Use as color that should remain dark in all themes" },
   // states
@@ -90,6 +101,7 @@ export const colorsMap = [
     color: "--layout-border-on-secondary-color",
     description: "Border color for general layout on secondary background color"
   },
+  { color: "--divider-color", description: "Use for lines that separate content, such as accordion and menu dividers" },
   { color: "--placeholder-color", description: "Use for placeholder text in inputs fields" },
   {
     color: "--placeholder-on-secondary-color",
@@ -102,6 +114,7 @@ export const colorsMap = [
     color: "--disabled-background-color",
     description: "Use as background for disabled elements (ui hovers or elements)"
   },
+  { color: "--disabled-border-color", description: "Use as border for disabled controls, such as a checkbox" },
   { color: "--disabled-text-color", description: "Use as text in disabled components" },
   {
     color: "--disabled-background-on-secondary-color",

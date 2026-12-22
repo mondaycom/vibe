@@ -1,6 +1,6 @@
 {
   "name": "@vibe/tipseen",
-  "version": "4.0.8",
+  "version": "4.0.13",
   "description": "Vibe sub-package for tipseen components",
   "repository": {
     "type": "git",
@@ -38,16 +38,16 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/button": "4.0.16",
-    "@vibe/dialog": "4.1.18",
-    "@vibe/icon": "4.0.12",
-    "@vibe/icon-button": "4.0.24",
-    "@vibe/icons": "4.2.0",
-    "@vibe/shared": "4.0.10",
-    "@vibe/style": "4.2.0",
-    "@vibe/tooltip": "4.0.24",
-    "@vibe/typography": "4.0.24",
-    "@vibe/wizard": "4.0.8",
+    "@vibe/button": "4.0.21",
+    "@vibe/dialog": "4.1.23",
+    "@vibe/icon": "4.0.15",
+    "@vibe/icon-button": "4.0.29",
+    "@vibe/icons": "4.2.1",
+    "@vibe/shared": "4.0.13",
+    "@vibe/style": "4.4.0",
+    "@vibe/tooltip": "4.0.29",
+    "@vibe/typography": "4.0.29",
+    "@vibe/wizard": "4.0.13",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
   },

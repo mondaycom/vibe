@@ -3,6 +3,57 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.14...@vibe/avatar-group@4.0.15) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
+## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.13...@vibe/avatar-group@4.0.14) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Avatar:** name the focused element and give it a role by default ([#3575](https://github.com/mondaycom/vibe/issues/3575)) ([46db1dd](https://github.com/mondaycom/vibe/commit/46db1ddb4f1368af795d000bd36920b14ccc303c))
+
+
+
+
+
+## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.12...@vibe/avatar-group@4.0.13) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
+## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.11...@vibe/avatar-group@4.0.12) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
+## [4.0.11](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.10...@vibe/avatar-group@4.0.11) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
+## [4.0.10](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.9...@vibe/avatar-group@4.0.10) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
 ## [4.0.9](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.8...@vibe/avatar-group@4.0.9) (2026-11-23)
 
 **Note:** Version bump only for package @vibe/avatar-group

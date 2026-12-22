@@ -1,12 +1,10 @@
 import React from "react";
-import {
-  type DayContentProps as DatePickerDayContentProps,
-  DayContent as DatePickerDayContent
-} from "react-day-picker";
+import { type DayContentProps as DatePickerDayContentProps } from "react-day-picker";
 import styles from "./DatePicker.module.scss";
+import { DayLabel } from "./DatePickerA11y";
 
 export const SingleDayContent = (dayContentProps: DatePickerDayContentProps) => (
   <div className={styles.datePickerDayContent}>
-    <DatePickerDayContent {...dayContentProps} />
+    <DayLabel {...dayContentProps} />
   </div>
 );

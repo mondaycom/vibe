@@ -3,6 +3,54 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/combobox@4.0.13...@vibe/combobox@4.0.14) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/combobox
+
+
+
+
+
+## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/combobox@4.0.12...@vibe/combobox@4.0.13) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/combobox
+
+
+
+
+
+## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/combobox@4.0.11...@vibe/combobox@4.0.12) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/combobox
+
+
+
+
+
+## [4.0.11](https://github.com/mondaycom/vibe/compare/@vibe/combobox@4.0.10...@vibe/combobox@4.0.11) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/combobox
+
+
+
+
+
+## [4.0.10](https://github.com/mondaycom/vibe/compare/@vibe/combobox@4.0.9...@vibe/combobox@4.0.10) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/combobox
+
+
+
+
+
+## [4.0.9](https://github.com/mondaycom/vibe/compare/@vibe/combobox@4.0.8...@vibe/combobox@4.0.9) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/combobox
+
+
+
+
+
 ## [4.0.8](https://github.com/mondaycom/vibe/compare/@vibe/combobox@4.0.7...@vibe/combobox@4.0.8) (2026-11-23)
 
 **Note:** Version bump only for package @vibe/combobox
