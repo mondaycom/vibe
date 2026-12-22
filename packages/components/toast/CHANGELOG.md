@@ -3,6 +3,49 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.12...@vibe/toast@4.0.13) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** Link — id, aria-label, aria-labelledby and aria-describedby default to "" and are always emitted, so every Lin ([#3595](https://github.com/mondaycom/vibe/issues/3595)) ([70916e7](https://github.com/mondaycom/vibe/commit/70916e7ad8502b45bf695ed15ec968324d9f9efd))
+
+
+
+
+
+## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.11...@vibe/toast@4.0.12) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/toast
+
+
+
+
+
+## [4.0.11](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.10...@vibe/toast@4.0.11) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/toast
+
+
+
+
+
+## [4.0.10](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.9...@vibe/toast@4.0.10) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/toast
+
+
+
+
+
+## [4.0.9](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.8...@vibe/toast@4.0.9) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/toast
+
+
+
+
+
 ## [4.0.8](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.7...@vibe/toast@4.0.8) (2026-11-23)
 
 **Note:** Version bump only for package @vibe/toast

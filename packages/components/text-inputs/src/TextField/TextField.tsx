@@ -221,7 +221,7 @@ const TextField = forwardRef(
       setRef = NOOP,
       icon: iconName,
       secondaryIconName,
-      id = "input",
+      id: idProp,
       title = "",
       size = "small",
       validation = null,
@@ -348,10 +348,13 @@ const TextField = forwardRef(
     const shouldFocusOnPrimaryIcon =
       (onIconClick !== NOOP || iconLabel || iconTooltipContent) && inputValue && iconName.length && isPrimary;
     const shouldFocusOnSecondaryIcon = (secondaryIconName || secondaryTooltipContent) && isSecondary && !!inputValue;
+    const id = idProp ?? "input";
     const characterCount = (inputValue && inputValue.length) || 0;
     const charCountTextId = showCharCount && typeof maxLength === "number" ? `${id}-char-count-text` : undefined;
     const validationTextId = hasValidationText ? `${id}-validation-text` : undefined;
     const describedBy = [validationTextId, charCountTextId].filter(Boolean).join(" ") || undefined;
+    const placeholderAriaLabel = title && idProp ? undefined : placeholder;
+    const ariaLabel = inputAriaLabel || placeholderAriaLabel || undefined;
 
     useEffect(() => {
       if (!inputRef?.current || !autoFocus) {
@@ -403,8 +406,8 @@ const TextField = forwardRef(
               onKeyDown={onKeyDown}
               onWheel={onWheel}
               maxLength={typeof maxLength === "number" && !allowExceedingMaxLength ? maxLength : undefined}
-              role={searchResultsContainerId && "combobox"} // For voice reader
-              aria-label={inputAriaLabel || placeholder}
+              role={searchResultsContainerId ? "combobox" : undefined} // For voice reader
+              aria-label={ariaLabel}
               aria-invalid={(validation && validation.status === "error") || showRequiredError}
               aria-owns={searchResultsContainerId || undefined}
               aria-activedescendant={activeDescendant || undefined}
@@ -485,10 +488,15 @@ const TextField = forwardRef(
               )}
               {showCharCount && (
                 <span className={cx(styles.counter)}>
-                  {characterCount}
-                  {typeof maxLength === "number" && `/${maxLength}`}
-                  {charCountTextId && (
-                    <HiddenText id={charCountTextId} text={`${characterCount} out of ${maxLength}`} />
+                  {charCountTextId ? (
+                    <>
+                      <span aria-hidden="true">
+                        {characterCount}/{maxLength}
+                      </span>
+                      <HiddenText id={charCountTextId} text={`${characterCount} out of ${maxLength}`} />
+                    </>
+                  ) : (
+                    characterCount
                   )}
                 </span>
               )}

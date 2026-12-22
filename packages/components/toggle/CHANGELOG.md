@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/toggle@4.0.15...@vibe/toggle@4.0.16) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/toggle
+
+
+
+
+
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/toggle@4.0.14...@vibe/toggle@4.0.15) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/toggle
+
+
+
+
+
+## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/toggle@4.0.13...@vibe/toggle@4.0.14) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/toggle
+
+
+
+
+
+## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/toggle@4.0.12...@vibe/toggle@4.0.13) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/toggle
+
+
+
+
+
 ## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/toggle@4.0.11...@vibe/toggle@4.0.12) (2026-11-23)
 
 **Note:** Version bump only for package @vibe/toggle
