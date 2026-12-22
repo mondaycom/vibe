@@ -19,15 +19,11 @@ interface DatePickerBaseProps extends VibeComponentProps {
   intent?: Intent;
   dialogContainerSelector?: string;
   /**
-   * Restores the calendar accessibility wiring that Vibe's `react-day-picker` overrides drop:
-   * the displayed month and four-digit year are announced in a live region, the calendar grid is
-   * named after them, and every day cell is named with its complete localized date including the
-   * weekday — instead of the bare day number.
-   *
-   * Opt-in because it changes what screen readers announce and what each day cell is named, which
-   * existing consumers may rely on.
+   * If true, each day cell is named with its full localized date, including the weekday and year
+   * (for example "Tuesday, March 17th, 1992"), instead of the bare day number.
+   * Off by default because queries that find a day by its number (`getByRole("gridcell", { name: "17" })`) would stop matching.
    */
-  hasAccessibleCalendarSemantics?: boolean;
+  hasFullDateDayLabels?: boolean;
 }
 
 interface DatePickerSingleProps extends DatePickerBaseProps {

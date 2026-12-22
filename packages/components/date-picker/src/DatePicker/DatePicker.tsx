@@ -22,7 +22,7 @@ import {
 import { RangeDayContent } from "./RangeDayContent";
 import { SingleDayContent } from "./SingleDayContent";
 import { DayContentHoverContext, DayContentHoverProvider } from "./DateContentHoverContext";
-import { AccessibleCalendarSemanticsProvider, MonthCaption } from "./DatePickerA11y";
+import { FullDateDayLabelsProvider, MonthCaption } from "./DatePickerA11y";
 
 export const DEFAULT_TIME = { hours: 9, minutes: 0 };
 
@@ -76,7 +76,7 @@ const DatePicker: FC<DatePickerProps> = ({
   dropdownsClassName,
   intent = "to",
   dialogContainerSelector,
-  hasAccessibleCalendarSemantics = false
+  hasFullDateDayLabels = false
 }) => {
   const selected = useMemo(() => (mode === "single" ? date : { from: date, to: endDate }), [date, endDate, mode]);
   const [displayMonth, setDisplayMonth] = useState(date || new Date());
@@ -166,7 +166,7 @@ const DatePicker: FC<DatePickerProps> = ({
       data-testid={dataTestId}
       data-vibe="DatePicker"
     >
-      <AccessibleCalendarSemanticsProvider value={hasAccessibleCalendarSemantics}>
+      <FullDateDayLabelsProvider value={hasFullDateDayLabels}>
         <DayContentHoverProvider>
           <DatePickerHeaderContext.Provider value={DatePickerHeaderContextValue}>
             <DayContentHoverContext.Consumer>
@@ -196,7 +196,7 @@ const DatePicker: FC<DatePickerProps> = ({
             </DayContentHoverContext.Consumer>
           </DatePickerHeaderContext.Provider>
         </DayContentHoverProvider>
-      </AccessibleCalendarSemanticsProvider>
+      </FullDateDayLabelsProvider>
     </div>
   );
 };

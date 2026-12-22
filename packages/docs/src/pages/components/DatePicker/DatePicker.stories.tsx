@@ -67,23 +67,18 @@ export const DateRange = {
   name: "Date Range"
 };
 
-export const WithAccessibleCalendarSemantics = {
+export const WithFullDateDayLabels = {
   render: () => {
     const [date, setDate] = useState(new Date("2023-05-01"));
 
     return (
       <DialogContentContainer>
-        <DatePicker
-          id="accessible-semantics-date-picker"
-          date={date}
-          onDateChange={setDate}
-          hasAccessibleCalendarSemantics
-        />
+        <DatePicker id="full-date-day-labels-date-picker" date={date} onDateChange={setDate} hasFullDateDayLabels />
       </DialogContentContainer>
     );
   },
 
-  name: "With Accessible Calendar Semantics"
+  name: "With Full Date Day Labels"
 };
 
 export const WithLocale = {

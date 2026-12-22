@@ -7,11 +7,9 @@ import {
 } from "react-day-picker";
 import styles from "./DatePicker.module.scss";
 
-const AccessibleCalendarSemanticsContext = createContext(false);
+const FullDateDayLabelsContext = createContext(false);
 
-export const AccessibleCalendarSemanticsProvider = AccessibleCalendarSemanticsContext.Provider;
-
-export const useHasAccessibleCalendarSemantics = () => useContext(AccessibleCalendarSemanticsContext);
+export const FullDateDayLabelsProvider = FullDateDayLabelsContext.Provider;
 
 export interface MonthCaptionProps {
   /** The id react-day-picker generated for the caption, and pointed the grid's `aria-labelledby` at. */
@@ -26,10 +24,7 @@ export interface MonthCaptionProps {
  * points at an id that is never rendered.
  */
 export const MonthCaption = ({ id, displayMonth }: MonthCaptionProps) => {
-  const hasAccessibleCalendarSemantics = useHasAccessibleCalendarSemantics();
   const { locale } = useDayPicker();
-
-  if (!hasAccessibleCalendarSemantics) return null;
 
   return (
     <span id={id} aria-live="polite" className={styles.calendarA11yLabel}>
@@ -39,16 +34,16 @@ export const MonthCaption = ({ id, displayMonth }: MonthCaptionProps) => {
 };
 
 /**
- * Renders the visible day number, and — when opted in — a complete localized date that becomes the
+ * Renders the visible day number, and with `hasFullDateDayLabels` a complete localized date that becomes the
  * day cell's accessible name. The day button's name is computed from its content, so this is the only
  * place a Vibe override can reach it: react-day-picker 8 builds the button's props itself and never
  * applies its own `labelDay`.
  */
 export const DayLabel = (dayContentProps: DatePickerDayContentProps) => {
-  const hasAccessibleCalendarSemantics = useHasAccessibleCalendarSemantics();
+  const hasFullDateDayLabels = useContext(FullDateDayLabelsContext);
   const { locale } = useDayPicker();
 
-  if (!hasAccessibleCalendarSemantics) return <DatePickerDayContent {...dayContentProps} />;
+  if (!hasFullDateDayLabels) return <DatePickerDayContent {...dayContentProps} />;
 
   return (
     <>
