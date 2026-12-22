@@ -39,6 +39,8 @@ describe("BreadcrumbsBar list structure", () => {
 
     expect(separators).toHaveLength(2);
     separators.forEach(separator => expect(separator.querySelector("svg")).toBeInTheDocument());
+  });
+});
 
 describe("BreadcrumbsBar accessible name", () => {
   it("falls back to the default 'Breadcrumb' name when no name is provided", () => {
