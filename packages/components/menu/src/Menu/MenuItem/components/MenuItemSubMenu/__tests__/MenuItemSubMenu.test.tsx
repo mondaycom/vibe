@@ -90,6 +90,7 @@ describe("MenuItemSubMenu", () => {
     const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
     expect(subMenu).toBeInTheDocument();
     expect(subMenu).toHaveStyle("position: fixed");
+    expect((subMenu as HTMLElement).style.zIndex).toBe("calc(var(--monday-modal-z-index, 10000) + 1)");
     expect(container.contains(subMenu)).toBe(false);
     expect(within(subMenu as HTMLElement).getByText("Items")).toBeInTheDocument();
   });

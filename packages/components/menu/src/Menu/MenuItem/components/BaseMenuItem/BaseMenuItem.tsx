@@ -123,6 +123,7 @@ const BaseMenuItem = forwardRef(
         type="text2"
         aria-haspopup={subMenu ? true : undefined}
         aria-expanded={subMenu ? shouldShowSubMenu : undefined}
+        aria-owns={subMenu && shouldPortalSubMenu && id ? `${id}-sub-menu` : undefined}
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_ITEM, index)}
         className={cx(styles.item, className, {
           [styles.disabled]: disabled,
@@ -150,6 +151,7 @@ const BaseMenuItem = forwardRef(
               disabled={disabled}
             />
             <MenuItemSubMenu
+              id={id ? `${id}-sub-menu` : undefined}
               anchorRef={anchorRef}
               open={shouldShowSubMenu}
               onClose={closeSubMenu}

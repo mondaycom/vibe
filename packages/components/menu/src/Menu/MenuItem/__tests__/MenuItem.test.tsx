@@ -173,6 +173,23 @@ describe("<MenuItem />", () => {
       expect(container.querySelector("[data-popper-placement]")).toBeNull();
     });
 
+    it("should point the menu item at its portaled submenu with aria-owns", async () => {
+      const { container } = renderMenuWithSubMenu(true);
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeInTheDocument());
+      const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
+      expect(menuItemElement).toHaveAttribute("aria-owns", subMenu.id);
+    });
+
+    it("should not set aria-owns when the submenu is inline", () => {
+      const { container } = renderMenuWithSubMenu();
+      expect(container.querySelector('[role="menuitem"]')).not.toHaveAttribute("aria-owns");
+    });
+
     it("should not close the owning menu when focus moves into a portaled submenu", async () => {
       const { container, onClose, menuElement } = renderMenuWithSubMenu(true);
       const menuItemElement = container.querySelector('[role="menuitem"]');

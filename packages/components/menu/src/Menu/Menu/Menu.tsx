@@ -8,6 +8,7 @@ import {
   getTestId,
   ComponentDefaultTestId,
   ComponentVibeId,
+  PORTALED_SUB_MENU_SELECTOR,
   type ElementContent,
   type VibeComponentProps
 } from "@vibe/shared";
@@ -21,7 +22,7 @@ import { useAdjacentSelectableMenuIndex } from "./hooks/useAdjacentSelectableMen
 import { useFocusWithin } from "../hooks/useFocusWithin";
 import { useFocusOnMount } from "./hooks/useFocusOnMount";
 import { useMenuId } from "./hooks/useMenuId";
-import { type CloseMenuOption, type MenuChild, PORTALED_SUB_MENU_SELECTOR } from "./MenuConstants";
+import { type CloseMenuOption, type MenuChild } from "./MenuConstants";
 import { generateMenuItemId } from "./utils/utils";
 import styles from "./Menu.module.scss";
 
@@ -83,6 +84,8 @@ export interface MenuProps extends VibeComponentProps {
    */
   children?: ElementContent;
 }
+
+const PORTALED_SUB_MENU_SELECTORS = [PORTALED_SUB_MENU_SELECTOR];
 
 const Menu = forwardRef(
   (
@@ -163,7 +166,7 @@ const Menu = forwardRef(
       onClose
     });
 
-    useClickOutside({ ref, callback: () => onCloseMenu(), ignoreClasses: [PORTALED_SUB_MENU_SELECTOR] });
+    useClickOutside({ ref, callback: () => onCloseMenu(), ignoreClasses: PORTALED_SUB_MENU_SELECTORS });
     useCloseMenuOnKeyEvent({ hasOpenSubMenu, onCloseMenu, ref, onClose, isSubMenu, useDocumentEventListeners });
 
     const { getNextSelectableIndex, getPreviousSelectableIndex } = useAdjacentSelectableMenuIndex({
@@ -215,8 +218,6 @@ const Menu = forwardRef(
 
     const { focusWithinProps } = useFocusWithin({
       onBlurWithin: event => {
-        // A portaled submenu is not a DOM descendant of this menu, so focus entering it reads as
-        // focus leaving the menu altogether and would close the menu that owns the submenu.
         if ((event.relatedTarget as Element | null)?.closest?.(PORTALED_SUB_MENU_SELECTOR)) return;
         onCloseMenu && onCloseMenu();
       }
