@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/editable@4.0.21...@vibe/editable@4.0.22) (2026-12-22)
+
+
+### Bug Fixes
+
+* **a11y:** TextField / Clickable — Space on the clear (X) icon empties the field, then types a space into it: useKeyboard ([#3606](https://github.com/mondaycom/vibe/issues/3606)) ([168cc5b](https://github.com/mondaycom/vibe/commit/168cc5b1de191585dfa5d0b23bb5d3a6eaf84521))
+
+
+
+
+
 ## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/editable@4.0.20...@vibe/editable@4.0.21) (2026-12-17)
 
 **Note:** Version bump only for package @vibe/editable

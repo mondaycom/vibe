@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.21...@vibe/avatar@4.0.22) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/avatar
+
+
+
+
+
 ## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.20...@vibe/avatar@4.0.21) (2026-12-22)
 
 

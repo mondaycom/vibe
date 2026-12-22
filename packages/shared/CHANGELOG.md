@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/shared@4.0.12...@vibe/shared@4.0.13) (2026-12-22)
+
+
+### Bug Fixes
+
+* **a11y:** TextField / Clickable — Space on the clear (X) icon empties the field, then types a space into it: useKeyboard ([#3606](https://github.com/mondaycom/vibe/issues/3606)) ([168cc5b](https://github.com/mondaycom/vibe/commit/168cc5b1de191585dfa5d0b23bb5d3a6eaf84521))
+
+
+
+
+
 ## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/shared@4.0.11...@vibe/shared@4.0.12) (2026-12-17)
 
 
