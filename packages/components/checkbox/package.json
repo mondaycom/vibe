@@ -1,6 +1,6 @@
 {
   "name": "@vibe/checkbox",
-  "version": "4.0.18",
+  "version": "4.0.24",
   "description": "Vibe sub-package for Checkbox component",
   "repository": {
     "type": "git",
@@ -38,11 +38,11 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/icon": "4.0.12",
-    "@vibe/icons": "4.2.0",
-    "@vibe/shared": "4.0.10",
-    "@vibe/style": "4.2.0",
-    "@vibe/typography": "4.0.24",
+    "@vibe/icon": "4.0.15",
+    "@vibe/icons": "4.2.1",
+    "@vibe/shared": "4.0.13",
+    "@vibe/style": "4.4.0",
+    "@vibe/typography": "4.0.29",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
   },

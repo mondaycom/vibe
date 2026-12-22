@@ -129,4 +129,79 @@ describe("DatePicker tests", () => {
     // Check that the month is displayed in Japanese
     expect(screen.getByText("3月")).toBeInTheDocument();
   });
+
+  it("should keep a day of the newly displayed month reachable by Tab after month navigation", () => {
+    renderDatePicker({ date: new Date(1992, 2, 17) });
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    const tabbableDays = screen.getAllByRole("gridcell").filter(day => day.getAttribute("tabindex") === "0");
+    expect(tabbableDays).toHaveLength(1);
+    expect(tabbableDays[0]).toHaveAccessibleName("1");
+  });
+
+  it("should announce the displayed month and four-digit year in a polite live region", () => {
+    const { container } = renderDatePicker({ date: new Date(1992, 2, 17) });
+
+    const liveRegion = container.querySelector("[aria-live]");
+    expect(liveRegion).toHaveAttribute("aria-live", "polite");
+    expect(liveRegion).toHaveTextContent("March 1992");
+  });
+
+  it("should update the announced month when the displayed month changes", () => {
+    const { container } = renderDatePicker({ date: new Date(1992, 2, 17) });
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    expect(container.querySelector("[aria-live]")).toHaveTextContent("April 1992");
+  });
+
+  it("should name the calendar grid after the displayed month and year", () => {
+    renderDatePicker({ date: new Date(1992, 2, 17) });
+
+    expect(screen.getByRole("grid")).toHaveAccessibleName("March 1992");
+  });
+
+  it("should localize the announced month", () => {
+    renderDatePicker({ date: new Date(1992, 2, 17), locale: ja });
+
+    expect(screen.getByRole("grid")).toHaveAccessibleName("3月 1992");
+  });
+
+  describe("hasFullDateDayLabels", () => {
+    it("should name day cells by their day number by default", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17) });
+
+      expect(screen.getByRole("gridcell", { name: "17" })).toBeInTheDocument();
+    });
+
+    it("should name each day cell with its complete date including the weekday", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasFullDateDayLabels: true });
+
+      const selectedDay = screen.getByRole("gridcell", { name: "Tuesday, March 17th, 1992" });
+      expect(selectedDay).toHaveAttribute("aria-selected", "true");
+      // the day number stays visible, it is only hidden from assistive technologies
+      expect(selectedDay).toHaveTextContent("17");
+    });
+
+    it("should localize the day cell names", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), locale: ja, hasFullDateDayLabels: true });
+
+      expect(screen.getByRole("gridcell", { name: "1992年3月17日火曜日" })).toBeInTheDocument();
+    });
+
+    it("should keep working in range mode", () => {
+      renderDatePicker({
+        mode: "range",
+        date: new Date(1992, 2, 17),
+        endDate: new Date(1992, 2, 19),
+        hasFullDateDayLabels: true
+      });
+
+      expect(screen.getByRole("gridcell", { name: "Thursday, March 19th, 1992" })).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+    });
+  });
 });

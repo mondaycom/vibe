@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.9](https://github.com/mondaycom/vibe/compare/@vibe/skeleton@4.0.8...@vibe/skeleton@4.0.9) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/skeleton
+
+
+
+
+
+## [4.0.8](https://github.com/mondaycom/vibe/compare/@vibe/skeleton@4.0.7...@vibe/skeleton@4.0.8) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/skeleton
+
+
+
+
+
+## [4.0.7](https://github.com/mondaycom/vibe/compare/@vibe/skeleton@4.0.6...@vibe/skeleton@4.0.7) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/skeleton
+
+
+
+
+
 ## [4.0.6](https://github.com/mondaycom/vibe/compare/@vibe/skeleton@4.0.5...@vibe/skeleton@4.0.6) (2026-09-01)
 
 **Note:** Version bump only for package @vibe/skeleton
