@@ -2,7 +2,7 @@
 $checkbox-size: 16px;
 
 @mixin hover-selected {
-  background-color: var(--primary-hover-color);
+  background-color: var(--accent-hover-color);
   border-color: transparent;
 }
 
@@ -53,7 +53,7 @@ $checkbox-size: 16px;
 
 .icon {
   width: 100%;
-  color: var(--text-color-on-primary);
+  color: var(--text-color-on-accent);
   visibility: hidden;
 }
 
@@ -87,33 +87,13 @@ $checkbox-size: 16px;
 
 .input:checked:focus + .checkbox:after,
 .input:indeterminate:focus + .checkbox:after {
-  background-color: var(--primary-hover-color);
-}
-
-/* Tab navigation — non-separate mode: the wrapper <label> is the Tab target */
-.wrapper:focus-visible > .checkbox {
-  @include focus-style-css(2px);
-}
-
-.wrapper:focus-visible > .input:checked ~ .checkbox,
-.wrapper:focus-visible > .input:indeterminate ~ .checkbox {
-  @include hover-selected;
-}
-
-/* Tab navigation — separate mode: the .checkbox <label> is the Tab target */
-.checkbox:focus-visible {
-  @include focus-style-css(2px);
-}
-
-.input:checked + .checkbox:focus-visible,
-.input:indeterminate + .checkbox:focus-visible {
-  @include hover-selected;
+  background-color: var(--accent-hover-color);
 }
 
 .input:checked + .checkbox,
 .input:indeterminate + .checkbox {
   animation: checkboxGrowAnimation var(--motion-productive-short);
-  background-color: var(--primary-color);
+  background-color: var(--accent-color);
   border-color: transparent;
 }
 
@@ -124,13 +104,13 @@ $checkbox-size: 16px;
 
 .input:checked + .checkbox:hover:after,
 .input:indeterminate + .checkbox:hover:after {
-  background-color: var(--primary-hover-color);
+  background-color: var(--accent-hover-color);
 }
 
 .input:checked + .checkbox:after,
 .input:indeterminate + .checkbox:after {
   content: " ";
-  background-color: var(--primary-color);
+  background-color: var(--accent-color);
   height: $checkbox-size;
   transform: scaleX(0);
   transition: transform var(--motion-productive-long);
@@ -157,7 +137,7 @@ $checkbox-size: 16px;
 .input:disabled + .checkbox:hover {
   cursor: not-allowed;
   background-color: var(--disabled-background-color);
-  border-color: var(--ui-border-color);
+  border-color: var(--disabled-border-color);
 }
 
 .input:disabled ~ .label {

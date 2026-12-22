@@ -1,6 +1,6 @@
 {
   "name": "@vibe/search",
-  "version": "4.0.9",
+  "version": "4.0.14",
   "description": "Vibe sub-package for search components",
   "repository": {
     "type": "git",
@@ -38,14 +38,14 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/base": "4.0.12",
-    "@vibe/hooks": "4.0.14",
-    "@vibe/icon": "4.0.12",
-    "@vibe/icon-button": "4.0.24",
-    "@vibe/icons": "4.2.0",
-    "@vibe/loader": "4.0.10",
-    "@vibe/menu-button": "4.0.9",
-    "@vibe/shared": "4.0.10",
+    "@vibe/base": "4.0.16",
+    "@vibe/hooks": "4.0.16",
+    "@vibe/icon": "4.0.14",
+    "@vibe/icon-button": "4.0.28",
+    "@vibe/icons": "4.2.1",
+    "@vibe/loader": "4.0.12",
+    "@vibe/menu-button": "4.0.14",
+    "@vibe/shared": "4.0.12",
     "classnames": "^2.5.1"
   },
   "devDependencies": {

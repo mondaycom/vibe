@@ -395,6 +395,22 @@ describe("TextField Tests", () => {
     });
   });
 
+  describe("input role", () => {
+    it("should not render an empty role attribute on the input when there is no search results container", () => {
+      const { container } = render(<TextField id="no-role" />);
+
+      expect(container.querySelector("#no-role").hasAttribute("role")).toBe(false);
+    });
+
+    it("should render the combobox role on the input when a search results container is given", () => {
+      const { container } = render(<TextField id="with-role" searchResultsContainerId="results" />);
+      const input = container.querySelector("#with-role");
+
+      expect(input.getAttribute("role")).toBe("combobox");
+      expect(input.getAttribute("aria-owns")).toBe("results");
+    });
+  });
+
   describe("controlled", () => {
     it("should call onChange with the new value when controlled is true", () => {
       const handleChange = vi.fn();
@@ -407,6 +423,47 @@ describe("TextField Tests", () => {
 
       expect(handleChange).toHaveBeenCalledTimes(1);
       expect(handleChange).toHaveBeenCalledWith("new value", expect.anything());
+    });
+  });
+
+  describe("accessible name", () => {
+    it("should not render an empty aria-label when there is no inputAriaLabel or placeholder", () => {
+      const { container } = render(<TextField id="no-name" />);
+
+      expect(container.querySelector("#no-name").hasAttribute("aria-label")).toBe(false);
+    });
+
+    it("should name the input by its visible title when an explicit id is provided", () => {
+      const { container } = render(<TextField id="title-name" title="Board name" placeholder="My first project" />);
+      const input = container.querySelector("#title-name");
+
+      expect(input).not.toHaveAttribute("aria-label");
+      expect(screen.getByLabelText("Board name")).toBe(input);
+    });
+
+    it("should keep the placeholder as aria-label when there is a title but no explicit id", () => {
+      const { container } = render(<TextField title="Board name" placeholder="My first project" />);
+
+      expect(container.querySelector("#input")).toHaveAttribute("aria-label", "My first project");
+    });
+
+    it("should keep inputAriaLabel over the title", () => {
+      const { container } = render(
+        <TextField
+          id="explicit-name"
+          title="Board name"
+          placeholder="My first project"
+          inputAriaLabel="Board name, required"
+        />
+      );
+
+      expect(container.querySelector("#explicit-name")).toHaveAttribute("aria-label", "Board name, required");
+    });
+
+    it("should use the placeholder as aria-label when there is an id but no title", () => {
+      const { container } = render(<TextField id="no-title" placeholder="Search" />);
+
+      expect(container.querySelector("#no-title")).toHaveAttribute("aria-label", "Search");
     });
   });
 
