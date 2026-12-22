@@ -1,20 +1,15 @@
 import { Meta } from "@storybook/blocks";
 import { Checkbox, DialogContentContainer } from "@vibe/core";
-import { createComponentTemplate, Link } from "vibe-storybook-components";
-import { createStoryMetaSettingsDecorator } from "../../../utils/createStoryMetaSettingsDecorator";
+import { TokenTable } from "vibe-storybook-components";
 import { TipAmIUsingTheRightComponent } from "./Checkbox.stories.helpers";
 import "./Checkbox.stories.scss";
 import * as CheckboxStories from "./Checkbox.stories";
 
-export const metaSettings = createStoryMetaSettingsDecorator({ component: Checkbox });
-
 <Meta of={CheckboxStories} />
-
-export const checkboxTemplate = createComponentTemplate(Checkbox);
 
 # Checkbox
 
-Checkboxes allow users to select one or more items from a set of options.
+Checkboxes let users select one or more items from a set of options.
 
 <Canvas of={CheckboxStories.Overview} />
 
@@ -38,8 +33,7 @@ import { Checkbox } from "@vibe/core";
       <span className="monday-storybook-checkbox_list-item">2. Turn an item on or off in a desktop environment</span>
     </span>,
     "Use checkboxes independently from each other: selecting one checkbox shouldn’t change the selection status of another checkbox in the list. The exception is when a checkbox is used to make a bulk selection.",
-    "Ensure both label and input are clickable to select the checkbox field. ",
-    "Keep a positive tone of voice. For example: “Turn on notifications” instead of “Turn off notifications”.",
+    "Ensure both label and input are clickable to select the checkbox field.",
     "Checkboxes should be listed according to a logical order.",
     "Place checkboxes vertically, using 16px spacing.",
     "Checkbox will always appear with a label."
@@ -62,10 +56,10 @@ import { Checkbox } from "@vibe/core";
       label association.
     </>,
     <>
-      Use <code>ariaLabel</code> prop when you need to provide a custom accessible name.
+      Use <code>aria-label</code> prop when you need to provide a custom accessible name.
     </>,
     <>
-      Use <code>ariaLabelledBy</code> prop when the checkbox is described by external elements.
+      Use <code>aria-labelledby</code> prop when the checkbox is described by external elements.
     </>,
     <>
       Use <code>indeterminate</code> prop for mixed selection states (e.g., when some but not all sub-items are
@@ -76,6 +70,17 @@ import { Checkbox } from "@vibe/core";
     </>,
     <>
       Use <code>autoFocus</code> prop when the checkbox should receive initial focus for keyboard navigation.
+    </>,
+    <>
+      A text <code>label</code> is also used as the accessible name. When <code>label</code> is <code>false</code>,
+      provide <code>aria-label</code> or <code>aria-labelledby</code>.
+    </>,
+    <>
+      Keyboard users move to the checkbox with <code>Tab</code> and toggle it with <code>Space</code>. A focus ring
+      shows on keyboard focus.
+    </>,
+    <>
+      Give a set of related checkboxes a group name, for example with <code>fieldset</code> and <code>legend</code>.
     </>
   ]}
 />
@@ -86,9 +91,62 @@ import { Checkbox } from "@vibe/core";
 
 ### States
 
-Has 4 states: regular, hover, selected, and disabled.
-
 <Canvas of={CheckboxStories.States} />
+
+### Indeterminate
+
+Use the indeterminate state for a parent option when only some of its child options are selected.
+
+<Canvas of={CheckboxStories.Indeterminate} />
+
+### Hidden label
+
+Set `label={false}` to show only the box. The checkbox then needs an `aria-label` or `aria-labelledby`.
+
+<Canvas of={CheckboxStories.HiddenLabel} />
+
+## Behaviour
+
+- Clicking the box or the label toggles the checkbox.
+- Use `defaultChecked` to let the checkbox manage its own state, or `checked` with `onChange` to control it.
+- `indeterminate` is separate from `checked`. Update it together with `checked` in `onChange`.
+- A disabled checkbox can't be focused or changed.
+- The focus ring appears only for keyboard focus, not after a mouse click.
+- In forms, set `name` and `value`. `value` defaults to an empty string, not the browser's usual `"on"`.
+- With `separateLabel`, the input and label are linked by `id` instead of nesting. Always pass `id` with it.
+
+## Design specifications
+
+The box is 16×16px with a 2px corner radius and a 1px border. The label uses the `text2` text style (14px), `--space-8` (8px) from the box.
+
+<TokenTable
+  theadData={["State", "Box fill", "Box border", "Check or dash"]}
+  tbodyData={[
+    { id: "unselected", items: ["Unselected", "--secondary-background-color", "--ui-border-color", "None"] },
+    { id: "hover", items: ["Unselected, hover", "--secondary-background-color", "--secondary-text-color", "None"] },
+    { id: "selected", items: ["Selected or indeterminate", "--accent-color", "Transparent", "--text-color-on-accent"] },
+    {
+      id: "selected-hover",
+      items: ["Selected or indeterminate, hover", "--accent-hover-color", "Transparent", "--text-color-on-accent"]
+    },
+    {
+      id: "disabled",
+      items: [
+        "Disabled",
+        "--disabled-background-color",
+        "--disabled-border-color",
+        "--disabled-text-color, if selected"
+      ]
+    }
+  ]}
+/>
+
+A disabled label uses `--disabled-text-color`.
+
+## Content guidelines
+
+- Use the `label` to describe the purpose of the option.
+- Keep a positive tone of voice. For example: “Turn on notifications” instead of “Turn off notifications”.
 
 ## Do’s and Don’ts
 
@@ -128,7 +186,7 @@ Has 4 states: regular, hover, selected, and disabled.
             <Checkbox label="Option" checked />
           </div>
         ),
-        description: "Use the checkbox label’s prop to describe the option purpse."
+        description: "Use the checkbox label’s prop to describe the option purpose."
       },
       negative: {
         component: [
@@ -137,7 +195,7 @@ Has 4 states: regular, hover, selected, and disabled.
           </div>,
           <div className="monday-storybook-checkbox_border">Option</div>
         ],
-        description: "Don’t use a separte div which is not related to the Checkbox component."
+        description: "Don’t use a separate div which is not related to the Checkbox component."
       }
     },
     {
@@ -193,6 +251,12 @@ Has 4 states: regular, hover, selected, and disabled.
 />
 
 ## Use cases and examples
+
+### Group of options
+
+Stack related checkboxes vertically with 16px between them.
+
+<Canvas of={CheckboxStories.Group} />
 
 ### Single checkbox
 

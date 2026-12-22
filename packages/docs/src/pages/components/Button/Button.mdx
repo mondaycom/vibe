@@ -1,5 +1,6 @@
 import { Button } from "@vibe/core";
 import { Meta } from "@storybook/blocks";
+import { TokenTable } from "vibe-storybook-components";
 import { TipIconButton } from "./Button.stories.helpers";
 import * as ButtonStories from "./Button.stories";
 
@@ -37,6 +38,14 @@ import { Button } from "@vibe/core";
 
 <TipIconButton />
 
+## Behaviour
+
+- While `loading` is true, a loader replaces the content, `aria-busy` is set and clicks are ignored.
+- While `success` is true, the button turns the positive color, shows `successIcon` and `successText`, and ignores clicks. It stays in this state until you set `success` back to false.
+- A disabled button is marked with `aria-disabled`, ignores clicks and pointer events, and is removed from the tab order unless you set `tabIndex`.
+- The button loses focus after a mouse click. Set `blurOnMouseUp={false}` to keep it focused.
+- `type` defaults to `"button"`. Set `type="submit"` to submit a form.
+
 ## Accessibility
 
 <UsageGuidelines
@@ -45,24 +54,24 @@ import { Button } from "@vibe/core";
       Using an <code>id</code> is recommended for all instances to ensure proper label association.
     </>,
     <>
-      Always provide descriptive text content for buttons, or use <code>ariaLabel</code> prop when buttons contain only
+      Always provide descriptive text content for buttons, or use <code>aria-label</code> prop when buttons contain only
       icons.
     </>,
     <>
-      Use <code>ariaLabel</code> prop when you need to provide a custom accessible name that differs from the visible
+      Use <code>aria-label</code> prop when you need to provide a custom accessible name that differs from the visible
       button text or for icon-only buttons.
     </>,
     <>
-      Use <code>ariaLabeledBy</code> prop when an external element provides the accessible name for the button.
+      Use <code>aria-labelledby</code> prop when an external element provides the accessible name for the button.
     </>,
     <>
-      Use <code>ariaHasPopup</code> prop when the button triggers a popup menu or dialog.
+      Use <code>aria-haspopup</code> prop when the button triggers a popup menu or dialog.
     </>,
     <>
-      Use <code>ariaExpanded</code> prop to indicate when a popup triggered by the button is open or closed.
+      Use <code>aria-expanded</code> prop to indicate when a popup triggered by the button is open or closed.
     </>,
     <>
-      Use <code>ariaControls</code> prop to link the button to the element it controls.
+      Use <code>aria-controls</code> prop to link the button to the element it controls.
     </>,
     <>
       Use <code>aria-describedby</code> prop when additional descriptive text is needed for the button.
@@ -103,6 +112,27 @@ Set disable button for something that isn’t usable. Use a tooltip on hover in 
 
 <Canvas of={ButtonStories.Icons} />
 
+### Brand color
+
+Brand is set with `color="brand"`. The Figma library lists it under Kind instead.
+
+<Canvas of={ButtonStories.BrandColor} />
+
+## Design specifications
+
+<TokenTable
+  theadData={["Size", "Height", "Horizontal padding", "Text style"]}
+  tbodyData={[
+    { id: "xxs", items: ["xxs", "16px", "--space-4 (4px)", "text2, 16px line height"] },
+    { id: "xs", items: ["xs", "24px", "--space-8 (8px)", "text2, 21px line height"] },
+    { id: "small", items: ["small", "32px", "--space-8 (8px)", "text2"] },
+    { id: "medium", items: ["medium (default)", "40px", "--space-16 (16px)", "text1"] },
+    { id: "large", items: ["large", "48px", "--space-24 (24px)", "text1"] }
+  ]}
+/>
+
+The gap between an icon and the label is `--space-8` (8px). The corner radius is `--border-radius-small` (4px, or 6px in the rebrand theme).
+
 ## Do’s and Don’ts
 
 <ComponentRules
@@ -134,7 +164,7 @@ Set disable button for something that isn’t usable. Use a tooltip on hover in 
       },
       negative: {
         component: [<Button>Get started</Button>, <Button kind="secondary">Cancel</Button>],
-        description: "Use primary button next to secondary."
+        description: "Don’t use primary button next to secondary."
       }
     },
     {
@@ -144,7 +174,7 @@ Set disable button for something that isn’t usable. Use a tooltip on hover in 
       },
       negative: {
         component: [<Button kind="tertiary">Yes</Button>, <Button>No</Button>],
-        description: "Use vague and generic labels that make the user read the dialog before taking action."
+        description: "Don’t use vague and generic labels that make the user read the dialog before taking action."
       }
     }
   ]}

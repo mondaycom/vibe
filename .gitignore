@@ -19,3 +19,5 @@ scripts/bundle-check/reports
 scripts/performance/reports/*.json
 scripts/performance/reports/*.md
 .size-limit.js
+# Orbit local configuration (private Figma identifiers)
+.claude/orbit.local.json

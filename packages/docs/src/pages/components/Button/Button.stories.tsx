@@ -68,6 +68,12 @@ export const Sizes: Story = {
       <Button id="sizes-small" aria-label="Small button" size="small">
         Small
       </Button>
+      <Button id="sizes-xs" size="xs">
+        XS
+      </Button>
+      <Button id="sizes-xxs" size="xxs">
+        XXS
+      </Button>
     </>
   )
 };
@@ -113,6 +119,23 @@ export const PositiveAndNegative: Story = {
     </>
   ),
   name: "Positive and Negative"
+};
+
+export const BrandColor: Story = {
+  render: () => (
+    <>
+      <Button id="color-brand-primary" color="brand">
+        Primary
+      </Button>
+      <Button id="color-brand-secondary" color="brand" kind="secondary">
+        Secondary
+      </Button>
+      <Button id="color-brand-tertiary" color="brand" kind="tertiary">
+        Tertiary
+      </Button>
+    </>
+  ),
+  name: "Brand color"
 };
 
 export const Icons: Story = {

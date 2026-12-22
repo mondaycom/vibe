@@ -1,8 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { createComponentTemplate } from "vibe-storybook-components";
-import { Link, Checkbox } from "@vibe/core";
 import { createStoryMetaSettingsDecorator } from "../../../utils/createStoryMetaSettingsDecorator";
-import "./Checkbox.stories.scss";
+import { Checkbox, Flex, Link } from "@vibe/core";
 import { type Meta, type StoryObj } from "@storybook/react";
 
 type Story = StoryObj<typeof Checkbox>;
@@ -11,22 +10,21 @@ const metaSettings = createStoryMetaSettingsDecorator({
   component: Checkbox,
   actionPropsArray: ["onChange"]
 });
-const checkboxTemplate = createComponentTemplate(Checkbox);
 
 export default {
   title: "Components/Checkbox",
   component: Checkbox,
-  decorators: metaSettings.decorators,
-  argTypes: metaSettings.argTypes
+  argTypes: metaSettings.argTypes,
+  decorators: metaSettings.decorators
 } satisfies Meta<typeof Checkbox>;
+
+const checkboxTemplate = createComponentTemplate(Checkbox);
 
 export const Overview: Story = {
   render: checkboxTemplate.bind({}),
   args: {
-    label: "Option",
-    defaultChecked: true,
-    id: "checkbox-1",
-    "aria-label": "Checkbox option"
+    id: "overview-checkbox",
+    label: "Option"
   },
   parameters: {
     docs: {
@@ -39,20 +37,59 @@ export const Overview: Story = {
 
 export const States: Story = {
   render: () => (
-    <>
-      <Checkbox label="Regular" id="checkbox-2" aria-label="Regular checkbox" />
-      <Checkbox label="Selected" checked id="checkbox-3" aria-label="Selected checkbox" />
-      <Checkbox label="Indeterminate" indeterminate id="checkbox-4" aria-label="Indeterminate checkbox" />
-      <Checkbox label="Disabled" disabled id="checkbox-5" aria-label="Disabled checkbox" />
-      <Checkbox label="Disabled checked" disabled checked id="checkbox-6" aria-label="Disabled checked checkbox" />
-      <Checkbox
-        label="Disabled indeterminate"
-        disabled
-        indeterminate
-        id="checkbox-7"
-        aria-label="Disabled indeterminate checkbox"
-      />
-    </>
+    <Flex direction="column" align="start" gap="medium">
+      <Checkbox label="Unselected" />
+      <Checkbox label="Selected" defaultChecked />
+      <Checkbox label="Indeterminate" indeterminate />
+      <Checkbox label="Disabled" disabled />
+      <Checkbox label="Disabled selected" disabled defaultChecked />
+      <Checkbox label="Disabled indeterminate" disabled indeterminate />
+    </Flex>
+  )
+};
+
+export const Indeterminate: Story = {
+  render: () => {
+    const [selected, setSelected] = useState([true, false]);
+    const all = selected.every(Boolean);
+    const some = selected.some(Boolean);
+
+    return (
+      <Flex direction="column" align="start" gap="medium">
+        <Checkbox
+          label="All notifications"
+          checked={all}
+          indeterminate={some && !all}
+          onChange={() => setSelected(selected.map(() => !all))}
+        />
+        {["Email", "Mobile"].map((label, index) => (
+          <Checkbox
+            key={label}
+            label={label}
+            checked={selected[index]}
+            onChange={() => setSelected(selected.map((value, i) => (i === index ? !value : value)))}
+          />
+        ))}
+      </Flex>
+    );
+  }
+};
+
+export const HiddenLabel: Story = {
+  render: () => <Checkbox label={false} aria-label="Select row" />,
+  name: "Hidden label"
+};
+
+export const Group: Story = {
+  render: () => (
+    <fieldset style={{ border: "none", margin: 0, padding: 0 }}>
+      <legend style={{ marginBottom: "var(--space-8)" }}>Notify me by</legend>
+      <Flex direction="column" align="start" gap="medium">
+        <Checkbox name="notify" value="email" label="Email" defaultChecked />
+        <Checkbox name="notify" value="mobile" label="Mobile" />
+        <Checkbox name="notify" value="desktop" label="Desktop" />
+      </Flex>
+    </fieldset>
   )
 };
 
@@ -61,7 +98,7 @@ export const SingleCheckbox: Story = {
     <Checkbox
       id="single-checkbox"
       aria-label="Agree to terms and privacy policy"
-      checked
+      defaultChecked
       label={
         <>
           I agree to the <Link href={"#"} text="Terms of Service" inlineText></Link> and{" "}
