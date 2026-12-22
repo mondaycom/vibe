@@ -1,20 +1,10 @@
 .tableHeader {
-  display: grid;
-  grid-template-columns: var(--table-grid-template-columns);
   position: sticky;
   top: 0;
   z-index: 2;
   background-color: var(--primary-background-color);
   min-width: 100%;
   width: fit-content;
-
-  > [role="columnheader"] {
-    background-color: inherit;
-  }
-
-  &.hasHeaderRow {
-    display: block;
-  }
 
   .headerRow {
     display: grid;
