@@ -85,4 +85,48 @@ describe("Refable", () => {
 
     expect(container.innerHTML).toBe('<span data-testid="ref-component"><div>test</div></span>');
   });
+
+  it("should forward aria-describedby to a native element child", () => {
+    const { getByTestId } = render(
+      <Refable data-testid="ref-component" aria-describedby="description">
+        <span>test</span>
+      </Refable>
+    );
+
+    expect(getByTestId("ref-component").getAttribute("aria-describedby")).toBe("description");
+  });
+
+  it("should merge aria-describedby with a value already set on a native element child", () => {
+    const { getByTestId } = render(
+      <Refable data-testid="ref-component" aria-describedby="description">
+        <span aria-describedby="existing">test</span>
+      </Refable>
+    );
+
+    expect(getByTestId("ref-component").getAttribute("aria-describedby")).toBe("existing description");
+  });
+
+  it("should forward aria-describedby to a function component child rather than its wrapper", () => {
+    const InlineComponent = (props: React.ComponentProps<"div">) => <div {...props}>test</div>;
+
+    const { container } = render(
+      <Refable data-testid="ref-component" aria-describedby="description">
+        <InlineComponent />
+      </Refable>
+    );
+
+    expect(container.innerHTML).toBe(
+      '<span data-testid="ref-component"><div aria-describedby="description">test</div></span>'
+    );
+  });
+
+  it("should not add aria-describedby when none is passed", () => {
+    const { getByTestId } = render(
+      <Refable data-testid="ref-component">
+        <span>test</span>
+      </Refable>
+    );
+
+    expect(getByTestId("ref-component").hasAttribute("aria-describedby")).toBe(false);
+  });
 });

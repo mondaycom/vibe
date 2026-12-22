@@ -57,6 +57,10 @@ export interface ClickableProps extends VibeComponentProps {
    */
   "aria-expanded"?: boolean;
   /**
+   * The id of the element that describes this element.
+   */
+  "aria-describedby"?: string;
+  /**
    * The tab order of the element.
    */
   tabIndex?: number;
@@ -87,6 +91,7 @@ const Clickable = forwardRef(
       "aria-hidden": ariaHidden,
       "aria-haspopup": ariaHasPopup,
       "aria-expanded": ariaExpanded,
+      "aria-describedby": ariaDescribedBy,
       tabIndex = 0,
       disabled = false,
       style,
@@ -108,7 +113,8 @@ const Clickable = forwardRef(
         "aria-label": ariaLabel,
         "aria-hidden": ariaHidden,
         "aria-haspopup": ariaHasPopup,
-        "aria-expanded": ariaExpanded
+        "aria-expanded": ariaExpanded,
+        "aria-describedby": ariaDescribedBy
       },
       ref
     );
