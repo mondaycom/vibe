@@ -3,6 +3,58 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.4.0](https://github.com/mondaycom/vibe/compare/@vibe/style@4.3.1...@vibe/style@4.4.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **Button:** on-primary hover keeps label contrast ([#3546](https://github.com/mondaycom/vibe/issues/3546)) ([2650733](https://github.com/mondaycom/vibe/commit/265073337255c4047a540e801dbf50311c47ae2b))
+* **Checkbox:** rebrand disabled checkbox uses a soft border ([#3625](https://github.com/mondaycom/vibe/issues/3625)) ([875ef48](https://github.com/mondaycom/vibe/commit/875ef486fcdf0ee06beb8b02d40919c6ccfa641a))
+* **style:** rebrand dividers use the layout border ([#3624](https://github.com/mondaycom/vibe/issues/3624)) ([7a18038](https://github.com/mondaycom/vibe/commit/7a180385ef9f59470bbdaeda9a4e0fb319c4f2ba))
+* **style:** stronger brand-selected tint in rebrand dark themes, set on-secondary borders ([#3621](https://github.com/mondaycom/vibe/issues/3621)) ([45448ff](https://github.com/mondaycom/vibe/commit/45448ff8c83f57064395888fd12c82d87d4b9f46))
+
+
+### Features
+
+* **style:** add new motion tokens and deprecate old ones ([#3613](https://github.com/mondaycom/vibe/issues/3613)) ([e1ad1bf](https://github.com/mondaycom/vibe/commit/e1ad1bf3a79b2fa33260acd3a986e7dffadec426))
+
+
+
+
+
+## [4.3.1](https://github.com/mondaycom/vibe/compare/@vibe/style@4.3.0...@vibe/style@4.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **shared:** trivial changes to trigger a release of all packages ([#3619](https://github.com/mondaycom/vibe/issues/3619)) ([e1ee1dc](https://github.com/mondaycom/vibe/commit/e1ee1dcb680b31e85cc831d725cf2c70030794ec))
+
+
+
+
+
+# [4.3.0](https://github.com/mondaycom/vibe/compare/@vibe/style@4.2.1...@vibe/style@4.3.0) (2026-12-08)
+
+
+### Features
+
+* **style:** apply rebrand tokens to themed sections ([#3618](https://github.com/mondaycom/vibe/issues/3618)) ([740f35a](https://github.com/mondaycom/vibe/commit/740f35a9737da732bbc307e49d8d40f7828e6fd9))
+
+
+
+
+
+## [4.2.1](https://github.com/mondaycom/vibe/compare/@vibe/style@4.2.0...@vibe/style@4.2.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **style:** add warm backdrop-color override to rebrand themes ([#3564](https://github.com/mondaycom/vibe/issues/3564)) ([d9232e1](https://github.com/mondaycom/vibe/commit/d9232e18515609f4266f1261d812830b765d900f))
+
+
+
+
+
 # [4.2.0](https://github.com/mondaycom/vibe/compare/@vibe/style@4.1.0...@vibe/style@4.2.0) (2026-11-23)
 
 

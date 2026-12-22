@@ -56,10 +56,15 @@ const FieldLabel: FC<FieldLabelProps> = forwardRef(
 
     return (
       <section className={cx(styles.labelComponentWrapper, className)}>
-        <Icon icon={icon} className={cx(styles.labelComponentIcon, iconClassName)} id={labelFor} type="font" />
+        <Icon
+          icon={icon}
+          className={cx(styles.labelComponentIcon, iconClassName)}
+          id={labelFor || undefined}
+          type="font"
+        />
         <label
-          id={id}
-          htmlFor={labelFor || htmlFor}
+          id={id || undefined}
+          htmlFor={labelFor || htmlFor || undefined}
           ref={ref}
           className={cx(styles.labelComponentText, labelClassName)}
         >

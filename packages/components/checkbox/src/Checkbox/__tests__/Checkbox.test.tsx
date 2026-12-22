@@ -215,41 +215,52 @@ describe("Checkbox tests", () => {
     });
   });
 
-  describe("keyboard navigation (Safari compatibility)", () => {
+  describe("keyboard navigation", () => {
     afterEach(() => {
       cleanup();
     });
 
-    it("should have tabIndex 0 on the wrapper label by default so Safari includes it in Tab order", () => {
-      const { getByTestId } = render(<Checkbox label="Option" data-testid="cb" />);
-      const wrapper = getByTestId("cb");
-      expect(wrapper.tabIndex).toBe(0);
-    });
+    describe.each([false, true])("separateLabel=%s", separateLabel => {
+      const renderCheckbox = (props: Partial<React.ComponentProps<typeof Checkbox>> = {}) =>
+        render(<Checkbox id="cb-kb" label="Option" separateLabel={separateLabel} {...props} />);
 
-    it("should have tabIndex -1 on the hidden input so it is not a duplicate Tab stop", () => {
-      const { getByLabelText } = render(<Checkbox label="Option" />);
-      const input = getByLabelText<HTMLInputElement>("Option");
-      expect(input.tabIndex).toBe(-1);
-    });
+      it("should make the native input the only Tab stop with an explicit tabIndex for Safari", () => {
+        const { getByLabelText, container } = renderCheckbox();
+        expect(getByLabelText<HTMLInputElement>("Option")).toHaveAttribute("tabindex", "0");
+        expect(container.querySelectorAll("[tabindex]")).toHaveLength(1);
+      });
 
-    it("should respect a custom tabIndex on the wrapper", () => {
-      const { getByTestId } = render(<Checkbox label="Option" tabIndex={3} data-testid="cb" />);
-      const wrapper = getByTestId("cb");
-      expect(wrapper.tabIndex).toBe(3);
-    });
+      it("should apply a custom tabIndex to the input", () => {
+        const { getByLabelText } = renderCheckbox({ tabIndex: 3 });
+        expect(getByLabelText<HTMLInputElement>("Option").tabIndex).toBe(3);
+      });
 
-    it("should have no tabIndex when disabled so it is excluded from Tab order", () => {
-      const { getByTestId } = render(<Checkbox label="Option" disabled data-testid="cb" />);
-      const wrapper = getByTestId("cb");
-      expect(wrapper.getAttribute("tabindex")).toBeNull();
-    });
+      it("should have no tabIndex anywhere when disabled", () => {
+        const { container } = renderCheckbox({ disabled: true });
+        expect(container.querySelectorAll("[tabindex]")).toHaveLength(0);
+      });
 
-    it("should toggle the checkbox when Space is pressed on the wrapper", () => {
-      const onChange = vi.fn();
-      const { getByTestId } = render(<Checkbox label="Option" onChange={onChange} data-testid="cb" />);
-      const wrapper = getByTestId("cb");
-      fireEvent.keyDown(wrapper, { key: " " });
-      expect(onChange).toHaveBeenCalledTimes(1);
+      it("should expose the checkbox role and accessible name on the focused element", () => {
+        const { getByRole } = renderCheckbox();
+        const input = getByRole("checkbox", { name: "Option" });
+        input.focus();
+        expect(input).toHaveFocus();
+      });
+
+      it("should not toggle via script when Space is pressed on a label", () => {
+        const onChange = vi.fn();
+        const { container } = renderCheckbox({ onChange });
+        container.querySelectorAll("label").forEach(label => fireEvent.keyDown(label, { key: " " }));
+        expect(onChange).not.toHaveBeenCalled();
+      });
+
+      it("should still toggle on label click", () => {
+        const onChange = vi.fn();
+        const { getByText, getByLabelText } = renderCheckbox({ onChange });
+        fireEvent.click(getByText("Option"));
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(getByLabelText<HTMLInputElement>("Option").checked).toBe(true);
+      });
     });
   });
 

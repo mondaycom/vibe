@@ -18,6 +18,12 @@ interface DatePickerBaseProps extends VibeComponentProps {
   dropdownsClassName?: string;
   intent?: Intent;
   dialogContainerSelector?: string;
+  /**
+   * If true, each day cell is named with its full localized date, including the weekday and year
+   * (for example "Tuesday, March 17th, 1992"), instead of the bare day number.
+   * Off by default because queries that find a day by its number (`getByRole("gridcell", { name: "17" })`) would stop matching.
+   */
+  hasFullDateDayLabels?: boolean;
 }
 
 interface DatePickerSingleProps extends DatePickerBaseProps {
