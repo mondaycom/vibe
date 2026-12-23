@@ -72,3 +72,29 @@ export const Overview = {
   render: virtualizedListTemplate.bind({}),
   name: "Overview"
 };
+
+export const SemanticList = {
+  render: () => {
+    const itemRenderer = (item: VirtualizedListItem, index: number, style: React.CSSProperties) => (
+      <div key={index} style={style} role="listitem">
+        <Flex align="center" style={{ height: item.height }}>
+          {item.value as React.ReactNode}
+        </Flex>
+      </div>
+    );
+
+    return (
+      <div style={{ width: 200, height: 300 }}>
+        <VirtualizedList
+          items={generateItems(30, 1000, "vertical")}
+          itemRenderer={itemRenderer}
+          getItemSize={item => item.height}
+          role="list"
+          aria-label="Items"
+          roleTarget="itemsContainer"
+        />
+      </div>
+    );
+  },
+  name: "Semantic list"
+};
