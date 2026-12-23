@@ -33,6 +33,11 @@ import { MenuItem } from "@vibe/core";
       for clear navigation hierarchy.
     </>,
     <>
+      A menu item with a submenu is announced as opening a menu (<code>aria-haspopup="true"</code>) by default. When the
+      item opens something else, such as a dialog, set the <code>aria-haspopup</code> prop to the matching popup type
+      (for example <code>"dialog"</code>) instead of passing a non-Menu child.
+    </>,
+    <>
       Use the <code>disabled</code> prop appropriately with a <code>disableReason</code> to provide context for why a
       menu item cannot be selected.
     </>
@@ -56,6 +61,12 @@ import { MenuItem } from "@vibe/core";
 ### SubMenu
 
 <Canvas of={MenuItemStories.SubMenu} />
+
+### Opens a dialog
+
+When a menu item opens a dialog rather than a submenu, set `aria-haspopup="dialog"` so assistive technologies announce the correct popup type.
+
+<Canvas of={MenuItemStories.OpensDialog} />
 
 ### Overflow
 

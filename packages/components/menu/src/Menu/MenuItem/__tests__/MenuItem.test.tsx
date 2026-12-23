@@ -147,4 +147,70 @@ describe("<MenuItem />", () => {
       await waitFor(() => expect(onClick.mock.calls.length).toEqual(1));
     });
   });
+
+  describe("aria-haspopup", () => {
+    it("should not set aria-haspopup or aria-expanded without a submenu", () => {
+      const { getByRole } = render(<MenuItem title={title} />);
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).not.toHaveAttribute("aria-haspopup");
+      expect(menuItem).not.toHaveAttribute("aria-expanded");
+    });
+
+    it("should default to aria-haspopup='true' with aria-expanded for a Menu submenu", () => {
+      const { getByRole } = render(
+        <MenuItem title={title}>
+          <Menu>
+            <MenuItem title="Sub Item" />
+          </Menu>
+        </MenuItem>
+      );
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).toHaveAttribute("aria-haspopup", "true");
+      expect(menuItem).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("should use the provided aria-haspopup value over the submenu default", () => {
+      const { getByRole } = render(
+        <MenuItem title={title} aria-haspopup="dialog">
+          <Menu>
+            <MenuItem title="Sub Item" />
+          </Menu>
+        </MenuItem>
+      );
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).toHaveAttribute("aria-haspopup", "dialog");
+      expect(menuItem).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("should set the provided aria-haspopup value on an item without a submenu", () => {
+      const { getByRole } = render(<MenuItem title={title} aria-haspopup="dialog" />);
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).toHaveAttribute("aria-haspopup", "dialog");
+      expect(menuItem).not.toHaveAttribute("aria-expanded");
+    });
+
+    it("should allow suppressing aria-haspopup with false", () => {
+      const { getByRole } = render(
+        <MenuItem title={title} aria-haspopup={false}>
+          <Menu>
+            <MenuItem title="Sub Item" />
+          </Menu>
+        </MenuItem>
+      );
+      expect(getByRole("menuitem")).toHaveAttribute("aria-haspopup", "false");
+    });
+
+    it("should not advertise a popup when the child is not a Menu and will not render", () => {
+      const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const { getByRole } = render(
+        <MenuItem title={title}>
+          <div>Not a menu</div>
+        </MenuItem>
+      );
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).not.toHaveAttribute("aria-haspopup");
+      expect(menuItem).not.toHaveAttribute("aria-expanded");
+      consoleErrorSpy.mockRestore();
+    });
+  });
 });
