@@ -41,7 +41,6 @@ exports[`MenuButton > renders correctly with Bolt Icon 1`] = `
   aria-disabled={false}
   aria-expanded={false}
   aria-haspopup="true"
-  aria-label={false}
   className="wrapper sizeSmall text"
   data-testid="menu-button"
   data-vibe="MenuButton"
@@ -105,7 +104,6 @@ exports[`MenuButton > renders correctly with a default Menu icon at the end 1`] 
   aria-disabled={false}
   aria-expanded={false}
   aria-haspopup="true"
-  aria-label={false}
   className="wrapper sizeSmall text"
   data-testid="menu-button"
   data-vibe="MenuButton"

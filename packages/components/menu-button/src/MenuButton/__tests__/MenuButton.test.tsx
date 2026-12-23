@@ -140,6 +140,38 @@ describe("MenuButton", () => {
     });
   });
 
+  describe("Accessibility", () => {
+    const renderTrigger = (props: Partial<React.ComponentProps<typeof MenuButton>> = {}) =>
+      render(
+        <MenuButton data-testid="trigger" {...props}>
+          <div>Menu</div>
+        </MenuButton>
+      ).getByTestId("trigger");
+
+    it("should omit aria-label when text is provided, so the visible text is the accessible name", () => {
+      const trigger = renderTrigger({ text: "Filter" });
+      expect(trigger.hasAttribute("aria-label")).toBe(false);
+      expect(trigger.textContent).toContain("Filter");
+    });
+
+    it("should keep an explicitly provided aria-label when text is also provided", () => {
+      const trigger = renderTrigger({ text: "Filter", "aria-label": "Filter options" });
+      expect(trigger.getAttribute("aria-label")).toBe("Filter options");
+    });
+
+    it("should fall back to the default aria-label when there is no text", () => {
+      expect(renderTrigger().getAttribute("aria-label")).toBe("Menu");
+    });
+
+    it("should render the aria-haspopup token verbatim rather than coercing it to a boolean", () => {
+      expect(renderTrigger({ "aria-haspopup": "dialog" }).getAttribute("aria-haspopup")).toBe("dialog");
+    });
+
+    it("should default aria-haspopup to true", () => {
+      expect(renderTrigger().getAttribute("aria-haspopup")).toBe("true");
+    });
+  });
+
   describe("Item Click", () => {
     it.each`
       closeMenuOnItemClick | expected

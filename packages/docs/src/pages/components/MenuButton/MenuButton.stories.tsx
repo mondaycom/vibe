@@ -159,6 +159,22 @@ export const WithTextAndIconAtTheEnd: Story = {
   name: "With Text and Icon at the end"
 };
 
+export const WithDialogPopup: Story = {
+  render: () => (
+    <MenuButton text="Filter" component={DropdownChevronDown} componentPosition="end" aria-haspopup="dialog">
+      <div>Filter panel content</div>
+    </MenuButton>
+  ),
+  parameters: {
+    docs: {
+      liveEdit: {
+        scope: { DropdownChevronDown }
+      }
+    }
+  },
+  name: "With a dialog popup"
+};
+
 export const Disabled: Story = {
   render: () => (
     <MenuButton disabled tooltipContent="This action is not available now">
