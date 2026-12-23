@@ -58,6 +58,18 @@ export const Types = {
   )
 };
 
+export const SingleFocusTarget = {
+  render: () => (
+    <EditableHeading
+      id="single-focus-target"
+      aria-label="Widget title"
+      focusTarget="root"
+      type="h2"
+      value="Widget title"
+    />
+  )
+};
+
 export const WithPlaceholder = {
   render: () => (
     <EditableHeading
