@@ -1,9 +1,16 @@
 import type React from "react";
 import { useCallback } from "react";
-import { useKeyEvent, keyCodes } from "@vibe/shared";
+import { useKeyEvent, keyCodes, SELECTION_KEYS } from "@vibe/shared";
 import { type CloseMenuOption } from "../../Menu/MenuConstants";
 
-const KEYS = [keyCodes.ENTER, keyCodes.RIGHT_ARROW];
+const KEYS = [...SELECTION_KEYS, keyCodes.RIGHT_ARROW];
+// Space is omitted while listening on the document: there the menu is not the focus owner
+// (an input drives it), so claiming Space would swallow characters the user is typing.
+const DOCUMENT_KEYS = [keyCodes.ENTER, keyCodes.RIGHT_ARROW];
+
+const isEditableTarget = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || target.tagName === "INPUT" || target.tagName === "TEXTAREA");
 
 export default function useMenuItemKeyboardEvents({
   onClick,
@@ -47,6 +54,13 @@ export default function useMenuItemKeyboardEvents({
       }
 
       const isKeyEvent = event instanceof KeyboardEvent;
+
+      if (isKeyEvent && (event as React.KeyboardEvent).key === keyCodes.SPACE) {
+        // A space typed into a field inside the menu is text, not an activation.
+        if (isEditableTarget(event.target)) return;
+        // Not in clickCallback: the submenu branches below return before it, and Space must never scroll.
+        event.preventDefault();
+      }
 
       if (isActive && hasChildren) {
         setActiveItemIndex(index);
@@ -113,7 +127,7 @@ export default function useMenuItemKeyboardEvents({
   const onKeyboardClick = useCallback((event: React.KeyboardEvent) => onClickCallback(event), [onClickCallback]);
 
   useKeyEvent({
-    keys: KEYS,
+    keys: useDocumentEventListeners ? DOCUMENT_KEYS : KEYS,
     callback: onKeyboardClick,
     ref: useDocumentEventListeners ? undefined : menuRef
   });
