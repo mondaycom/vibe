@@ -5,7 +5,7 @@ import { Icon } from "@vibe/icon";
 import { Loader } from "@vibe/loader";
 import { Text } from "@vibe/typography";
 import FieldLabel from "../FieldLabel/FieldLabel";
-import { FEEDBACK_CLASSES, SIZE_MAPPER, TextFieldAriaLabel } from "./TextFieldConstants";
+import { FEEDBACK_CLASSES, SIZE_MAPPER } from "./TextFieldConstants";
 import { type TextFieldType, type TextFieldSize } from "./TextField.types";
 import {
   useMergeRef,
@@ -349,9 +349,10 @@ const TextField = forwardRef(
       (onIconClick !== NOOP || iconLabel || iconTooltipContent) && inputValue && iconName.length && isPrimary;
     const shouldFocusOnSecondaryIcon = (secondaryIconName || secondaryTooltipContent) && isSecondary && !!inputValue;
     const id = idProp ?? "input";
-    const allowExceedingMaxLengthTextId = allowExceedingMaxLength ? `${id}-allow-exceeding-max-length-text` : undefined;
+    const characterCount = (inputValue && inputValue.length) || 0;
+    const charCountTextId = showCharCount && typeof maxLength === "number" ? `${id}-char-count-text` : undefined;
     const validationTextId = hasValidationText ? `${id}-validation-text` : undefined;
-    const describedBy = [validationTextId, allowExceedingMaxLengthTextId].filter(Boolean).join(" ") || undefined;
+    const describedBy = [validationTextId, charCountTextId].filter(Boolean).join(" ") || undefined;
     const placeholderAriaLabel = title && idProp ? undefined : placeholder;
     const ariaLabel = inputAriaLabel || placeholderAriaLabel || undefined;
 
@@ -486,10 +487,17 @@ const TextField = forwardRef(
                 </span>
               )}
               {showCharCount && (
-                <span className={cx(styles.counter)} aria-label={TextFieldAriaLabel.CHAR}>
-                  {(inputValue && inputValue.length) || 0}
-                  {typeof maxLength === "number" && `/${maxLength}`}
-                  <HiddenText id={allowExceedingMaxLengthTextId} text={`Maximum of ${maxLength} characters`} />
+                <span className={cx(styles.counter)}>
+                  {charCountTextId ? (
+                    <>
+                      <span aria-hidden="true">
+                        {characterCount}/{maxLength}
+                      </span>
+                      <HiddenText id={charCountTextId} text={`${characterCount} out of ${maxLength}`} />
+                    </>
+                  ) : (
+                    characterCount
+                  )}
                 </span>
               )}
             </Text>
