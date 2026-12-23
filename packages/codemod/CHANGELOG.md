@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.1.1](https://github.com/mondaycom/vibe/compare/@vibe/codemod@4.1.0...@vibe/codemod@4.1.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **shared:** trivial changes to trigger a release of all packages ([#3619](https://github.com/mondaycom/vibe/issues/3619)) ([e1ee1dc](https://github.com/mondaycom/vibe/commit/e1ee1dcb680b31e85cc831d725cf2c70030794ec))
+
+
+
+
+
 # [4.1.0](https://github.com/mondaycom/vibe/compare/@vibe/codemod@4.0.0...@vibe/codemod@4.1.0) (2026-09-24)
 
 

@@ -3,6 +3,62 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.1.11](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.10...@vibe/base-list@4.1.11) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/base-list
+
+
+
+
+
+## [4.1.10](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.9...@vibe/base-list@4.1.10) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/base-list
+
+
+
+
+
+## [4.1.9](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.8...@vibe/base-list@4.1.9) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/base-list
+
+
+
+
+
+## [4.1.8](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.7...@vibe/base-list@4.1.8) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/base-list
+
+
+
+
+
+## [4.1.7](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.6...@vibe/base-list@4.1.7) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/base-list
+
+
+
+
+
+## [4.1.6](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.5...@vibe/base-list@4.1.6) (2026-12-08)
+
+**Note:** Version bump only for package @vibe/base-list
+
+
+
+
+
+## [4.1.5](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.4...@vibe/base-list@4.1.5) (2026-12-07)
+
+**Note:** Version bump only for package @vibe/base-list
+
+
+
+
+
 ## [4.1.4](https://github.com/mondaycom/vibe/compare/@vibe/base-list@4.1.3...@vibe/base-list@4.1.4) (2026-11-23)
 
 **Note:** Version bump only for package @vibe/base-list
