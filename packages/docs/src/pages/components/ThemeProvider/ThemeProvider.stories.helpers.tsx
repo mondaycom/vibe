@@ -19,6 +19,7 @@ enum ThemeColor {
   accentColor = "accent-color",
   accentHoverColor = "accent-hover-color",
   accentSelectedColor = "accent-selected-color",
+  accentSelectedHoverColor = "accent-selected-hover-color",
   textColorOnAccent = "text-color-on-accent"
 }
 

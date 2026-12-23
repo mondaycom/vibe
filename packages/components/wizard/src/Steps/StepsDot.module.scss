@@ -1,7 +1,7 @@
 @import "~@vibe/style/dist/mixins";
 
 @mixin active-step-dot {
-  background: var(--accent-color);
+  background: var(--accent-color, var(--primary-color));
   transform: scale(1.3);
 }
 
