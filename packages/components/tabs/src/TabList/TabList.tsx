@@ -128,7 +128,8 @@ const TabList: FC<TabListProps> = forwardRef(
       getItemByIndex,
       onItemClicked: onTabClick,
       disabledIndexes,
-      circularNavigation: true
+      circularNavigation: true,
+      navigationStartIndex: activeTabState
     });
 
     // Focus management: when focusIndex changes during keyboard navigation, focus the focused tab
