@@ -6,6 +6,7 @@ import userEvent from "@testing-library/user-event";
 import List from "../List";
 import ListItem from "../../ListItem/ListItem";
 import ListTitle from "../../ListTitle/ListTitle";
+import ListGroup from "../../ListGroup/ListGroup";
 
 describe("List", () => {
   it("renders correctly without props", () => {
@@ -225,6 +226,32 @@ describe("List", () => {
         </List>
       );
       expect(getByRole("navigation")).not.toHaveAttribute("aria-activedescendant");
+    });
+
+    it("keeps link items inside a ListGroup on their own element and navigable across groups", () => {
+      const { getByTestId, getByRole } = render(
+        <List role="list" component="ul" aria-label="Boards">
+          <ListGroup title="Recent">
+            <ListItem data-testid="link-1" component="a" role="link" aria-label="Marketing board">
+              Marketing
+            </ListItem>
+          </ListGroup>
+          <ListGroup title="All boards">
+            <ListItem data-testid="link-2" component="a" role="link" aria-label="Design board">
+              Design
+            </ListItem>
+          </ListGroup>
+        </List>
+      );
+      const first = getByTestId("link-1");
+      const second = getByTestId("link-2");
+      expect(first.tagName).toBe("A");
+      expect(second.tagName).toBe("A");
+      expect(first).toHaveAttribute("tabindex", "0");
+      first.focus();
+      userEvent.keyboard("{arrowdown}");
+      expect(second).toHaveFocus();
+      expect(getByRole("list", { name: "Boards" })).not.toHaveAttribute("aria-activedescendant");
     });
   });
 
