@@ -36,8 +36,10 @@ import styles from "./VirtualizedList.module.scss";
 import {
   type VirtualizedListItem,
   type VirtualizedListLayout,
+  type VirtualizedListRoleTarget,
   type VirtualizedListScrollDirection
 } from "./VirtualizedList.types";
+import { ItemsContainerAriaContext, VirtualizedListItemsContainer } from "./VirtualizedListItemsContainer";
 
 export interface VirtualizedListProps extends VibeComponentProps {
   /**
@@ -115,6 +117,15 @@ export interface VirtualizedListProps extends VibeComponentProps {
    */
   "aria-label"?: string;
   /**
+   * Which element `role` and `aria-label` are applied to.
+   *
+   * `"wrapper"` (default) keeps them on the outermost element. `"itemsContainer"` moves them onto the
+   * element that is the direct parent of the rendered items, so container roles whose children must be
+   * direct descendants — `list`/`listitem`, `listbox`/`option` — form a valid relationship. Under
+   * `"wrapper"` the auto-sizer and scroll containers sit between the role and the items, which breaks it.
+   */
+  roleTarget?: VirtualizedListRoleTarget;
+  /**
    * Custom inline styles applied to the list.
    */
   style?: CSSProperties;
@@ -159,6 +170,7 @@ const VirtualizedList = forwardRef(
       scrollableClassName,
       role,
       "aria-label": ariaLabel,
+      roleTarget = "wrapper",
       style,
       "data-testid": dataTestId
     }: VirtualizedListProps,
@@ -374,37 +386,44 @@ const VirtualizedList = forwardRef(
       }
     }, [onLayoutDirectionScrollbarVisibilityChange, items, normalizedItems, listSizeByLayout, idGetter]);
 
+    const isRoleOnItemsContainer = roleTarget === "itemsContainer";
+
+    const itemsContainerAriaProps = useMemo(() => ({ role, "aria-label": ariaLabel }), [role, ariaLabel]);
+
     return (
       <div
         ref={mergedRef}
         className={cx(styles.virtualizedListWrapper, className)}
         id={id}
-        role={role}
-        aria-label={ariaLabel}
+        role={isRoleOnItemsContainer ? undefined : role}
+        aria-label={isRoleOnItemsContainer ? undefined : ariaLabel}
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.VIRTUALIZED_LIST, id)}
         style={style}
       >
-        <AutoSizer>
-          {({ height, width }: { height: number; width: number }) => {
-            updateListSize(width, height);
-            return (
-              <List
-                ref={mergedListRef as unknown as LegacyRef<VariableSizeList<unknown>>}
-                height={height}
-                width={width}
-                itemCount={items.length}
-                itemSize={calcItemSize}
-                onScroll={onScrollCB}
-                layout={layout}
-                overscanCount={overscanCount}
-                onItemsRendered={onItemsRenderedCB}
-                className={scrollableClassName}
-              >
-                {rowRenderer as React.ComponentType<ListChildComponentProps>}
-              </List>
-            );
-          }}
-        </AutoSizer>
+        <ItemsContainerAriaContext.Provider value={itemsContainerAriaProps}>
+          <AutoSizer>
+            {({ height, width }: { height: number; width: number }) => {
+              updateListSize(width, height);
+              return (
+                <List
+                  ref={mergedListRef as unknown as LegacyRef<VariableSizeList<unknown>>}
+                  height={height}
+                  width={width}
+                  itemCount={items.length}
+                  itemSize={calcItemSize}
+                  onScroll={onScrollCB}
+                  layout={layout}
+                  overscanCount={overscanCount}
+                  onItemsRendered={onItemsRenderedCB}
+                  className={scrollableClassName}
+                  innerElementType={isRoleOnItemsContainer ? VirtualizedListItemsContainer : undefined}
+                >
+                  {rowRenderer as React.ComponentType<ListChildComponentProps>}
+                </List>
+              );
+            }}
+          </AutoSizer>
+        </ItemsContainerAriaContext.Provider>
       </div>
     );
   }

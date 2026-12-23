@@ -27,9 +27,29 @@ import { VirtualizedList } from "@vibe/core";
 
 ## Usage
 
-<UsageGuidelines guidelines={["Use this when you expect to have many items in your list"]} />
+<UsageGuidelines
+  guidelines={[
+    "Use this when you expect to have many items in your list",
+    'When passing a container role whose children must be direct descendants (list/listitem, listbox/option), also set roleTarget="itemsContainer" so the role lands on the direct parent of the rendered items'
+  ]}
+/>
 
 <TipItemRenderer />
+
+## Accessibility
+
+By default `role` and `aria-label` are applied to the outermost element. The auto-sizer and scroll containers
+sit between it and the rendered items, so a `role="list"` there has no `listitem` children of its own and
+assistive technology does not report a list.
+
+Set `roleTarget="itemsContainer"` to move `role` and `aria-label` onto the element that directly parents the
+items, and give each `itemRenderer` wrapper the matching child role.
+
+<Canvas of={VirtualizedListStories.SemanticList} />
+
+Only the items inside the virtualization window exist in the DOM, so the item count reported to assistive
+technology changes as the user scrolls. If a stable count matters, set `aria-setsize` and `aria-posinset` on
+each item in your `itemRenderer`.
 
 ## Related components
 
