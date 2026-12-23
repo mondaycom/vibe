@@ -13,6 +13,12 @@ interface DatePickerBaseProps extends VibeComponentProps {
   yearSelectionAriaLabel?: string;
   nextButtonAriaLabel?: string;
   prevButtonAriaLabel?: string;
+  /**
+   * If true, the month navigation buttons are named "Previous month" / "Next month" instead of the bare "Previous" / "Next".
+   * `prevButtonAriaLabel` / `nextButtonAriaLabel` still take precedence.
+   * Off by default because queries that find the buttons by name (`getByRole("button", { name: "Next" })`) would stop matching.
+   */
+  hasDescriptiveNavigationLabels?: boolean;
   dayClassName?: string;
   selectedDayClassName?: string;
   dropdownsClassName?: string;
