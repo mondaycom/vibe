@@ -143,6 +143,48 @@ describe("useGridKeyboardNavigation", () => {
     expect(result.current.isInitialActiveState).toBe(false);
   });
 
+  describe("navigationStartIndex", () => {
+    it("should activate index 0 on the first arrow press when navigationStartIndex is omitted", () => {
+      const { result } = renderHookForTest({ items: itemsArray(4), numberOfItemsInLine: 4 });
+
+      act(() => {
+        fireEvent.keyDown(element, { key: "ArrowLeft" });
+      });
+
+      expect(result.current.activeIndex).toBe(0);
+    });
+
+    it("should move from navigationStartIndex in the pressed direction on the first arrow press", () => {
+      const { result } = renderHookForTest({ items: itemsArray(4), numberOfItemsInLine: 4, navigationStartIndex: 2 });
+
+      act(() => {
+        fireEvent.keyDown(element, { key: "ArrowLeft" });
+      });
+
+      expect(result.current.activeIndex).toBe(1);
+    });
+
+    it("should move from navigationStartIndex 0 on the first ArrowRight", () => {
+      const { result } = renderHookForTest({ items: itemsArray(4), numberOfItemsInLine: 4, navigationStartIndex: 0 });
+
+      act(() => {
+        fireEvent.keyDown(element, { key: "ArrowRight" });
+      });
+
+      expect(result.current.activeIndex).toBe(1);
+    });
+
+    it("should ignore an out-of-range navigationStartIndex", () => {
+      const { result } = renderHookForTest({ items: itemsArray(4), numberOfItemsInLine: 4, navigationStartIndex: 7 });
+
+      act(() => {
+        fireEvent.keyDown(element, { key: "ArrowRight" });
+      });
+
+      expect(result.current.activeIndex).toBe(0);
+    });
+  });
+
   describe("focusItemIndexOnMount", () => {
     it("should set the active index according to focusItemIndexOnMount on mount, when focusOnMount is true", () => {
       const items = ["a", "b", "c", "d"];
@@ -206,7 +248,8 @@ describe("useGridKeyboardNavigation", () => {
     onItemClicked = vi.fn(),
     focusOnMount = false,
     focusItemIndexOnMount = undefined,
-    disabledIndexes = []
+    disabledIndexes = [],
+    navigationStartIndex = undefined
   }) {
     const itemsCount = items.length;
     const getItemByIndex = index => items[index];
@@ -224,7 +267,8 @@ describe("useGridKeyboardNavigation", () => {
         focusOnMount,
         numberOfItemsInLine,
         focusItemIndexOnMount,
-        disabledIndexes
+        disabledIndexes,
+        navigationStartIndex
       })
     );
   }
