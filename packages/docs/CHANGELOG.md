@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.6.1](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.0...@vibe/docs@4.6.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **List:** support role="link" rows (keyboard reachable, named, real anchors) ([#3650](https://github.com/mondaycom/vibe/issues/3650)) ([34b4ae1](https://github.com/mondaycom/vibe/commit/34b4ae1045ec254dc6a5c0a3125da971e86a3bad))
+* **TextField:** describe the input with its character count and limit ([#3587](https://github.com/mondaycom/vibe/issues/3587)) ([ba8d858](https://github.com/mondaycom/vibe/commit/ba8d8587709ea8e8b2cf41325b8976b9c5272734))
+
+
+
+
+
 # [4.6.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.5.0...@vibe/docs@4.6.0) (2026-12-23)
 
 

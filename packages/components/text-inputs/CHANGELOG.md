@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.19](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.18...@vibe/text-inputs@4.0.19) (2026-12-23)
+
+
+### Bug Fixes
+
+* **TextField:** describe the input with its character count and limit ([#3587](https://github.com/mondaycom/vibe/issues/3587)) ([ba8d858](https://github.com/mondaycom/vibe/commit/ba8d8587709ea8e8b2cf41325b8976b9c5272734))
+
+
+
+
+
 ## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.17...@vibe/text-inputs@4.0.18) (2026-12-23)
 
 **Note:** Version bump only for package @vibe/text-inputs
