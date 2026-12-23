@@ -14,6 +14,7 @@ import {
   type ColorPickerSizes
 } from "../../ColorPicker.types";
 import { type SubIcon } from "@vibe/icon";
+import { DEFAULT_COLORS_LIST_ARIA_LABEL } from "../../ColorPickerConstants";
 import styles from "./ColorPickerColorsGrid.module.scss";
 
 let colorPickerGridIdCounter = 0;
@@ -97,6 +98,18 @@ export interface ColorPickerColorsGridProps extends VibeComponentProps {
    * If true, displays a tooltip with the color name.
    */
   showColorNameTooltip?: boolean;
+  /**
+   * If true, the colors list is exposed as a multi-selectable listbox.
+   */
+  isMultiselect?: boolean;
+  /**
+   * The accessible name of the colors list. Defaults to "Color picker" unless `aria-labelledby` is set.
+   */
+  "aria-label"?: string;
+  /**
+   * The ID of the element that labels the colors list.
+   */
+  "aria-labelledby"?: string;
 }
 
 const ColorPickerColorsGrid = forwardRef(
@@ -115,6 +128,9 @@ const ColorPickerColorsGrid = forwardRef(
       tooltipContentByColor,
       colorShape,
       showColorNameTooltip: showColorNameTooltip,
+      isMultiselect,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledby,
       id,
       "data-testid": dataTestId
     }: ColorPickerColorsGridProps,
@@ -144,6 +160,9 @@ const ColorPickerColorsGrid = forwardRef(
         id={id}
         data-testid={dataTestId}
         role="listbox"
+        aria-label={ariaLabel || (ariaLabelledby ? undefined : DEFAULT_COLORS_LIST_ARIA_LABEL)}
+        aria-labelledby={ariaLabelledby}
+        aria-multiselectable={isMultiselect || undefined}
         aria-activedescendant={activeDescendantId}
       >
         {colorsToRender.map((color, index) => {
