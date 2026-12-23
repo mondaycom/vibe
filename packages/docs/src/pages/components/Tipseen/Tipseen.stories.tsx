@@ -7,7 +7,8 @@ import {
   type TipseenContentProps,
   TipseenWizard,
   TipseenMedia,
-  Flex
+  Flex,
+  Button
 } from "@vibe/core";
 import { shift, flip } from "@floating-ui/react-dom";
 import picture from "./assets/picture.svg";
@@ -254,4 +255,32 @@ export const FloatingTipseen: StoryObj<typeof Tipseen> = {
     }
   },
   name: "Floating Tipseen"
+};
+
+export const KeyboardAccessibleTipseen: StoryObj<typeof Tipseen> = {
+  render: () => {
+    const [isShown, setIsShown] = useState(false);
+    const hideTipseen = useCallback(() => setIsShown(false), []);
+    return (
+      <Flex direction="column" align="start">
+        <Button onClick={() => setIsShown(true)}>Show tipseen</Button>
+        {isShown && (
+          <Tipseen
+            shouldManageFocus
+            middleware={storyMiddleware}
+            position="right"
+            onClose={hideTipseen}
+            content={
+              <TipseenContent title="Keyboard accessible" onSubmit={hideTipseen}>
+                Focus moves into the tip when it opens and returns to the button when it is dismissed.
+              </TipseenContent>
+            }
+          >
+            <div style={{ height: "160px" }} />
+          </Tipseen>
+        )}
+      </Flex>
+    );
+  },
+  name: "Keyboard accessible Tipseen"
 };
