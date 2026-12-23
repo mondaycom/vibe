@@ -1,6 +1,6 @@
 {
   "name": "@vibe/split-button",
-  "version": "4.0.17",
+  "version": "4.0.18",
   "description": "Vibe sub-package for split-button components",
   "repository": {
     "type": "git",
@@ -39,9 +39,9 @@
   },
   "dependencies": {
     "@vibe/button": "4.0.22",
-    "@vibe/dialog": "4.2.0",
+    "@vibe/dialog": "4.2.1",
     "@vibe/icons": "4.2.1",
-    "@vibe/menu": "4.1.0",
+    "@vibe/menu": "4.1.1",
     "@vibe/shared": "4.1.0",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"

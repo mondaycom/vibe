@@ -1,6 +1,6 @@
 {
   "name": "@vibe/a11y",
-  "version": "4.0.11",
+  "version": "4.0.12",
   "description": "Vibe sub-package for accessibility components",
   "repository": {
     "type": "git",

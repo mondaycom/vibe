@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.6.2](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.1...@vibe/docs@4.6.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DialogContentContainer:** omit aria-labelledby/aria-describedby when not provided ([#3656](https://github.com/mondaycom/vibe/issues/3656)) ([6f05807](https://github.com/mondaycom/vibe/commit/6f05807020a0b557c23547631ac5d84c21d15310))
+
+
+
+
+
 ## [4.6.1](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.0...@vibe/docs@4.6.1) (2026-12-23)
 
 

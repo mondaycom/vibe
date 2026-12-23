@@ -1,6 +1,6 @@
 {
   "name": "@vibe/tooltip",
-  "version": "4.0.30",
+  "version": "4.0.31",
   "description": "Vibe sub-package for tooltip components",
   "repository": {
     "type": "git",
@@ -38,7 +38,7 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/dialog": "4.2.0",
+    "@vibe/dialog": "4.2.1",
     "@vibe/icon": "4.0.16",
     "@vibe/layout": "4.0.20",
     "@vibe/shared": "4.1.0",

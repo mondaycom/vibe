@@ -1,6 +1,6 @@
 {
   "name": "@vibe/checkbox",
-  "version": "4.0.25",
+  "version": "4.0.26",
   "description": "Vibe sub-package for Checkbox component",
   "repository": {
     "type": "git",
@@ -42,7 +42,7 @@
     "@vibe/icons": "4.2.1",
     "@vibe/shared": "4.1.0",
     "@vibe/style": "4.4.0",
-    "@vibe/typography": "4.0.30",
+    "@vibe/typography": "4.0.31",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
   },

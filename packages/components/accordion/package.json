@@ -1,6 +1,6 @@
 {
   "name": "@vibe/accordion",
-  "version": "4.0.17",
+  "version": "4.0.18",
   "description": "Vibe sub-package for Accordion component",
   "repository": {
     "type": "git",
@@ -38,7 +38,7 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/expand-collapse": "4.0.24",
+    "@vibe/expand-collapse": "4.0.25",
     "@vibe/shared": "4.1.0",
     "classnames": "^2.5.1"
   },

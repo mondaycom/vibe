@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/expand-collapse@4.0.24...@vibe/expand-collapse@4.0.25) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/expand-collapse
+
+
+
+
+
 ## [4.0.24](https://github.com/mondaycom/vibe/compare/@vibe/expand-collapse@4.0.23...@vibe/expand-collapse@4.0.24) (2026-12-23)
 
 **Note:** Version bump only for package @vibe/expand-collapse

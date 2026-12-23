@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.2.15](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.14...@vibe/dropdown@4.2.15) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
 ## [4.2.14](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.13...@vibe/dropdown@4.2.14) (2026-12-23)
 
 **Note:** Version bump only for package @vibe/dropdown

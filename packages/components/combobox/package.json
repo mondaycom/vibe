@@ -1,6 +1,6 @@
 {
   "name": "@vibe/combobox",
-  "version": "4.0.16",
+  "version": "4.0.17",
   "description": "Vibe sub-package for combobox components",
   "repository": {
     "type": "git",
@@ -42,13 +42,13 @@
     "@vibe/divider": "4.0.12",
     "@vibe/hooks": "4.1.0",
     "@vibe/icon": "4.0.16",
-    "@vibe/icon-button": "4.0.30",
-    "@vibe/menu-button": "4.0.17",
-    "@vibe/search": "4.0.17",
+    "@vibe/icon-button": "4.0.31",
+    "@vibe/menu-button": "4.0.18",
+    "@vibe/search": "4.0.18",
     "@vibe/shared": "4.1.0",
     "@vibe/style": "4.4.0",
-    "@vibe/tooltip": "4.0.30",
-    "@vibe/typography": "4.0.30",
+    "@vibe/tooltip": "4.0.31",
+    "@vibe/typography": "4.0.31",
     "@vibe/virtualized-list": "4.0.13",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
