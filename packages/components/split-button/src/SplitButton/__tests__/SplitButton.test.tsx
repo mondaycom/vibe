@@ -1,4 +1,4 @@
-import { vi, describe, it, expect } from "vitest";
+import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { act } from "react-dom/test-utils";
@@ -145,6 +145,48 @@ describe("SplitButton tests", () => {
       });
       const expectedSecondaryDialog = await screen.findByText(secondaryContentText, {});
       expect(expectedSecondaryDialog).toBeTruthy();
+    });
+  });
+
+  describe("escape layering", () => {
+    let ancestorEscapeHandler;
+
+    beforeEach(() => {
+      ancestorEscapeHandler = vi.fn();
+      document.addEventListener("keyup", ancestorEscapeHandler);
+    });
+
+    afterEach(() => {
+      document.removeEventListener("keyup", ancestorEscapeHandler);
+    });
+
+    const openSecondaryDialogAndPressEscape = async ({ ...props } = {}) => {
+      const splitButtonComponent = renderComponent(props);
+      const arrowButton = getSecondaryButton(splitButtonComponent);
+      fireEvent.click(arrowButton);
+      vi.runAllTimers();
+      await screen.findByText(secondaryContentText);
+
+      fireEvent.keyDown(document.body, { key: "Escape" });
+      fireEvent.keyUp(document.body, { key: "Escape" });
+      vi.runAllTimers();
+
+      return arrowButton;
+    };
+
+    it("lets Escape reach ancestor listeners by default", async () => {
+      await openSecondaryDialogAndPressEscape();
+
+      await waitFor(() => expect(screen.queryByText(secondaryContentText)).toBeFalsy());
+      expect(ancestorEscapeHandler).toBeCalled();
+    });
+
+    it("keeps Escape from reaching ancestor listeners when isEscapeScopedToLayer is true", async () => {
+      const arrowButton = await openSecondaryDialogAndPressEscape({ isEscapeScopedToLayer: true });
+
+      await waitFor(() => expect(screen.queryByText(secondaryContentText)).toBeFalsy());
+      expect(ancestorEscapeHandler).not.toBeCalled();
+      expect(arrowButton).toHaveFocus();
     });
   });
 

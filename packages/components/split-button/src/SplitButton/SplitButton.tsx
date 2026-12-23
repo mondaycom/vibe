@@ -74,6 +74,12 @@ export interface SplitButtonProps extends ButtonProps {
    * If true, clicking inside the dialog will close it.
    */
   shouldCloseOnClickInsideDialog?: boolean;
+  /**
+   * If true, Escape dismisses only the secondary dialog, leaving any dialog the split button sits inside
+   * open — what WCAG 2.1.1 Keyboard requires of a nested popup.
+   * Defaults to `false`, where Escape dismisses every open dialog at once.
+   */
+  isEscapeScopedToLayer?: boolean;
 }
 
 const SplitButton = ({
@@ -81,6 +87,7 @@ const SplitButton = ({
   onSecondaryDialogDidShow = NOOP,
   onSecondaryDialogDidHide = NOOP,
   shouldCloseOnClickInsideDialog,
+  isEscapeScopedToLayer = false,
   zIndex = null,
   secondaryDialogClassName = "",
   secondaryDialogPosition = "bottom-start",
@@ -263,6 +270,7 @@ const SplitButton = ({
           onDialogDidHide={hideDialog}
           showTrigger={dialogShowTrigger}
           hideTrigger={dialogHideTrigger}
+          isEscapeScopedToLayer={isEscapeScopedToLayer}
         >
           <Button
             {...buttonProps}

@@ -206,6 +206,89 @@ describe("Dialog tests", () => {
       await waitFor(() => expect(screen.queryByText("Press Escape")).not.toBeInTheDocument());
     });
 
+    describe("Escape layering", () => {
+      const OUTER_TEXT = "Outer dialog";
+      const INNER_TEXT = "Inner dialog";
+
+      function renderNestedDialogs(nestedDialogProps: DialogProps = {}) {
+        return render(
+          <Dialog
+            shouldShowOnMount
+            instantShowAndHide
+            showTrigger={["click"]}
+            hideTrigger={["esckey"]}
+            content={
+              <div>
+                <span>{OUTER_TEXT}</span>
+                <Dialog
+                  shouldShowOnMount
+                  instantShowAndHide
+                  showTrigger={["click"]}
+                  hideTrigger={["esckey"]}
+                  content={<div>{INNER_TEXT}</div>}
+                  {...nestedDialogProps}
+                >
+                  <button type="button">Nested toggle</button>
+                </Dialog>
+              </div>
+            }
+          >
+            <button type="button">Outer toggle</button>
+          </Dialog>
+        );
+      }
+
+      it("should hide the nested dialog and the dialog containing it on Escape by default", async () => {
+        renderNestedDialogs();
+        vi.runAllTimers();
+        await waitFor(() => expect(screen.getByText(INNER_TEXT)).toBeInTheDocument());
+
+        await userEvent.keyboard("{Escape}");
+        vi.runAllTimers();
+
+        await waitFor(() => expect(screen.queryByText(INNER_TEXT)).not.toBeInTheDocument());
+        expect(screen.queryByText(OUTER_TEXT)).not.toBeInTheDocument();
+      });
+
+      it("should hide only the nested dialog on Escape when isEscapeScopedToLayer is true", async () => {
+        renderNestedDialogs({ isEscapeScopedToLayer: true });
+        vi.runAllTimers();
+        await waitFor(() => expect(screen.getByText(INNER_TEXT)).toBeInTheDocument());
+
+        await userEvent.keyboard("{Escape}");
+        vi.runAllTimers();
+
+        await waitFor(() => expect(screen.queryByText(INNER_TEXT)).not.toBeInTheDocument());
+        expect(screen.getByText(OUTER_TEXT)).toBeInTheDocument();
+      });
+
+      it("should hide the containing dialog on a second Escape when isEscapeScopedToLayer is true", async () => {
+        renderNestedDialogs({ isEscapeScopedToLayer: true });
+        vi.runAllTimers();
+        await waitFor(() => expect(screen.getByText(INNER_TEXT)).toBeInTheDocument());
+
+        await userEvent.keyboard("{Escape}");
+        vi.runAllTimers();
+        await waitFor(() => expect(screen.queryByText(INNER_TEXT)).not.toBeInTheDocument());
+
+        await userEvent.keyboard("{Escape}");
+        vi.runAllTimers();
+        await waitFor(() => expect(screen.queryByText(OUTER_TEXT)).not.toBeInTheDocument());
+      });
+
+      it("should report esckey as the hide event when isEscapeScopedToLayer is true", async () => {
+        const onDialogDidHideMock = vi.fn();
+        renderNestedDialogs({ isEscapeScopedToLayer: true, onDialogDidHide: onDialogDidHideMock });
+        vi.runAllTimers();
+        await waitFor(() => expect(screen.getByText(INNER_TEXT)).toBeInTheDocument());
+
+        await userEvent.keyboard("{Escape}");
+        vi.runAllTimers();
+
+        await waitFor(() => expect(onDialogDidHideMock).toBeCalledWith(expect.anything(), "esckey"));
+      });
+    });
+
     it("should trigger enter event on Enter key", async () => {
       const onDialogDidHideMock = vi.fn();
       const { container } = render(
