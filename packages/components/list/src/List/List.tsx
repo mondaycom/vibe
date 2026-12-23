@@ -138,6 +138,10 @@ const List = forwardRef(
     });
 
     useEffect(() => {
+      // Item ids derive from overrideId, which useListId resolves only after the first render.
+      if (!overrideId) {
+        return;
+      }
       const selectedItemIndex = childrenRefs.current.findIndex(
         child => child instanceof HTMLElement && isListItem(child) && child?.getAttribute("aria-selected") === "true"
       );
@@ -149,7 +153,6 @@ const List = forwardRef(
           updateFocusedItem(getListItemIdByIndex(childrenRefs, firstFocusableIndex));
         }
       }
-      // overrideId resolves after the first render; rerun so aria-activedescendant points at the real item id.
     }, [updateFocusedItem, overrideId]);
 
     const overrideChildren = useMemo(() => {

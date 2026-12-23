@@ -1,10 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import renderer from "react-test-renderer";
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import List from "../List";
 import ListItem from "../../ListItem/ListItem";
+import ListTitle from "../../ListTitle/ListTitle";
 
 describe("List", () => {
   it("renders correctly without props", () => {
@@ -111,6 +112,50 @@ describe("List", () => {
       userEvent.tab();
       userEvent.keyboard("{arrowup}");
       expect(list).toHaveAttribute("aria-activedescendant", "list-item-1");
+    });
+
+    it("List aria-activedescendant points at a rendered item when no ids are passed", () => {
+      const { getByRole, getAllByRole } = render(
+        <List>
+          <ListTitle>Title</ListTitle>
+          <ListItem>1</ListItem>
+          <ListItem>2</ListItem>
+        </List>
+      );
+      const activeDescendant = getByRole("listbox").getAttribute("aria-activedescendant");
+      expect(activeDescendant).not.toMatch(/^undefined/);
+      expect(activeDescendant).toBe(getAllByRole("option")[0].id);
+      expect(document.getElementById(activeDescendant)).toBe(getAllByRole("option")[0]);
+    });
+
+    it("List never writes an aria-activedescendant for an item id that doesn't exist", () => {
+      const written: string[] = [];
+      const setAttribute = Element.prototype.setAttribute;
+      const spy = vi.spyOn(Element.prototype, "setAttribute").mockImplementation(function (name, value) {
+        if (name === "aria-activedescendant") {
+          written.push(value);
+        }
+        return setAttribute.call(this, name, value);
+      });
+      render(
+        <List>
+          <ListItem>1</ListItem>
+          <ListItem>2</ListItem>
+        </List>
+      );
+      spy.mockRestore();
+      expect(written.length).toBeGreaterThan(0);
+      written.forEach(id => expect(id).not.toMatch(/^undefined/));
+    });
+
+    it("List aria-activedescendant points at the first item when only the list id is passed", () => {
+      const { getByRole } = render(
+        <List id="list">
+          <ListItem>1</ListItem>
+          <ListItem>2</ListItem>
+        </List>
+      );
+      expect(getByRole("listbox")).toHaveAttribute("aria-activedescendant", "list-item-0");
     });
   });
 
