@@ -8,7 +8,7 @@ export const generateListId = () => {
   return `list-${listIdCounter++}`;
 };
 
-const VALID_ROLES = ["option", "listitem", "menuitem", "tab", "treeitem"];
+const VALID_ROLES = ["option", "listitem", "menuitem", "tab", "treeitem", "link"];
 
 export const useListId = (id: string) => {
   const [listId, setListId] = useState<string>();
