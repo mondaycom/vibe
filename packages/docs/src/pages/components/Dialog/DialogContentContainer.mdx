@@ -32,3 +32,13 @@ import { DialogContentContainer } from "@vibe/core";
 ### Modal
 
 <Canvas of={DialogContentContainerStories.Modal} />
+
+## Accessibility
+
+The container renders `role="dialog"` by default, and `dialog` does not take its name from its
+content. Pass `aria-labelledby` (and optionally `aria-describedby`) pointing at the ids of the
+elements you render inside, so assistive technology announces a meaningful name. When you do not
+pass them, the attributes are omitted rather than rendered empty. Pass `role={null}` if the
+container is purely decorative and should not be announced as a dialog.
+
+<Canvas of={DialogContentContainerStories.WithAccessibleName} />
