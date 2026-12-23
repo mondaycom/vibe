@@ -50,6 +50,10 @@ import { Chips } from "@vibe/core";
       For clickable chips, ensure the <code>ariaLabel</code> describes the action that will occur when clicked.
     </>,
     <>
+      For chips that are both clickable and removable, set <code>clickableTarget="content"</code> so the chip's own
+      action and its remove button are two sibling buttons instead of one nested inside the other.
+    </>,
+    <>
       When using icons or avatars in chips, ensure they are purely decorative and don't replace the descriptive text.
       Screen readers will announce the text content, and icons should be hidden from assistive technologies.
     </>
@@ -78,6 +82,13 @@ import { Chips } from "@vibe/core";
 ### Clickable chips
 
 <Canvas of={ChipsStories.Clickable} />
+
+### Clickable chips with a separate remove button
+
+A clickable chip that can also be removed exposes two actions. Set <code>clickableTarget="content"</code> to render the
+chip's action as a button next to the remove button, so screen reader and keyboard users reach each one on its own.
+
+<Canvas of={ChipsStories.ClickableWithSeparateRemoveButton} />
 
 ### Color coded chips
 
