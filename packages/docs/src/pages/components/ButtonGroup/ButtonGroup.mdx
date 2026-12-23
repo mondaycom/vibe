@@ -55,11 +55,16 @@ import { ButtonGroup } from "@vibe/core";
     </>,
     <>
       For individual buttons, ensure each option has clear, descriptive <code>text</code> content, or provide
-      <code>ariaLabel</code> in the options array for icon-only buttons.
+      <code>aria-label</code> in the options array for icon-only buttons.
     </>,
     <>
-      Use <code>ariaLabel</code> in the options array when you need a different accessible name than the visible button
-      text, or for icon-only buttons (e.g., <code>ariaLabel: "Grid view"</code>).
+      Use <code>aria-label</code> in the options array when you need a different accessible name than the visible button
+      text, or for icon-only buttons (e.g., <code>"aria-label": "Grid view"</code>).
+    </>,
+    <>
+      The selected option is announced through <code>aria-pressed</code>. Set{" "}
+      <code>selectionPattern="toggleGroup"</code> to make the group a single tab stop whose options are reached with the
+      arrow keys instead of Tab.
     </>
   ]}
 />
