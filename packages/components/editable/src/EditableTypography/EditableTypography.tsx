@@ -42,6 +42,12 @@ export interface EditableTypographyImplementationProps {
    */
   "aria-label"?: string;
   /**
+   * The id of the element that labels the component, applied to both the view-mode control and the
+   * edit-mode input. Use this to associate an existing visible label with the editable field, so the
+   * label is programmatically resolvable rather than only duplicated into `aria-label`.
+   */
+  "aria-labelledby"?: string;
+  /**
    * Controls whether the component is in edit mode.
    */
   isEditMode?: boolean;
@@ -100,6 +106,7 @@ const EditableTypography = forwardRef(
       onKeyDown,
       readOnly = false,
       "aria-label": ariaLabel = "",
+      "aria-labelledby": ariaLabelledby,
       placeholder,
       clearable,
       typographyClassName,
@@ -246,6 +253,7 @@ const EditableTypography = forwardRef(
         ref={mergedRef}
         id={id}
         aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
         data-testid={dataTestId}
         className={cx(styles.editableTypography, className)}
         role={isEditing ? null : "button"}
@@ -262,6 +270,7 @@ const EditableTypography = forwardRef(
               onKeyDown={handleKeyDown}
               onBlur={handleBlur}
               aria-label={ariaLabel}
+              aria-labelledby={ariaLabelledby}
               placeholder={placeholder}
               role="textbox"
               rows={1}
@@ -275,8 +284,8 @@ const EditableTypography = forwardRef(
               onKeyDown={handleKeyDown}
               onBlur={handleBlur}
               aria-label={ariaLabel}
+              aria-labelledby={ariaLabelledby}
               placeholder={placeholder}
-              role="input"
             />
           ))}
         <TypographyComponent

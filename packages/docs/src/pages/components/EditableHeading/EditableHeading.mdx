@@ -47,6 +47,14 @@ Editable heading can be used with any of the <StorybookLink page="Text/Heading">
 
 <Canvas of={EditableHeadingStories.WithPlaceholder} />
 
+### With an external label
+
+When a visible label is rendered next to the editable heading, pass its element id to `aria-labelledby` so the
+label is programmatically associated with the edit-mode input. Use `aria-label` instead when no visible label
+exists.
+
+<Canvas of={EditableHeadingStories.WithExternalLabel} />
+
 ## Related components
 
 <RelatedComponents componentsNames={["EditableText", "Text", "Heading"]} />

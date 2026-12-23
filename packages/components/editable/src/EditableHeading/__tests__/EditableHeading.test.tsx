@@ -14,7 +14,7 @@ describe("EditableHeading", () => {
     const component = screen.getByRole("button");
     fireEvent.click(component);
 
-    const input = screen.queryByRole("input");
+    const input = screen.queryByRole("textbox");
     expect(input).toBeInTheDocument();
   });
 
@@ -24,7 +24,7 @@ describe("EditableHeading", () => {
     const component = screen.getByRole("button");
     fireEvent.click(component);
 
-    const input = screen.queryByRole("input");
+    const input = screen.queryByRole("textbox");
     expect(input).not.toBeInTheDocument();
   });
 });

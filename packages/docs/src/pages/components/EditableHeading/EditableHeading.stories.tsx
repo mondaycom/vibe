@@ -1,5 +1,5 @@
 import React from "react";
-import { EditableHeading, Flex } from "@vibe/core";
+import { EditableHeading, Flex, Text } from "@vibe/core";
 import { createStoryMetaSettingsDecorator } from "../../../utils/createStoryMetaSettingsDecorator";
 import { createComponentTemplate } from "vibe-storybook-components";
 import { overviewPlaySuite } from "./EditableHeading.interactions";
@@ -54,6 +54,17 @@ export const Types = {
         <EditableHeading id="h3-medium" aria-label="H3 medium heading" type="h3" weight="medium" value="H3 Medium" />
         <EditableHeading id="h3-bold" aria-label="H3 bold heading" type="h3" weight="bold" value="H3 Bold" />
       </Flex>
+    </Flex>
+  )
+};
+
+export const WithExternalLabel = {
+  render: () => (
+    <Flex direction="column" gap="small" align="start">
+      <Text id="profile-name-label" type="text2" weight="medium">
+        Profile name
+      </Text>
+      <EditableHeading id="profile-name" aria-labelledby="profile-name-label" type="h2" value="Erika Congreves" />
     </Flex>
   )
 };

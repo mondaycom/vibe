@@ -13,9 +13,9 @@ describe("EditableTypography - Space key", () => {
     render(<EditableTypography value="Editable text" component={Text} />);
     fireEvent.click(screen.getByRole("button"));
 
-    const input = screen.getByRole("input");
+    const input = screen.getByRole("textbox");
     expect(fireEvent.keyDown(input, { key: " " })).toBe(true);
-    expect(screen.getByRole("input")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
   });
 
   it("should still enter edit mode on Space pressed on the focusable text", () => {
@@ -23,6 +23,6 @@ describe("EditableTypography - Space key", () => {
     const text = screen.getByText("Editable text");
 
     expect(fireEvent.keyDown(text, { key: " " })).toBe(false);
-    expect(screen.getByRole("input")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
   });
 });

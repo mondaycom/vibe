@@ -15,7 +15,7 @@ describe("EditableText", () => {
     const component = screen.getByRole("button");
     fireEvent.click(component);
 
-    const input = screen.queryByRole("input");
+    const input = screen.queryByRole("textbox");
     expect(input).toBeInTheDocument();
   });
 
@@ -35,7 +35,7 @@ describe("EditableText", () => {
     const component = screen.getByRole("button");
     fireEvent.click(component);
 
-    const input = screen.queryByRole("input");
+    const input = screen.queryByRole("textbox");
     expect(input).not.toBeInTheDocument();
   });
 
@@ -47,7 +47,7 @@ describe("EditableText", () => {
       const component = screen.getByRole("button");
       fireEvent.click(component);
 
-      const input = screen.getByRole("input");
+      const input = screen.getByRole("textbox");
       fireEvent.change(input, {
         target: { value: "" }
       });
@@ -104,7 +104,7 @@ describe("EditableText", () => {
         const component = screen.getByRole("button");
         fireEvent.click(component);
 
-        const input = screen.getByRole("input");
+        const input = screen.getByRole("textbox");
         fireEvent.change(input, {
           target: { value: newValue }
         });
@@ -149,7 +149,7 @@ describe("EditableText", () => {
         const component = screen.getByRole("button");
         fireEvent.click(component);
 
-        const input = screen.getByRole("input");
+        const input = screen.getByRole("textbox");
 
         expect(input).toHaveValue(value);
 
@@ -187,7 +187,7 @@ describe("EditableText", () => {
         const component = screen.getByRole("button");
         fireEvent.click(component);
 
-        const input = screen.getByRole("input");
+        const input = screen.getByRole("textbox");
         fireEvent.change(input, {
           target: { value: "" }
         });
@@ -228,7 +228,7 @@ describe("EditableText", () => {
         const component = screen.getByRole("button");
         fireEvent.click(component);
 
-        const input = screen.getByRole("input");
+        const input = screen.getByRole("textbox");
         await waitFor(() => {
           fireEvent.keyDown(input, { key: "Enter" });
         });
@@ -253,7 +253,7 @@ describe("EditableText", () => {
       const component = screen.getByRole("button");
       fireEvent.click(component);
 
-      const input = screen.getByRole("input");
+      const input = screen.getByRole("textbox");
       fireEvent.change(input, { target: { value: "New value" } });
       userEvent.keyboard("{enter}");
 
@@ -275,7 +275,7 @@ describe("EditableText", () => {
       const component = screen.getByRole("button");
       fireEvent.click(component);
 
-      const input = screen.getByRole("input");
+      const input = screen.getByRole("textbox");
       fireEvent.change(input, { target: { value: "New value" } });
       userEvent.keyboard("{escape}");
 
@@ -295,7 +295,7 @@ describe("EditableText", () => {
       const component = screen.getByRole("button");
       fireEvent.click(component);
 
-      const input = screen.getByRole("input");
+      const input = screen.getByRole("textbox");
       fireEvent.change(input, {
         target: { value: "" }
       });
@@ -321,7 +321,7 @@ describe("EditableText", () => {
       const component = screen.getByRole("button");
       fireEvent.click(component);
 
-      const input = screen.getByRole("input");
+      const input = screen.getByRole("textbox");
       fireEvent.change(input, {
         target: { value: newValue }
       });

@@ -20,7 +20,7 @@ function getComponent(canvas: Canvas) {
 }
 
 function getInput(canvas: Canvas) {
-  return getByRole(canvas, "input");
+  return getByRole(canvas, "textbox");
 }
 
 async function changeModes(canvas: Canvas) {

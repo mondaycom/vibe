@@ -4,6 +4,81 @@ import { fireEvent, render, cleanup, screen, within } from "@testing-library/rea
 import EditableTypography from "../EditableTypography";
 import { Text } from "@vibe/typography";
 
+describe("EditableTypography - accessible name and role", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("should expose the native textbox role on the edit-mode input rather than an invalid role", () => {
+    render(<EditableTypography value="Editable text" component={Text} typographyClassName="typography" />);
+
+    fireEvent.click(screen.getByRole("button"));
+
+    expect(screen.getByRole("textbox")).toBeInstanceOf(HTMLInputElement);
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("role");
+  });
+
+  it("should associate the edit-mode input with an external label via aria-labelledby", () => {
+    render(
+      <>
+        <span id="name-label">Full name</span>
+        <EditableTypography
+          value="Erika Congreves"
+          aria-labelledby="name-label"
+          component={Text}
+          typographyClassName="typography"
+        />
+      </>
+    );
+
+    fireEvent.click(screen.getByRole("button"));
+
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("aria-labelledby", "name-label");
+    expect(screen.getAllByLabelText("Full name")).toContain(input);
+    expect(document.getElementById("name-label")).toHaveTextContent("Full name");
+  });
+
+  it("should associate the multiline edit-mode textarea with an external label via aria-labelledby", () => {
+    render(
+      <>
+        <span id="bio-label">Biography</span>
+        <EditableTypography
+          value="Some bio"
+          aria-labelledby="bio-label"
+          multiline
+          component={Text}
+          typographyClassName="typography"
+        />
+      </>
+    );
+
+    fireEvent.click(screen.getByRole("button"));
+
+    const textarea = screen.getByRole("textbox");
+    expect(textarea).toHaveAttribute("aria-labelledby", "bio-label");
+    expect(screen.getAllByLabelText("Biography")).toContain(textarea);
+    expect(document.getElementById("bio-label")).toHaveTextContent("Biography");
+  });
+
+  it("should keep aria-label as the accessible name when aria-labelledby is not provided", () => {
+    render(
+      <EditableTypography
+        value="Erika Congreves"
+        aria-label="Profile name"
+        component={Text}
+        typographyClassName="typography"
+      />
+    );
+
+    fireEvent.click(screen.getByRole("button"));
+
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("aria-label", "Profile name");
+    expect(input).not.toHaveAttribute("aria-labelledby");
+  });
+});
+
 describe("EditableTypography - IME composition with onKeyDown", () => {
   afterEach(() => {
     cleanup();
@@ -18,12 +93,12 @@ describe("EditableTypography - IME composition with onKeyDown", () => {
     const button = screen.getByRole("button");
     fireEvent.click(button);
 
-    const input = screen.getByRole("input");
+    const input = screen.getByRole("textbox");
     fireEvent.change(input, { target: { value: "新しい" } });
 
     fireEvent.keyDown(input, { key: "Enter", isComposing: true });
 
-    expect(screen.getByRole("input")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
 
     fireEvent.keyDown(input, { key: "Enter", isComposing: false });
@@ -42,12 +117,12 @@ describe("EditableTypography - IME composition with onKeyDown", () => {
     const button = screen.getByRole("button");
     fireEvent.click(button);
 
-    const input = screen.getByRole("input");
+    const input = screen.getByRole("textbox");
     fireEvent.change(input, { target: { value: "中" } });
 
     fireEvent.keyDown(input, { key: "Escape", isComposing: true });
 
-    expect(screen.getByRole("input")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
 
     fireEvent.keyDown(input, { key: "Escape", isComposing: false });
@@ -149,6 +224,6 @@ describe("EditableTypography - input size measurement", () => {
     fireEvent.click(screen.getByRole("button"));
 
     expect(measuredElements).toContain(typography);
-    expect(screen.getByRole("input").style.getPropertyValue("--input-width")).toBe("120px");
+    expect(screen.getByRole("textbox").style.getPropertyValue("--input-width")).toBe("120px");
   });
 });
