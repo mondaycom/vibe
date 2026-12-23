@@ -320,7 +320,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindSecondary.colorPositiveActive,
 .kindSecondary.colorPositive:hover,
 .kindSecondary.colorPositive:focus {
-  background: var(--positive-color-selected);
+  background: var(--surface-positive);
 }
 
 .kindSecondary.colorNegative {
@@ -468,7 +468,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindTertiary.colorPositiveActive,
 .kindTertiary.colorPositive:hover,
 .kindTertiary.colorPositive:focus {
-  background: var(--positive-color-selected);
+  background: var(--surface-positive);
 }
 
 .kindTertiary.colorNegative {
