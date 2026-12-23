@@ -8,7 +8,8 @@ import { Icon } from "@vibe/icon";
 export function renderSideElement(
   element: StartElement | EndElement,
   disabled: boolean,
-  textVariant: TextType
+  textVariant: TextType,
+  selected = false
 ): React.ReactNode {
   switch (element.type) {
     case "avatar":
@@ -31,8 +32,14 @@ export function renderSideElement(
       return <div className={styles.indent} />;
 
     case "suffix":
+      // Secondary fails 4.5:1 on selected fills — primary on selected only.
+      // Disabled wins over selected so the suffix keeps disabled text (inherit).
       return (
-        <Text type={textVariant} color="secondary" style={{ maxWidth: "112px" }}>
+        <Text
+          type={textVariant}
+          color={disabled ? "inherit" : selected ? "primary" : "secondary"}
+          style={{ maxWidth: "112px" }}
+        >
           {element.value}
         </Text>
       );
