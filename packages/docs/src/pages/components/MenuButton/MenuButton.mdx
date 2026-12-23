@@ -73,6 +73,12 @@ You can use any element as a trigger for the menu button, just pass it as a <cod
 
 <Canvas of={MenuButtonStories.CustomTriggerElement} />
 
+### Keyboard click parity
+
+By default <code>onClick</code> fires on mouse release only, so a MenuButton whose <code>open</code> state is derived from <code>onClick</code> cannot be opened from the keyboard. Pass <code>hasKeyboardClickParity</code> to also fire <code>onClick</code> when the trigger is activated with Enter or Space.
+
+<Canvas of={MenuButtonStories.KeyboardClickParity} />
+
 ## Related components
 
 <RelatedComponents componentsNames={["Button", "IconButton", "SplitButton"]} />

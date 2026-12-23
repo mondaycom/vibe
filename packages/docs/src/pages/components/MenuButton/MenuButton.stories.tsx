@@ -2,7 +2,7 @@ import { MenuButton, type MenuButtonProps, Button, Menu, MenuItem } from "@vibe/
 import { noop as NOOP } from "es-toolkit";
 import { createStoryMetaSettingsDecorator } from "../../../utils/createStoryMetaSettingsDecorator";
 import { DropdownChevronDown, Favorite, Moon, Sun, MoveArrowDown } from "@vibe/icons";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { type Meta, type StoryObj } from "@storybook/react";
 
 type Story = StoryObj<typeof MenuButton>;
@@ -205,4 +205,35 @@ export const CustomTriggerElement: Story = {
       }
     }
   }
+};
+
+export const KeyboardClickParity: Story = {
+  render: () => {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <MenuButton
+        id="keyboard-click-parity-menu-button"
+        aria-label="Controlled menu button"
+        open={open}
+        hasKeyboardClickParity
+        onClick={() => setOpen(current => !current)}
+        onMenuHide={() => setOpen(false)}
+      >
+        <Menu id="keyboard-click-parity-menu" size="medium">
+          <MenuItem icon={Sun} onClick={NOOP} type="svg" title="The sun" />
+          <MenuItem icon={Moon} onClick={NOOP} type="svg" title="The moon" />
+          <MenuItem icon={Favorite} onClick={NOOP} type="svg" title="And the stars" />
+        </Menu>
+      </MenuButton>
+    );
+  },
+  parameters: {
+    docs: {
+      liveEdit: {
+        scope: { NOOP, Sun, Moon, Favorite, useState }
+      }
+    }
+  },
+  name: "Keyboard click parity"
 };

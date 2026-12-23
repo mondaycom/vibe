@@ -12,6 +12,7 @@ import {
 import { Tooltip, type TooltipProps } from "@vibe/tooltip";
 import {
   useIsomorphicLayoutEffect,
+  useKeyboardButtonPressedFunc,
   useMergeRef,
   NOOP,
   getStyle,
@@ -64,6 +65,14 @@ export interface MenuButtonProps extends VibeComponentProps {
    * Callback fired when the button is clicked.
    */
   onClick?: (event: React.MouseEvent) => void;
+  /**
+   * If true, activating the trigger with Enter or Space also fires `onClick`, so keyboard
+   * activation reaches the consumer exactly as mouse activation does. Defaults to false, where
+   * `onClick` fires on mouse release only — keyboard users never reach the callback, and a
+   * consumer that derives `open` from it cannot open the menu from the keyboard (WCAG 2.1.1).
+   * When enabled, `onClick` may receive a `React.KeyboardEvent`.
+   */
+  hasKeyboardClickParity?: boolean;
   /**
    * The z-index of the menu.
    */
@@ -190,6 +199,7 @@ const MenuButton = forwardRef(
       size = "small",
       open = false,
       onClick = NOOP,
+      hasKeyboardClickParity = false,
       zIndex = null,
       "aria-label": ariaLabel = "Menu",
       closeMenuOnItemClick,
@@ -330,6 +340,20 @@ const MenuButton = forwardRef(
       onClick(event);
     };
 
+    const onKeyboardActivation = useCallback(
+      (event: React.KeyboardEvent) => {
+        if (disabled) {
+          return;
+        }
+        // `onClick` is declared for mouse events only. Widening it to accept a keyboard event
+        // would break consumers that annotate their handler, so the cast stays until the type
+        // can be widened in the next major.
+        onClick(event as unknown as React.MouseEvent);
+      },
+      [disabled, onClick]
+    );
+    const onTriggerKeyDown = useKeyboardButtonPressedFunc(onKeyboardActivation);
+
     const Icon = component;
     const iconSize = useMemo(() => {
       switch (size) {
@@ -379,6 +403,7 @@ const MenuButton = forwardRef(
         aria-controls={ariaControls}
         aria-label={!text && ariaLabel}
         onMouseUp={onMouseUp}
+        onKeyDown={hasKeyboardClickParity ? onTriggerKeyDown : undefined}
         aria-disabled={disabled}
         {...triggerElementProps}
       >
