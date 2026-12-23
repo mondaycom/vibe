@@ -57,6 +57,15 @@ export interface EditableTypographyImplementationProps {
    * Props to customize the tooltip.
    */
   tooltipProps?: Partial<TooltipProps>;
+  /**
+   * Which element is keyboard focusable while in view mode.
+   * `"typography"` (default) keeps the text element focusable, while the `button` role and the accessible
+   * name stay on the wrapper - so the focused element is not the one exposed as a button.
+   * `"root"` consolidates focus, the `button` role and the accessible name onto the wrapper, so assistive
+   * technology announces the role and name of the element the user actually focused, and the button no
+   * longer contains a focusable descendant.
+   */
+  focusTarget?: "typography" | "root";
 }
 
 export interface EditableTypographyProps extends VibeComponentProps, EditableTypographyImplementationProps {
@@ -110,12 +119,14 @@ const EditableTypography = forwardRef(
       tooltipProps,
       type,
       weight,
-      multiline = false
+      multiline = false,
+      focusTarget = "typography"
     }: EditableTypographyProps,
     ref: React.ForwardedRef<HTMLElement>
   ) => {
     const componentRef = useRef(null);
     const mergedRef = useMergeRef(ref, componentRef);
+    const isRootFocusTarget = focusTarget === "root";
 
     const [isEditing, setIsEditing] = useState(isEditMode || false);
     const [inputValue, setInputValue] = useState(value);
@@ -203,6 +214,16 @@ const EditableTypography = forwardRef(
 
     const toggleKeyboardEditMode = useKeyboardButtonPressedFunc(toggleEditMode);
 
+    function handleButtonKeyDown(event: React.KeyboardEvent) {
+      // While the wrapper is exposed as a button, SPACE must not scroll the page. toggleEditMode's own
+      // preventDefault sits after its `readOnly || isEditing` early return, so it never runs on a readOnly
+      // instance. The guard is skipped in edit mode so SPACE still types into the input/textarea.
+      if (!isEditing && event.key === keyCodes.SPACE) {
+        event.preventDefault();
+      }
+      toggleKeyboardEditMode(event);
+    }
+
     function focus() {
       inputRef.current?.focus?.();
 
@@ -247,10 +268,11 @@ const EditableTypography = forwardRef(
         id={id}
         aria-label={ariaLabel}
         data-testid={dataTestId}
-        className={cx(styles.editableTypography, className)}
+        className={cx(styles.editableTypography, { [styles.focusableRoot]: isRootFocusTarget }, className)}
         role={isEditing ? null : "button"}
+        tabIndex={isRootFocusTarget && !isEditing ? 0 : undefined}
         onClick={onTypographyClick}
-        onKeyDown={toggleKeyboardEditMode}
+        onKeyDown={handleButtonKeyDown}
       >
         {isEditing &&
           (multiline ? (
@@ -288,7 +310,7 @@ const EditableTypography = forwardRef(
             [styles.placeholder]: !inputValue && placeholder,
             [styles.multiline]: !isEditing && multiline
           })}
-          tabIndex={0}
+          tabIndex={isRootFocusTarget ? undefined : 0}
           tooltipProps={tooltipProps}
           weight={weight}
           type={type}
