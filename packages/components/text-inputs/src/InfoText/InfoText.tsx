@@ -26,7 +26,7 @@ const InfoText = forwardRef(
         })}
         type="text2"
       >
-        {error && <Icon icon={Warning} className={styles.statusIcon} size={14} aria-hidden />}
+        {error && <Icon icon={Warning} className={styles.statusIcon} size={16} aria-hidden />}
         {text}
       </Text>
     );
