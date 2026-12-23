@@ -1434,3 +1434,18 @@ describe("DropdownNew", () => {
     });
   });
 });
+
+describe("option accessibleLabelSuffix", () => {
+  it("should add the suffix to the option's accessible name only for options that set it", () => {
+    const { getByPlaceholderText, getByRole } = renderDropdown({
+      options: [
+        { label: "Alice", value: "alice" },
+        { label: "Design", value: "design", accessibleLabelSuffix: "team" }
+      ]
+    });
+    fireEvent.click(getByPlaceholderText("Select an option"));
+    const listbox = getByRole("listbox");
+    expect(within(listbox).getByRole("option", { name: "Design team" })).toBeInTheDocument();
+    expect(within(listbox).getByRole("option", { name: "Alice" })).toBeInTheDocument();
+  });
+});

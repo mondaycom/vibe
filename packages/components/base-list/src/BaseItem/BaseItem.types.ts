@@ -67,6 +67,11 @@ export type BaseItemData<Item = Record<string, unknown>> = Item & {
    */
   label: string;
   /**
+   * Text appended to the item's accessible name, after the label, for assistive technology only
+   * (e.g. "team" to tell a team apart from a person). It is visually hidden and takes no layout space.
+   */
+  accessibleLabelSuffix?: string;
+  /**
    * The start element of the list item.
    */
   startElement?: StartElement;

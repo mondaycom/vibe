@@ -202,3 +202,47 @@ describe("with type parameter scenarios", () => {
     expect(getByTestId("complex-rendered")).toHaveTextContent("Complex Item (v2): active");
   });
 });
+
+describe("accessibleLabelSuffix", () => {
+  it("should append the suffix to the accessible name after the label", () => {
+    const { getByRole } = render(
+      <BaseItem role="option" item={{ label: "Design", value: "design", accessibleLabelSuffix: "team" }} />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Design team");
+  });
+
+  it("should keep the accessible name and DOM unchanged when no suffix is provided", () => {
+    const { getByRole, container } = render(<BaseItem role="option" item={{ label: "Alice", value: "alice" }} />);
+    expect(getByRole("option")).toHaveAccessibleName("Alice");
+    expect(container.querySelector(".accessibleLabelSuffix")).not.toBeInTheDocument();
+  });
+
+  it("should render the suffix outside the label text and the end element wrapper", () => {
+    const { getByText, container } = render(
+      <BaseItem
+        role="option"
+        item={{
+          label: "Design",
+          value: "design",
+          accessibleLabelSuffix: "team",
+          endElement: { type: "suffix", value: "3" }
+        }}
+      />
+    );
+    const suffix = container.querySelector(".accessibleLabelSuffix");
+    expect(getByText("Design")).toHaveTextContent(/^Design$/);
+    expect(suffix?.parentElement).toBe(getByText("Design").parentElement);
+    expect(suffix?.closest(".endElement")).toBeNull();
+  });
+
+  it("should append the suffix when a custom itemRenderer is used", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", accessibleLabelSuffix: "team" }}
+        itemRenderer={item => <span>{item.label}</span>}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Design team");
+  });
+});
