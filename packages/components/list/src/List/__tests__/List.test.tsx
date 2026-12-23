@@ -138,7 +138,7 @@ describe("List", () => {
 
     it("keeps a link item's own component", () => {
       const { getByTestId } = render(
-        <List role="navigation" component="nav">
+        <List role="list" component="ul">
           <ListItem data-testid="link-1" component="a" role="link" aria-label="First board">
             1
           </ListItem>
