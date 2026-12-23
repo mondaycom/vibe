@@ -173,6 +173,11 @@ export interface MenuItemProps extends VibeComponentProps {
    * If true, automatically repositions the submenu when its content changes.
    */
   autoAdjustOnSubMenuContentResize?: boolean;
+  /**
+   * If true, the submenu is rendered in a portal on `document.body` so a scrolling or clipped ancestor can't cut it off.
+   * The portaled submenu is no longer inside the menu's DOM, so menu-scoped selectors don't reach it.
+   */
+  shouldPortalSubMenu?: boolean;
 }
 
 export interface MenuItemTitleComponentProps extends Omit<MenuItemProps, "title"> {

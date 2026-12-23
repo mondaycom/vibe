@@ -8,6 +8,7 @@ import {
   getTestId,
   ComponentDefaultTestId,
   ComponentVibeId,
+  PORTALED_SUB_MENU_SELECTOR,
   type ElementContent,
   type VibeComponentProps
 } from "@vibe/shared";
@@ -83,6 +84,8 @@ export interface MenuProps extends VibeComponentProps {
    */
   children?: ElementContent;
 }
+
+const PORTALED_SUB_MENU_SELECTORS = [PORTALED_SUB_MENU_SELECTOR];
 
 const Menu = forwardRef(
   (
@@ -163,7 +166,7 @@ const Menu = forwardRef(
       onClose
     });
 
-    useClickOutside({ ref, callback: () => onCloseMenu() });
+    useClickOutside({ ref, callback: () => onCloseMenu(), ignoreClasses: PORTALED_SUB_MENU_SELECTORS });
     useCloseMenuOnKeyEvent({ hasOpenSubMenu, onCloseMenu, ref, onClose, isSubMenu, useDocumentEventListeners });
 
     const { getNextSelectableIndex, getPreviousSelectableIndex } = useAdjacentSelectableMenuIndex({
@@ -214,7 +217,8 @@ const Menu = forwardRef(
     }, [ref, focusOnMount, useDocumentEventListeners]);
 
     const { focusWithinProps } = useFocusWithin({
-      onBlurWithin: () => {
+      onBlurWithin: event => {
+        if ((event.relatedTarget as Element | null)?.closest?.(PORTALED_SUB_MENU_SELECTOR)) return;
         onCloseMenu && onCloseMenu();
       }
     });

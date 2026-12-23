@@ -77,4 +77,23 @@ describe("useClickOutside", () => {
       return expect(callbackStub.mock.calls.length).toEqual(1);
     });
   });
+
+  describe("ignoreClasses", () => {
+    it("should not call the callback when clicking an svg inside an ignored element", () => {
+      const ignored = document.createElement("div");
+      ignored.className = "ignored";
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      ignored.appendChild(icon);
+      document.body.appendChild(ignored);
+      const ignoredCallback = vi.fn();
+      renderHook(() =>
+        useClickOutside({ ref: { current: element }, callback: ignoredCallback, ignoreClasses: [".ignored"] })
+      );
+      act(() => {
+        fireEvent.click(icon);
+      });
+      ignored.remove();
+      expect(ignoredCallback).not.toHaveBeenCalled();
+    });
+  });
 });
