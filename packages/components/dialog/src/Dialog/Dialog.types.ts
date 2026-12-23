@@ -246,6 +246,15 @@ export interface DialogProps extends VibeComponentProps {
    */
   observeContentResize?: boolean;
   /**
+   * If true, focus returns to the element that was focused before the dialog opened, once it closes.
+   * Without it, focus falls to the document body when the dialog content unmounts, so keyboard and
+   * screen reader users lose their place (WCAG 2.4.3 Focus Order).
+   * Focus is only reclaimed when the closing dialog actually dropped it, so an element the user moved
+   * to while the dialog was open keeps focus.
+   * Defaults to `false` — dialogs that are never focused, such as hover tooltips, must not move focus.
+   */
+  shouldReturnFocusOnClose?: boolean;
+  /**
    * If true, provides a LayerProvider context for nested dialogs to render correctly.
    * This is useful when you have components that use Dialog internally (like Dropdown)
    * inside another Dialog, ensuring proper z-index stacking and click-outside behavior.
