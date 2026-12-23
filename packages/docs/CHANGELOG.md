@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.6.3](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.2...@vibe/docs@4.6.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DatePicker:** add hasDescriptiveNavigationLabels to name the month buttons "Previous month" / "Next month" ([#3663](https://github.com/mondaycom/vibe/issues/3663)) ([8d519d0](https://github.com/mondaycom/vibe/commit/8d519d0ea4e0dcd4302ac1225df9778906de56c1))
+* **Tabs:** let TabList be named and label each TabPanel by its Tab ([#3660](https://github.com/mondaycom/vibe/issues/3660)) ([2a1da25](https://github.com/mondaycom/vibe/commit/2a1da25b3705a8eaf909e9a02d0f44e3921ef321))
+
+
+
+
+
 ## [4.6.2](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.1...@vibe/docs@4.6.2) (2026-12-23)
 
 

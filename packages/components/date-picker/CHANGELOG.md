@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.26](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.25...@vibe/date-picker@4.0.26) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DatePicker:** add hasDescriptiveNavigationLabels to name the month buttons "Previous month" / "Next month" ([#3663](https://github.com/mondaycom/vibe/issues/3663)) ([8d519d0](https://github.com/mondaycom/vibe/commit/8d519d0ea4e0dcd4302ac1225df9778906de56c1))
+
+
+
+
+
 ## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.24...@vibe/date-picker@4.0.25) (2026-12-23)
 
 **Note:** Version bump only for package @vibe/date-picker

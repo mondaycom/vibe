@@ -1,6 +1,6 @@
 {
   "name": "@vibe/core",
-  "version": "4.5.55",
+  "version": "4.5.56",
   "description": "Official monday.com UI resources for application development in React.js",
   "repository": {
     "type": "git",
@@ -108,7 +108,7 @@
     "@vibe/color-picker": "4.0.20",
     "@vibe/combobox": "4.0.17",
     "@vibe/counter": "4.0.19",
-    "@vibe/date-picker": "4.0.25",
+    "@vibe/date-picker": "4.0.26",
     "@vibe/dialog": "4.2.1",
     "@vibe/divider": "4.0.12",
     "@vibe/dropdown": "4.2.15",
@@ -139,7 +139,7 @@
     "@vibe/split-button": "4.0.18",
     "@vibe/style": "4.4.0",
     "@vibe/table": "4.0.17",
-    "@vibe/tabs": "4.0.20",
+    "@vibe/tabs": "4.0.21",
     "@vibe/text-inputs": "4.0.20",
     "@vibe/text-with-highlight": "4.0.20",
     "@vibe/theme-provider": "4.0.17",

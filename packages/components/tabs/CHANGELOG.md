@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/tabs@4.0.20...@vibe/tabs@4.0.21) (2026-12-23)
+
+
+### Bug Fixes
+
+* **Tabs:** let TabList be named and label each TabPanel by its Tab ([#3660](https://github.com/mondaycom/vibe/issues/3660)) ([2a1da25](https://github.com/mondaycom/vibe/commit/2a1da25b3705a8eaf909e9a02d0f44e3921ef321))
+
+
+
+
+
 ## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/tabs@4.0.19...@vibe/tabs@4.0.20) (2026-12-23)
 
 
