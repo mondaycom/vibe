@@ -8,6 +8,7 @@ export type MenuChild = ReactElement & {
   type?: {
     isSelectable?: boolean;
     isMenuChild?: boolean;
+    isMenuTitle?: boolean;
     isMenu?: boolean;
     supportFocusOnMount?: boolean;
   };

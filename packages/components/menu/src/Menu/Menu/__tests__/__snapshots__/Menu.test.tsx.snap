@@ -2,7 +2,7 @@
 
 exports[`Snapshots > renders correctly with children 1`] = `
 <ul
-  aria-label="Menu"
+  aria-labelledby="menu-2-item-0"
   className="menu medium dummy-class-name"
   data-testid="menu"
   data-vibe="Menu"
@@ -13,18 +13,19 @@ exports[`Snapshots > renders correctly with children 1`] = `
   role="menu"
   tabIndex={0}
 >
-  <div
-    className="typography secondary start singleLineEllipsis text text2Normal title"
+  <li
+    aria-hidden={true}
+    className="typography secondary start singleLineEllipsis text text2Normal title titleListItem"
     data-testid="menu-title_menu-2-item-0"
   >
-    <label
+    <span
       className="titleCaption titleCaptionBottom"
       data-testid="menu-title-caption_menu-2-item-0"
       id="menu-2-item-0"
     >
       my title
-    </label>
-  </div>
+    </span>
+  </li>
   <li
     aria-selected={true}
     className="typography primary start singleLineEllipsis text text2Normal item focused initialSelected"

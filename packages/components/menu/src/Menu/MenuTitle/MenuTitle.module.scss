@@ -5,6 +5,11 @@
   padding-block: 1px;
 }
 
+// Applied only when the title renders as an li, so it keeps the original div's marker-less look.
+.titleListItem {
+  list-style: none;
+}
+
 .titleCaption {
   color: var(--icon-color);
   margin: var(--space-8) 0;

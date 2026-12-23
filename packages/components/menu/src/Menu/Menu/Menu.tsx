@@ -94,7 +94,7 @@ const Menu = forwardRef(
       className,
       size = SIZES.MEDIUM,
       tabIndex = 0,
-      "aria-label": ariaLabel = "Menu",
+      "aria-label": ariaLabelProp,
       "aria-describedby": ariaDescribedBy,
       children: originalChildren,
       isVisible = true,
@@ -223,6 +223,14 @@ const Menu = forwardRef(
       }
     });
 
+    // A captioned MenuTitle at the top names the menu (the title itself is hidden from assistive technology)
+    const leadingChild = children[0];
+    const leadingTitleId =
+      !ariaLabelProp && leadingChild?.type?.isMenuTitle && (leadingChild.props as { caption?: unknown }).caption
+        ? generateMenuItemId(overrideId, leadingChild, 0)
+        : undefined;
+    const ariaLabel = leadingTitleId ? undefined : ariaLabelProp ?? "Menu";
+
     return (
       <ul
         onFocus={focusWithinProps?.onFocus}
@@ -234,6 +242,7 @@ const Menu = forwardRef(
         ref={mergedRef}
         tabIndex={tabIndex}
         aria-label={ariaLabel}
+        aria-labelledby={leadingTitleId}
         role="menu"
         aria-describedby={ariaDescribedBy}
         onMouseOver={onMouseMove}
