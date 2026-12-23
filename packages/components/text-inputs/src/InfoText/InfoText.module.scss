@@ -1,4 +1,7 @@
 .infoText {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-4);
   color: var(--secondary-text-color);
 
   &.error {
@@ -16,4 +19,9 @@
   &.readOnly {
     color: var(--secondary-text-color);
   }
+}
+
+.statusIcon {
+  flex-shrink: 0;
+  margin-block-start: 2px;
 }

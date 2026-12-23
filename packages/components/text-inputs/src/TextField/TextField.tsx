@@ -5,6 +5,7 @@ import { Icon } from "@vibe/icon";
 import { Loader } from "@vibe/loader";
 import { Text } from "@vibe/typography";
 import FieldLabel from "../FieldLabel/FieldLabel";
+import InfoText from "../InfoText/InfoText";
 import { FEEDBACK_CLASSES, SIZE_MAPPER, TextFieldAriaLabel } from "./TextFieldConstants";
 import { type TextFieldType, type TextFieldSize } from "./TextField.types";
 import {
@@ -481,9 +482,12 @@ const TextField = forwardRef(
           {shouldShowExtraText && (
             <Text type="text2" color="secondary" className={cx(styles.subTextContainer)}>
               {hasValidationText && (
-                <span id={validationTextId} className={cx(styles.subTextContainerStatus)}>
-                  {showRequiredError ? requiredErrorText : validation.text}
-                </span>
+                <InfoText
+                  id={validationTextId}
+                  text={showRequiredError ? requiredErrorText : validation.text}
+                  error={showRequiredError || validation?.status === "error"}
+                  success={validation?.status === "success"}
+                />
               )}
               {showCharCount && (
                 <span className={cx(styles.counter)} aria-label={TextFieldAriaLabel.CHAR}>
