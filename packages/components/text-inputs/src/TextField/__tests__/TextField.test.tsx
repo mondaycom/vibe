@@ -348,7 +348,9 @@ describe("TextField Tests", () => {
       const input = container.querySelector("#described");
 
       expect(input.getAttribute("aria-describedby")).toBe("described-validation-text");
-      expect(container.querySelector("#described-validation-text").textContent).toBe("Invalid Email");
+      const validation = container.querySelector("#described-validation-text");
+      expect(validation).toHaveTextContent("Invalid Email");
+      expect(validation.querySelector("svg")).toBeInTheDocument();
     });
 
     it("should associate the required error text once the field is blurred while empty", () => {
@@ -361,7 +363,7 @@ describe("TextField Tests", () => {
       });
 
       expect(input.getAttribute("aria-describedby")).toBe("described-validation-text");
-      expect(container.querySelector("#described-validation-text").textContent).toBe("This field is required");
+      expect(container.querySelector("#described-validation-text")).toHaveTextContent("This field is required");
     });
 
     it("should compose the validation text id with the max length hint id", () => {

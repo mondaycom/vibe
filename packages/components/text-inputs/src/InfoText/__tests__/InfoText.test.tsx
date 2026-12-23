@@ -27,10 +27,24 @@ describe("InfoText", () => {
     expect(element).toHaveClass("error");
   });
 
+  it("should show the Warning icon next to error helper text", () => {
+    const { container } = render(<InfoText id={MOCK_ID} text="Error message" error />);
+    expect(container.querySelector("svg")).toBeInTheDocument();
+    expect(screen.getByText("Error message")).toBeInTheDocument();
+  });
+
   it("should apply success styling when success prop is true", () => {
     render(<InfoText id={MOCK_ID} text="Success message" success />);
     const element = screen.getByText("Success message");
     expect(element).toHaveClass("success");
+  });
+
+  it("should not show a Warning icon for success or default helper text", () => {
+    const { container, rerender } = render(<InfoText id={MOCK_ID} text="Success message" success />);
+    expect(container.querySelector("svg")).not.toBeInTheDocument();
+
+    rerender(<InfoText id={MOCK_ID} text={MOCK_TEXT} />);
+    expect(container.querySelector("svg")).not.toBeInTheDocument();
   });
 
   it("should apply disabled styling when disabled prop is true", () => {

@@ -6,6 +6,7 @@ import { type TextAreaProps, type TextAreaSize } from "./TextArea.types";
 import { Text } from "@vibe/typography";
 import { Flex } from "@vibe/layout";
 import { HiddenText } from "@vibe/a11y";
+import InfoText from "../InfoText/InfoText";
 
 const DEFAULT_ROWS: Record<TextAreaSize, number> = {
   small: 3,
@@ -99,9 +100,14 @@ const TextArea = forwardRef(
         {(showCharCount || helpText) && (
           <Flex gap="xs" justify="space-between" className={cx(styles.subTextContainer)}>
             {helpText && (
-              <Text className={cx(styles.helpText)} color="inherit" id={helpTextId}>
-                {helpText}
-              </Text>
+              <InfoText
+                id={helpTextId}
+                text={helpText}
+                error={isErrorState}
+                success={!!success && !isErrorState}
+                disabled={disabled}
+                readOnly={readOnly}
+              />
             )}
             {showCharCount && (
               <>

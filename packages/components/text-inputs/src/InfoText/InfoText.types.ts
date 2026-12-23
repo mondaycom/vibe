@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export interface InfoTextProps {
   /**
    * The ID of the associated form element for aria-describedby.
@@ -6,7 +8,7 @@ export interface InfoTextProps {
   /**
    * The text content to display.
    */
-  text: string;
+  text: ReactNode;
   /**
    * If true, applies error styling to the info text.
    */
