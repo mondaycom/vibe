@@ -20,7 +20,8 @@ import {
   type VibeComponentProps,
   keyCodes,
   getStyle,
-  useMergeRef
+  useMergeRef,
+  PORTALED_SUB_MENU_SELECTOR
 } from "@vibe/shared";
 import {
   type DialogAnimationType,
@@ -109,6 +110,8 @@ export interface DialogContentProps extends VibeComponentProps {
   onContextMenu?: (e: React.MouseEvent) => void;
 }
 
+const PORTALED_SUB_MENU_SELECTORS = [PORTALED_SUB_MENU_SELECTOR];
+
 const DialogContent = forwardRef<HTMLElement, DialogContentProps>(
   (
     {
@@ -167,8 +170,13 @@ const DialogContent = forwardRef<HTMLElement, DialogContentProps>(
     useKeyEvent({ keys: ESCAPE_KEYS, callback: escapeCallback });
 
     // Watch the wrapper ref to include padding area, tooltip arrows, and nested Dialogs
-    useClickOutside({ callback: onOutsideClick, ref: wrapperRef });
-    useClickOutside({ eventName: "contextmenu", callback: overrideOnContextMenu, ref: wrapperRef });
+    useClickOutside({ callback: onOutsideClick, ref: wrapperRef, ignoreClasses: PORTALED_SUB_MENU_SELECTORS });
+    useClickOutside({
+      eventName: "contextmenu",
+      callback: overrideOnContextMenu,
+      ref: wrapperRef,
+      ignoreClasses: PORTALED_SUB_MENU_SELECTORS
+    });
     const selectorToDisable = typeof disableContainerScroll === "string" ? disableContainerScroll : containerSelector;
     const { disableScroll, enableScroll } = useDisableScroll(selectorToDisable);
 

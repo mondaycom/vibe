@@ -44,6 +44,14 @@ export interface TabListProps extends VibeComponentProps {
    */
   tabPanelIds?: string[];
   /**
+   * Accessible name for the tab list, applied to the `role="tablist"` element.
+   */
+  "aria-label"?: string;
+  /**
+   * The id of the element that labels the tab list, applied to the `role="tablist"` element.
+   */
+  "aria-labelledby"?: string;
+  /**
    * The child elements representing tabs.
    */
   children?: ReactElement<TabProps>[];
@@ -59,6 +67,8 @@ const TabList: FC<TabListProps> = forwardRef(
       size,
       stretchedUnderline = false,
       tabPanelIds = [],
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
       children,
       "data-testid": dataTestId
     },
@@ -128,7 +138,8 @@ const TabList: FC<TabListProps> = forwardRef(
       getItemByIndex,
       onItemClicked: onTabClick,
       disabledIndexes,
-      circularNavigation: true
+      circularNavigation: true,
+      navigationStartIndex: activeTabState
     });
 
     // Focus management: when focusIndex changes during keyboard navigation, focus the focused tab
@@ -172,7 +183,13 @@ const TabList: FC<TabListProps> = forwardRef(
         id={id}
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.TAB_LIST, id)}
       >
-        <ul ref={ulRef} className={cx(styles.tabsList, [getStyle(styles, size)])} role="tablist">
+        <ul
+          ref={ulRef}
+          className={cx(styles.tabsList, [getStyle(styles, size)])}
+          role="tablist"
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+        >
           {tabsToRender}
         </ul>
       </div>

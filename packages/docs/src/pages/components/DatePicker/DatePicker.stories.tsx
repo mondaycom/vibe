@@ -81,6 +81,25 @@ export const WithFullDateDayLabels = {
   name: "With Full Date Day Labels"
 };
 
+export const WithDescriptiveNavigationLabels = {
+  render: () => {
+    const [date, setDate] = useState(new Date("2023-05-01"));
+
+    return (
+      <DialogContentContainer>
+        <DatePicker
+          id="descriptive-navigation-labels-date-picker"
+          date={date}
+          onDateChange={setDate}
+          hasDescriptiveNavigationLabels
+        />
+      </DialogContentContainer>
+    );
+  },
+
+  name: "With Descriptive Navigation Labels"
+};
+
 export const WithLocale = {
   render: () => {
     // import ja from 'date-fns/locale/ja';

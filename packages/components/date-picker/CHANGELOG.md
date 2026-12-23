@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.24...@vibe/date-picker@4.0.25) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.24](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.23...@vibe/date-picker@4.0.24) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.22...@vibe/date-picker@4.0.23) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.21...@vibe/date-picker@4.0.22) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
 ## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.20...@vibe/date-picker@4.0.21) (2026-12-22)
 
 

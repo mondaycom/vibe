@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.17...@vibe/avatar-group@4.0.18) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.16...@vibe/avatar-group@4.0.17) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.15...@vibe/avatar-group@4.0.16) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/avatar-group
+
+
+
+
+
 ## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/avatar-group@4.0.14...@vibe/avatar-group@4.0.15) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/avatar-group

@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/tabs@4.0.19...@vibe/tabs@4.0.20) (2026-12-23)
+
+
+### Bug Fixes
+
+* **TabList:** move the first arrow key press from the selected tab ([#3659](https://github.com/mondaycom/vibe/issues/3659)) ([adbb0ca](https://github.com/mondaycom/vibe/commit/adbb0caa1427163f0247c4e90ebd167a261ab910))
+
+
+
+
+
+## [4.0.19](https://github.com/mondaycom/vibe/compare/@vibe/tabs@4.0.18...@vibe/tabs@4.0.19) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/tabs
+
+
+
+
+
 ## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/tabs@4.0.17...@vibe/tabs@4.0.18) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/tabs

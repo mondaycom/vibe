@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.12](https://github.com/mondaycom/vibe/compare/@vibe/a11y@4.0.11...@vibe/a11y@4.0.12) (2026-12-23)
+
+
+### Bug Fixes
+
+* **TabList:** move the first arrow key press from the selected tab ([#3659](https://github.com/mondaycom/vibe/issues/3659)) ([adbb0ca](https://github.com/mondaycom/vibe/commit/adbb0caa1427163f0247c4e90ebd167a261ab910))
+
+
+
+
+
+## [4.0.11](https://github.com/mondaycom/vibe/compare/@vibe/a11y@4.0.10...@vibe/a11y@4.0.11) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/a11y
+
+
+
+
+
 ## [4.0.10](https://github.com/mondaycom/vibe/compare/@vibe/a11y@4.0.9...@vibe/a11y@4.0.10) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/a11y

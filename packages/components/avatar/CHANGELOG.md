@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.24...@vibe/avatar@4.0.25) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/avatar
+
+
+
+
+
+## [4.0.24](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.23...@vibe/avatar@4.0.24) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/avatar
+
+
+
+
+
+## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.22...@vibe/avatar@4.0.23) (2026-12-22)
+
+
+### Bug Fixes
+
+* **a11y:** Avatar (type="icon") — AvatarContent passes aria-label to Icon, which only reads `label`, so the icon renders  ([#3594](https://github.com/mondaycom/vibe/issues/3594)) ([b336693](https://github.com/mondaycom/vibe/commit/b3366934eace249996bcfc380bbdae2cbd190956))
+
+
+
+
+
 ## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.21...@vibe/avatar@4.0.22) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/avatar

@@ -65,7 +65,9 @@ import { TextField } from "@vibe/core";
       associate with search results.
     </>,
     <>
-      Character counting with <code>showCharCount</code> automatically provides accessibility labels for screen readers.
+      When <code>showCharCount</code> is used with <code>maxLength</code>, the current count and limit (e.g. "5 out of
+      20") stay up to date as the user types and are exposed as the input's description through{" "}
+      <code>aria-describedby="&#123;id&#125;-char-count-text"</code>.
     </>
   ]}
 />

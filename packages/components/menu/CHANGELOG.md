@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.1.1](https://github.com/mondaycom/vibe/compare/@vibe/menu@4.1.0...@vibe/menu@4.1.1) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/menu
+
+
+
+
+
+# [4.1.0](https://github.com/mondaycom/vibe/compare/@vibe/menu@4.0.16...@vibe/menu@4.1.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **a11y:** MenuItem — aria-haspopup is a hardcoded boolean `true` whenever children are present, with no prop to emit "di ([#3582](https://github.com/mondaycom/vibe/issues/3582)) ([5022b99](https://github.com/mondaycom/vibe/commit/5022b996cf0551841bc452e8255073da4e9be4d8))
+
+
+### Features
+
+* **MenuItem:** add shouldPortalSubMenu so submenus escape clipping containers ([#3577](https://github.com/mondaycom/vibe/issues/3577)) ([84bf362](https://github.com/mondaycom/vibe/commit/84bf3622d025b01e218e2451ff340d8326f4981a))
+
+
+
+
+
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/menu@4.0.15...@vibe/menu@4.0.16) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/menu
+
+
+
+
+
 ## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/menu@4.0.14...@vibe/menu@4.0.15) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/menu

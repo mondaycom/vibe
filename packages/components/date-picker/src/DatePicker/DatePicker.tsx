@@ -69,14 +69,15 @@ const DatePicker: FC<DatePickerProps> = ({
   showWeekNumber,
   isDateDisabled,
   locale,
-  nextButtonAriaLabel = "Next",
-  prevButtonAriaLabel = "Previous",
+  nextButtonAriaLabel,
+  prevButtonAriaLabel,
   monthSelectionAriaLabel = "Month",
   yearSelectionAriaLabel = "Year",
   dropdownsClassName,
   intent = "to",
   dialogContainerSelector,
-  hasFullDateDayLabels = false
+  hasFullDateDayLabels = false,
+  hasDescriptiveNavigationLabels = false
 }) => {
   const selected = useMemo(() => (mode === "single" ? date : { from: date, to: endDate }), [date, endDate, mode]);
   const [displayMonth, setDisplayMonth] = useState(date || new Date());
@@ -117,12 +118,16 @@ const DatePicker: FC<DatePickerProps> = ({
     [date, intent, mode, onDateChange, selected]
   );
 
+  const resolvedNextButtonAriaLabel = nextButtonAriaLabel ?? (hasDescriptiveNavigationLabels ? "Next month" : "Next");
+  const resolvedPrevButtonAriaLabel =
+    prevButtonAriaLabel ?? (hasDescriptiveNavigationLabels ? "Previous month" : "Previous");
+
   const DatePickerHeaderContextValue = useMemo<DatePickerHeaderProps>(
     () => ({
       setDisplayMonth,
       locale,
-      nextButtonAriaLabel,
-      prevButtonAriaLabel,
+      nextButtonAriaLabel: resolvedNextButtonAriaLabel,
+      prevButtonAriaLabel: resolvedPrevButtonAriaLabel,
       monthSelectionAriaLabel,
       yearSelectionAriaLabel,
       dropdownsClassName,
@@ -131,9 +136,9 @@ const DatePicker: FC<DatePickerProps> = ({
     [
       locale,
       monthSelectionAriaLabel,
-      nextButtonAriaLabel,
+      resolvedNextButtonAriaLabel,
       setDisplayMonth,
-      prevButtonAriaLabel,
+      resolvedPrevButtonAriaLabel,
       yearSelectionAriaLabel,
       dropdownsClassName,
       dialogContainerSelector

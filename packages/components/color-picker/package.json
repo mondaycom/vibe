@@ -1,6 +1,6 @@
 {
   "name": "@vibe/color-picker",
-  "version": "4.0.18",
+  "version": "4.0.20",
   "description": "Vibe sub-package for ColorPicker component",
   "repository": {
     "type": "git",
@@ -38,14 +38,14 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/a11y": "4.0.10",
-    "@vibe/button": "4.0.21",
-    "@vibe/clickable": "4.0.18",
-    "@vibe/dialog": "4.1.23",
-    "@vibe/icon": "4.0.15",
+    "@vibe/a11y": "4.0.12",
+    "@vibe/button": "4.0.22",
+    "@vibe/clickable": "4.0.19",
+    "@vibe/dialog": "4.2.1",
+    "@vibe/icon": "4.0.16",
     "@vibe/icons": "4.2.1",
-    "@vibe/shared": "4.0.13",
-    "@vibe/tooltip": "4.0.29",
+    "@vibe/shared": "4.1.0",
+    "@vibe/tooltip": "4.0.31",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"
   },

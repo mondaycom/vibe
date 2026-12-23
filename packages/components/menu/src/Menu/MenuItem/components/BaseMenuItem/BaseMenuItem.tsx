@@ -39,13 +39,17 @@ const BaseMenuItem = forwardRef(
       splitMenuItem = false,
       children,
       submenuPosition = "right",
-      autoAdjustOnSubMenuContentResize
+      autoAdjustOnSubMenuContentResize,
+      shouldPortalSubMenu,
+      "aria-haspopup": ariaHasPopup
     }: BaseMenuItemProps,
     ref: React.ForwardedRef<HTMLElement>
   ) => {
     const isActive = activeItemIndex === index;
     const isSubMenuOpen = isActive && hasOpenSubMenu;
     const shouldShowSubMenu = !disabled && Boolean(subMenu) && isParentMenuVisible && isSubMenuOpen;
+    // MenuItemSubMenu renders nothing for a non-Menu child, so it must not be announced as a popup
+    const hasValidSubMenu = Boolean(subMenu?.type?.isMenu);
 
     const anchorRef = useRef(null);
     const splitMenuItemIconButtonRef = useRef(null);
@@ -120,8 +124,9 @@ const BaseMenuItem = forwardRef(
         id={id}
         element="li"
         type="text2"
-        aria-haspopup={subMenu ? true : undefined}
-        aria-expanded={subMenu ? shouldShowSubMenu : undefined}
+        aria-haspopup={ariaHasPopup ?? (hasValidSubMenu ? true : undefined)}
+        aria-expanded={hasValidSubMenu ? shouldShowSubMenu : undefined}
+        aria-owns={hasValidSubMenu && shouldPortalSubMenu && id ? `${id}-sub-menu` : undefined}
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_ITEM, index)}
         className={cx(styles.item, className, {
           [styles.disabled]: disabled,
@@ -149,12 +154,14 @@ const BaseMenuItem = forwardRef(
               disabled={disabled}
             />
             <MenuItemSubMenu
+              id={id ? `${id}-sub-menu` : undefined}
               anchorRef={anchorRef}
               open={shouldShowSubMenu}
               onClose={closeSubMenu}
               autoFocusOnMount={!useDocumentEventListeners}
               submenuPosition={submenuPosition}
               autoAdjustOnSubMenuContentResize={autoAdjustOnSubMenuContentResize}
+              shouldPortalSubMenu={shouldPortalSubMenu}
             >
               {subMenu}
             </MenuItemSubMenu>

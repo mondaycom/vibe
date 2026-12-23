@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/empty-state@4.0.16...@vibe/empty-state@4.0.17) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/empty-state
+
+
+
+
+
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/empty-state@4.0.15...@vibe/empty-state@4.0.16) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/empty-state
+
+
+
+
+
 ## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/empty-state@4.0.14...@vibe/empty-state@4.0.15) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/empty-state

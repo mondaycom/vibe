@@ -1,6 +1,6 @@
 {
   "name": "@vibe/date-picker",
-  "version": "4.0.21",
+  "version": "4.0.25",
   "description": "Vibe sub-package for DatePicker component",
   "repository": {
     "type": "git",
@@ -38,11 +38,11 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/dropdown": "4.2.11",
-    "@vibe/icon-button": "4.0.29",
+    "@vibe/dropdown": "4.2.15",
+    "@vibe/icon-button": "4.0.31",
     "@vibe/icons": "4.2.1",
-    "@vibe/layout": "4.0.19",
-    "@vibe/shared": "4.0.13",
+    "@vibe/layout": "4.0.20",
+    "@vibe/shared": "4.1.0",
     "@vibe/style": "4.4.0",
     "classnames": "^2.5.1",
     "date-fns": "^2.30.0",

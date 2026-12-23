@@ -1,6 +1,6 @@
 {
   "name": "@vibe/text-inputs",
-  "version": "4.0.17",
+  "version": "4.0.20",
   "description": "Vibe sub-package for TextField, TextArea, NumberField, FieldLabel and InfoText components",
   "repository": {
     "type": "git",
@@ -38,19 +38,19 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/a11y": "4.0.10",
-    "@vibe/base": "4.0.17",
-    "@vibe/clickable": "4.0.18",
-    "@vibe/hooks": "4.0.17",
-    "@vibe/icon": "4.0.15",
-    "@vibe/icon-button": "4.0.29",
+    "@vibe/a11y": "4.0.12",
+    "@vibe/base": "4.0.18",
+    "@vibe/clickable": "4.0.19",
+    "@vibe/hooks": "4.1.0",
+    "@vibe/icon": "4.0.16",
+    "@vibe/icon-button": "4.0.31",
     "@vibe/icons": "4.2.1",
-    "@vibe/layout": "4.0.19",
-    "@vibe/loader": "4.0.13",
-    "@vibe/shared": "4.0.13",
+    "@vibe/layout": "4.0.20",
+    "@vibe/loader": "4.0.14",
+    "@vibe/shared": "4.1.0",
     "@vibe/style": "4.4.0",
-    "@vibe/tooltip": "4.0.29",
-    "@vibe/typography": "4.0.29",
+    "@vibe/tooltip": "4.0.31",
+    "@vibe/typography": "4.0.31",
     "classnames": "^2.5.1"
   },
   "devDependencies": {

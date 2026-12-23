@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.2.1](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.2.0...@vibe/dialog@4.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DialogContentContainer:** omit aria-labelledby/aria-describedby when not provided ([#3656](https://github.com/mondaycom/vibe/issues/3656)) ([6f05807](https://github.com/mondaycom/vibe/commit/6f05807020a0b557c23547631ac5d84c21d15310))
+
+
+
+
+
+# [4.2.0](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.1.23...@vibe/dialog@4.2.0) (2026-12-23)
+
+
+### Features
+
+* **MenuItem:** add shouldPortalSubMenu so submenus escape clipping containers ([#3577](https://github.com/mondaycom/vibe/issues/3577)) ([84bf362](https://github.com/mondaycom/vibe/commit/84bf3622d025b01e218e2451ff340d8326f4981a))
+
+
+
+
+
 ## [4.1.23](https://github.com/mondaycom/vibe/compare/@vibe/dialog@4.1.22...@vibe/dialog@4.1.23) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/dialog

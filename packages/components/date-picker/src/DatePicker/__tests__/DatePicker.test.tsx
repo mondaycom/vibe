@@ -122,6 +122,43 @@ describe("DatePicker tests", () => {
     expect(selectedDay).toHaveAttribute("aria-selected", "true");
   });
 
+  describe("month navigation button accessible names", () => {
+    it("should name the navigation buttons 'Previous' and 'Next' by default", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17) });
+
+      expect(screen.getByRole("button", { name: "Previous" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Next" })).toBeInTheDocument();
+    });
+
+    it("should include the navigation unit when hasDescriptiveNavigationLabels is set", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasDescriptiveNavigationLabels: true });
+
+      expect(screen.getByRole("button", { name: "Previous month" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Next month" })).toBeInTheDocument();
+    });
+
+    it("should let explicit labels override hasDescriptiveNavigationLabels", () => {
+      renderDatePicker({
+        date: new Date(1992, 2, 17),
+        hasDescriptiveNavigationLabels: true,
+        prevButtonAriaLabel: "前の月",
+        nextButtonAriaLabel: "次の月"
+      });
+
+      expect(screen.getByRole("button", { name: "前の月" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "次の月" })).toBeInTheDocument();
+    });
+
+    it("should still navigate months when the descriptive labels are used", () => {
+      renderDatePicker({ date: new Date(1992, 2, 17), hasDescriptiveNavigationLabels: true });
+
+      fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+
+      expect(screen.getByText("Apr")).toBeInTheDocument();
+      expect(screen.getByText("1992")).toBeInTheDocument();
+    });
+  });
+
   it("should support locale", () => {
     const date = new Date(1992, 2, 17);
     renderDatePicker({ date, locale: ja });

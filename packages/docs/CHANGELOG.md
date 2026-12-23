@@ -3,6 +3,56 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.6.2](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.1...@vibe/docs@4.6.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DialogContentContainer:** omit aria-labelledby/aria-describedby when not provided ([#3656](https://github.com/mondaycom/vibe/issues/3656)) ([6f05807](https://github.com/mondaycom/vibe/commit/6f05807020a0b557c23547631ac5d84c21d15310))
+
+
+
+
+
+## [4.6.1](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.0...@vibe/docs@4.6.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **List:** support role="link" rows (keyboard reachable, named, real anchors) ([#3650](https://github.com/mondaycom/vibe/issues/3650)) ([34b4ae1](https://github.com/mondaycom/vibe/commit/34b4ae1045ec254dc6a5c0a3125da971e86a3bad))
+* **TextField:** describe the input with its character count and limit ([#3587](https://github.com/mondaycom/vibe/issues/3587)) ([ba8d858](https://github.com/mondaycom/vibe/commit/ba8d8587709ea8e8b2cf41325b8976b9c5272734))
+
+
+
+
+
+# [4.6.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.5.0...@vibe/docs@4.6.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **a11y:** MenuItem — aria-haspopup is a hardcoded boolean `true` whenever children are present, with no prop to emit "di ([#3582](https://github.com/mondaycom/vibe/issues/3582)) ([5022b99](https://github.com/mondaycom/vibe/commit/5022b996cf0551841bc452e8255073da4e9be4d8))
+
+
+### Features
+
+* **MenuItem:** add shouldPortalSubMenu so submenus escape clipping containers ([#3577](https://github.com/mondaycom/vibe/issues/3577)) ([84bf362](https://github.com/mondaycom/vibe/commit/84bf3622d025b01e218e2451ff340d8326f4981a))
+
+
+
+
+
+# [4.5.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.11...@vibe/docs@4.5.0) (2026-12-22)
+
+
+### Features
+
+* **BreadcrumbsBar:** accept aria-label and aria-labelledby to name the navigation landmark ([#3581](https://github.com/mondaycom/vibe/issues/3581)) ([e1fc296](https://github.com/mondaycom/vibe/commit/e1fc29689c2aa76feee9114a92e1404a1ee308b4))
+
+
+
+
+
 ## [4.4.11](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.10...@vibe/docs@4.4.11) (2026-12-22)
 
 

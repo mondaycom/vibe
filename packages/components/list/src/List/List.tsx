@@ -103,8 +103,14 @@ const List = forwardRef(
     const Component = component;
 
     const updateFocusedItem = useCallback((id: string) => {
-      setFocusIndex(getListItemIndexById(childrenRefs, id));
-      componentRef?.current?.setAttribute("aria-activedescendant", id);
+      const index = getListItemIndexById(childrenRefs, id);
+      setFocusIndex(index);
+      // Links take DOM focus through the roving tabindex and aren't valid active descendants.
+      if (childrenRefs.current[index]?.getAttribute("role") === "link") {
+        componentRef?.current?.removeAttribute("aria-activedescendant");
+      } else {
+        componentRef?.current?.setAttribute("aria-activedescendant", id);
+      }
     }, []);
 
     const onUpDownArrows = useCallback(
@@ -167,7 +173,8 @@ const List = forwardRef(
           if (!React.isValidElement(child)) {
             return child;
           }
-          const id = (child.props as ListItemProps).id || `${overrideId}-item-${index}`;
+          const childProps = child.props as ListItemProps;
+          const id = childProps.id || `${overrideId}-item-${index}`;
           const currentRef = childrenRefs.current[index];
           const isFocusableItem = currentRef === undefined || currentRef === null || isListItem(currentRef);
           return React.cloneElement(child, {
@@ -175,8 +182,12 @@ const List = forwardRef(
             ref: ref => (childrenRefs.current[index] = ref),
             tabIndex: focusIndex === index && isFocusableItem ? 0 : -1,
             id,
-            component: getListItemComponentType(component),
-            role: (child.props as ListItemProps).role
+            // A link row keeps its own element (e.g. "a"); other items follow the list's element.
+            component:
+              childProps.role === "link" && childProps.component
+                ? childProps.component
+                : getListItemComponentType(component),
+            role: childProps.role
           });
         };
         override = React.Children.map(override, (child, childIndex) => {

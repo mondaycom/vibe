@@ -3,6 +3,41 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/list@4.0.16...@vibe/list@4.0.17) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/list
+
+
+
+
+
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/list@4.0.15...@vibe/list@4.0.16) (2026-12-23)
+
+
+### Bug Fixes
+
+* **List:** support role="link" rows (keyboard reachable, named, real anchors) ([#3650](https://github.com/mondaycom/vibe/issues/3650)) ([34b4ae1](https://github.com/mondaycom/vibe/commit/34b4ae1045ec254dc6a5c0a3125da971e86a3bad))
+
+
+
+
+
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/list@4.0.14...@vibe/list@4.0.15) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/list
+
+
+
+
+
+## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/list@4.0.13...@vibe/list@4.0.14) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/list
+
+
+
+
+
 ## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/list@4.0.12...@vibe/list@4.0.13) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/list
