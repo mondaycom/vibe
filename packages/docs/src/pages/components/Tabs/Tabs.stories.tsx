@@ -16,7 +16,7 @@ export default {
 export const Overview = {
   render: (args: TabProps) => (
     <TabsContext id="overview-tabs" {...args}>
-      <TabList id="overview-tab-list">
+      <TabList id="overview-tab-list" aria-label="Overview tabs">
         <Tab id="overview-tab-first">First</Tab>
         <Tab id="overview-tab-second">Second</Tab>
         <Tab id="overview-tab-third">Third</Tab>
@@ -53,7 +53,7 @@ export const Overview = {
 export const Default = {
   render: () => (
     <TabsContext id="default-tabs">
-      <TabList id="default-tab-list">
+      <TabList id="default-tab-list" aria-label="Default tabs">
         <Tab id="default-tab-first">First</Tab>
         <Tab id="default-tab-second">Second</Tab>
         <Tab id="default-tab-third">Third</Tab>

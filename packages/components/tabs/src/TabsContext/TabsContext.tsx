@@ -64,6 +64,18 @@ const TabsContext: FC<TabsContextProps> = forwardRef(
       return ids;
     }, [children]);
 
+    const tabIds = useMemo(() => {
+      const ids: string[] = [];
+      React.Children.forEach(children, (child: TabsChild) => {
+        if (child.type.isTabList) {
+          React.Children.forEach(child.props.children, (tabChild: ReactElement, index: number) => {
+            ids[index] = tabChild?.props?.id;
+          });
+        }
+      });
+      return ids;
+    }, [children]);
+
     return (
       <div
         ref={mergedRef}
@@ -82,7 +94,7 @@ const TabsContext: FC<TabsContextProps> = forwardRef(
           }
           if (child.type.isTabPanels) {
             const animationDirection = previousActiveTabIdState < activeTabIdState ? "ltr" : "rtl";
-            return React.cloneElement(child, { activeTabId: activeTabIdState, animationDirection });
+            return React.cloneElement(child, { activeTabId: activeTabIdState, animationDirection, tabIds });
           }
           return child;
         })}
