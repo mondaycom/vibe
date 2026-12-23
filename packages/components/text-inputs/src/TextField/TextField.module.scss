@@ -84,6 +84,19 @@
   border-color: var(--primary-text-color);
 }
 
+.textField .inputWrapper:has(> .input:focus-visible) {
+  @include focus-style-css();
+}
+
+.textField .inputWrapper:has(> .input.round:focus-visible) {
+  border-radius: 50px;
+}
+
+.textField .inputWrapper:has(> .input.square:focus-visible),
+.textField .inputWrapper:has(> .input.onlyUnderline:focus-visible) {
+  border-radius: 0;
+}
+
 .textField .inputWrapper .input:focus,
 .textField .inputWrapper .input:active,
 .textField .inputWrapper .input.inputActive {
