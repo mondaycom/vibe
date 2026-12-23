@@ -99,6 +99,37 @@
     cursor: default;
   }
 
+  .clickableContent {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    cursor: pointer;
+
+    // the chip draws the ring instead (see :has() below)
+    @supports selector(:has(*)) {
+      &:focus-visible {
+        box-shadow: none;
+      }
+    }
+
+    // fallback without :has(): the chip clips its children, so the ring is drawn inside the button's own box
+    @supports not selector(:has(*)) {
+      @include focus-style-inset;
+    }
+
+    &.disabled {
+      cursor: default;
+    }
+  }
+
+  // the chip draws the same ring as a clickable chip while its content button has keyboard focus
+  &:has(> .clickableContent:focus-visible) {
+    @include focus-style-css;
+  }
+
   &.clickable {
     @include clickable;
     &.disabled {

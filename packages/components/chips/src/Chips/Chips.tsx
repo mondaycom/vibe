@@ -20,7 +20,7 @@ import { Text } from "@vibe/typography";
 import { type SubIcon } from "@vibe/icon";
 import { useClickableProps } from "@vibe/clickable";
 import styles from "./Chips.module.scss";
-import { type ChipsSize } from "./Chips.types";
+import { type ChipsClickableTarget, type ChipsSize } from "./Chips.types";
 
 const CHIPS_AVATAR_SIZE = 18;
 
@@ -129,6 +129,15 @@ export interface ChipsProps extends VibeComponentProps {
    * The size of the chip.
    */
   size?: ChipsSize;
+  /**
+   * Which element carries the button semantics when `onClick` or `onMouseDown` is provided.
+   * `"wrapper"` (default) puts them on the chip's root element, so a chip that is both clickable and removable
+   * renders the remove button nested inside another control, and the chip's accessible name absorbs the remove
+   * button's label.
+   * `"content"` renders the chip's content inside a real `<button>` that is a sibling of the remove button, so each
+   * control is announced and operated separately (WCAG 4.1.2 Name, Role, Value).
+   */
+  clickableTarget?: ChipsClickableTarget;
 }
 
 const Chips = forwardRef(
@@ -162,22 +171,26 @@ const Chips = forwardRef(
       rightRenderer,
       closeButtonAriaLabel = "Remove",
       noMargin = false,
-      size = "medium"
+      size = "medium",
+      clickableTarget = "wrapper"
     }: ChipsProps,
     ref: React.ForwardedRef<HTMLDivElement>
   ) => {
     const componentDataTestId = dataTestId || getTestId(ComponentDefaultTestId.CHIP, id);
-    const hasClickableWrapper = !!onClick || !!onMouseDown;
+    const isClickable = !!onClick || !!onMouseDown;
+    const hasClickableWrapper = isClickable && clickableTarget === "wrapper";
+    const hasClickableContent = isClickable && clickableTarget === "content";
     const hasCloseButton = !readOnly && !disabled;
     const overrideAriaLabel = ariaLabel || (typeof label === "string" && label) || "";
 
     const iconButtonRef = useRef(null);
     const componentRef = useRef(null);
+    const clickableContentRef = useRef<HTMLButtonElement>(null);
 
     const [isHovered, setIsHovered] = useState(false);
     const handleMouseEnter = useCallback(() => setIsHovered(true), []);
     const handleMouseLeave = useCallback(() => setIsHovered(false), []);
-    const { isFocused } = useSetFocus({ ref: componentRef });
+    const { isFocused } = useSetFocus({ ref: hasClickableContent ? clickableContentRef : componentRef });
 
     const mergedRef = useMergeRef<HTMLDivElement>(ref, componentRef);
 
@@ -193,18 +206,21 @@ const Chips = forwardRef(
       [styles.disabled]: disabled,
       [styles.disableTextSelection]: !allowTextSelection
     });
+    const clickableContentClassName = cx(styles.clickableContent, {
+      [styles.disabled]: disabled
+    });
 
     const backgroundColorStyle = useMemo(() => {
       let cssVar;
       if (disabled) {
         cssVar = getCSSVar("disabled-background-color");
-      } else if (hasClickableWrapper && (isHovered || isFocused)) {
+      } else if (isClickable && (isHovered || isFocused)) {
         cssVar = getElementColor(color, true, true);
       } else {
         cssVar = getElementColor(color, true);
       }
       return { backgroundColor: cssVar };
-    }, [disabled, hasClickableWrapper, isHovered, isFocused, color]);
+    }, [disabled, isClickable, isHovered, isFocused, color]);
 
     const onDeleteCallback = useCallback(
       (e: React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
@@ -217,10 +233,10 @@ const Chips = forwardRef(
     );
 
     const onClickCallback = useCallback(
-      (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+      (e: React.MouseEvent<HTMLElement, MouseEvent>) => {
         if (onClick !== undefined && (e.target as HTMLElement) !== iconButtonRef.current) {
           e.preventDefault();
-          onClick(e);
+          onClick(e as React.MouseEvent<HTMLDivElement, MouseEvent>);
         }
       },
       [onClick]
@@ -251,22 +267,20 @@ const Chips = forwardRef(
         }
       : {
           className: overrideClassName,
-          "aria-label": overrideAriaLabel,
           style: backgroundColorStyle,
           ref: mergedRef,
-          onClick: onClickCallback,
-          onMouseDown,
           id: id,
           "data-testid": componentDataTestId,
           onMouseEnter: handleMouseEnter,
-          onMouseLeave: handleMouseLeave
+          onMouseLeave: handleMouseLeave,
+          ...(hasClickableContent ? {} : { "aria-label": overrideAriaLabel, onClick: onClickCallback, onMouseDown })
         };
 
     const leftAvatarProps = leftAvatarType === "text" ? { text: leftAvatar } : { src: leftAvatar };
     const rightAvatarProps = leftAvatarType === "text" ? { text: rightAvatar } : { src: rightAvatar };
 
-    return (
-      <div {...wrapperProps} data-vibe={ComponentVibeId.CHIPS}>
+    const content = (
+      <>
         {leftAvatar ? (
           <Avatar
             withoutBorder
@@ -310,6 +324,28 @@ const Chips = forwardRef(
           />
         ) : null}
         {rightRenderer && <div className={cx(styles.customRenderer, styles.right)}>{rightRenderer}</div>}
+      </>
+    );
+
+    return (
+      <div {...wrapperProps} data-vibe={ComponentVibeId.CHIPS}>
+        {hasClickableContent ? (
+          <button
+            type="button"
+            ref={clickableContentRef}
+            className={clickableContentClassName}
+            disabled={disabled}
+            onClick={onClickCallback}
+            onMouseDown={onMouseDown as React.MouseEventHandler<HTMLElement>}
+            aria-label={overrideAriaLabel || undefined}
+            aria-haspopup={ariaHasPopup}
+            data-testid={`${componentDataTestId}-clickable-content`}
+          >
+            {content}
+          </button>
+        ) : (
+          content
+        )}
         {hasCloseButton && (
           <IconButton
             size="xxs"

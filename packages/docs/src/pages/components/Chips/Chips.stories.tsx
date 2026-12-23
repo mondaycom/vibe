@@ -133,6 +133,24 @@ export const Clickable = {
   name: "Clickable"
 };
 
+export const ClickableWithSeparateRemoveButton = {
+  render: () => {
+    return (
+      <Flex direction="row" gap="medium" align="start">
+        <Chips
+          id="clickable-target-content"
+          aria-label="Open report.pdf"
+          label="report.pdf"
+          closeButtonAriaLabel="Remove report.pdf"
+          clickableTarget="content"
+          onClick={() => {}}
+        />
+      </Flex>
+    );
+  },
+  name: "Clickable with a separate remove button"
+};
+
 export const Sizes = {
   render: () => (
     <Flex direction="column" gap="medium" align="start">
