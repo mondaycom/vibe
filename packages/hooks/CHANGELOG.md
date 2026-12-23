@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.1.0](https://github.com/mondaycom/vibe/compare/@vibe/hooks@4.0.17...@vibe/hooks@4.1.0) (2026-12-23)
+
+
+### Features
+
+* **MenuItem:** add shouldPortalSubMenu so submenus escape clipping containers ([#3577](https://github.com/mondaycom/vibe/issues/3577)) ([84bf362](https://github.com/mondaycom/vibe/commit/84bf3622d025b01e218e2451ff340d8326f4981a))
+
+
+
+
+
 ## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/hooks@4.0.16...@vibe/hooks@4.0.17) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/hooks

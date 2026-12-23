@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.17...@vibe/text-inputs@4.0.18) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/text-inputs
+
+
+
+
+
 ## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.16...@vibe/text-inputs@4.0.17) (2026-12-22)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@vibe/tooltip",
-  "version": "4.0.29",
+  "version": "4.0.30",
   "description": "Vibe sub-package for tooltip components",
   "repository": {
     "type": "git",
@@ -38,10 +38,10 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/dialog": "4.1.23",
-    "@vibe/icon": "4.0.15",
-    "@vibe/layout": "4.0.19",
-    "@vibe/shared": "4.0.13",
+    "@vibe/dialog": "4.2.0",
+    "@vibe/icon": "4.0.16",
+    "@vibe/layout": "4.0.20",
+    "@vibe/shared": "4.1.0",
     "@vibe/style": "4.4.0",
     "classnames": "^2.5.1",
     "es-toolkit": "^1.39.10"

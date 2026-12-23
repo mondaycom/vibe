@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.14...@vibe/toast@4.0.15) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/toast
+
+
+
+
+
 ## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/toast@4.0.13...@vibe/toast@4.0.14) (2026-12-22)
 
 **Note:** Version bump only for package @vibe/toast

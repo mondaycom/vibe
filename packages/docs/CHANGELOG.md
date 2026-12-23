@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.6.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.5.0...@vibe/docs@4.6.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **a11y:** MenuItem — aria-haspopup is a hardcoded boolean `true` whenever children are present, with no prop to emit "di ([#3582](https://github.com/mondaycom/vibe/issues/3582)) ([5022b99](https://github.com/mondaycom/vibe/commit/5022b996cf0551841bc452e8255073da4e9be4d8))
+
+
+### Features
+
+* **MenuItem:** add shouldPortalSubMenu so submenus escape clipping containers ([#3577](https://github.com/mondaycom/vibe/issues/3577)) ([84bf362](https://github.com/mondaycom/vibe/commit/84bf3622d025b01e218e2451ff340d8326f4981a))
+
+
+
+
+
 # [4.5.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.11...@vibe/docs@4.5.0) (2026-12-22)
 
 
