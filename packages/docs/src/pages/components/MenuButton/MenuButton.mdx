@@ -73,6 +73,12 @@ You can use any element as a trigger for the menu button, just pass it as a <cod
 
 <Canvas of={MenuButtonStories.CustomTriggerElement} />
 
+### Tab moves focus
+
+Set <code>shouldTabMoveFocus</code> to follow the WAI-ARIA menu button pattern: Tab closes the open menu and moves focus to the next focusable element after the trigger, and Shift+Tab closes it and moves focus to the trigger. Escape still closes the menu and returns focus to the trigger.
+
+<Canvas of={MenuButtonStories.TabMovesFocus} />
+
 ## Related components
 
 <RelatedComponents componentsNames={["Button", "IconButton", "SplitButton"]} />
