@@ -1,5 +1,6 @@
 import React, { forwardRef, useCallback, useEffect, useRef } from "react";
 import { Text } from "@vibe/typography";
+import { Tooltip } from "@vibe/tooltip";
 import { ComponentDefaultTestId, getTestId, useMergeRef } from "@vibe/shared";
 import cx from "classnames";
 import { TAB_INDEX_FOCUS_WITH_JS_ONLY } from "../../MenuItemConstants";
@@ -41,7 +42,8 @@ const BaseMenuItem = forwardRef(
       submenuPosition = "right",
       autoAdjustOnSubMenuContentResize,
       shouldPortalSubMenu,
-      "aria-haspopup": ariaHasPopup
+      "aria-haspopup": ariaHasPopup,
+      tooltipProps
     }: BaseMenuItemProps,
     ref: React.ForwardedRef<HTMLElement>
   ) => {
@@ -120,54 +122,57 @@ const BaseMenuItem = forwardRef(
     );
 
     return (
-      <Text
-        id={id}
-        element="li"
-        type="text2"
-        aria-haspopup={ariaHasPopup ?? (hasValidSubMenu ? true : undefined)}
-        aria-expanded={hasValidSubMenu ? shouldShowSubMenu : undefined}
-        aria-owns={hasValidSubMenu && shouldPortalSubMenu && id ? `${id}-sub-menu` : undefined}
-        data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_ITEM, index)}
-        className={cx(styles.item, className, {
-          [styles.disabled]: disabled,
-          [styles.focused]: isActive,
-          [styles.selected]: selected,
-          [styles.initialSelected]: isInitialSelectedState,
-          [styles.splitMenuItem]: splitMenuItem
-        })}
-        ref={mergedRef}
-        onClick={onClickCallback}
-        role="menuitem"
-        aria-selected={isActive}
-        onMouseLeave={onMouseLeave}
-        onMouseEnter={onMouseEnter}
-        tabIndex={TAB_INDEX_FOCUS_WITH_JS_ONLY}
-        withoutTooltip
-      >
-        {children}
-        {Boolean(subMenu) && (
-          <>
-            <MenuItemSubMenuIcon
-              ref={splitMenuItemIconButtonRef}
-              isSplit={splitMenuItem}
-              active={shouldShowSubMenu}
-              disabled={disabled}
-            />
-            <MenuItemSubMenu
-              id={id ? `${id}-sub-menu` : undefined}
-              anchorRef={anchorRef}
-              open={shouldShowSubMenu}
-              onClose={closeSubMenu}
-              autoFocusOnMount={!useDocumentEventListeners}
-              submenuPosition={submenuPosition}
-              autoAdjustOnSubMenuContentResize={autoAdjustOnSubMenuContentResize}
-              shouldPortalSubMenu={shouldPortalSubMenu}
-            >
-              {subMenu}
-            </MenuItemSubMenu>
-          </>
-        )}
-      </Text>
+      // Clone the li instead of wrapping it, so the menu keeps owning its menuitems directly
+      <Tooltip content={null} shouldCloneReferenceChild {...tooltipProps}>
+        <Text
+          id={id}
+          element="li"
+          type="text2"
+          aria-haspopup={ariaHasPopup ?? (hasValidSubMenu ? true : undefined)}
+          aria-expanded={hasValidSubMenu ? shouldShowSubMenu : undefined}
+          aria-owns={hasValidSubMenu && shouldPortalSubMenu && id ? `${id}-sub-menu` : undefined}
+          data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_ITEM, index)}
+          className={cx(styles.item, className, {
+            [styles.disabled]: disabled,
+            [styles.focused]: isActive,
+            [styles.selected]: selected,
+            [styles.initialSelected]: isInitialSelectedState,
+            [styles.splitMenuItem]: splitMenuItem
+          })}
+          ref={mergedRef}
+          onClick={onClickCallback}
+          role="menuitem"
+          aria-selected={isActive}
+          onMouseLeave={onMouseLeave}
+          onMouseEnter={onMouseEnter}
+          tabIndex={TAB_INDEX_FOCUS_WITH_JS_ONLY}
+          withoutTooltip
+        >
+          {children}
+          {Boolean(subMenu) && (
+            <>
+              <MenuItemSubMenuIcon
+                ref={splitMenuItemIconButtonRef}
+                isSplit={splitMenuItem}
+                active={shouldShowSubMenu}
+                disabled={disabled}
+              />
+              <MenuItemSubMenu
+                id={id ? `${id}-sub-menu` : undefined}
+                anchorRef={anchorRef}
+                open={shouldShowSubMenu}
+                onClose={closeSubMenu}
+                autoFocusOnMount={!useDocumentEventListeners}
+                submenuPosition={submenuPosition}
+                autoAdjustOnSubMenuContentResize={autoAdjustOnSubMenuContentResize}
+                shouldPortalSubMenu={shouldPortalSubMenu}
+              >
+                {subMenu}
+              </MenuItemSubMenu>
+            </>
+          )}
+        </Text>
+      </Tooltip>
     );
   }
 );
