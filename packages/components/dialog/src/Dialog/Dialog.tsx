@@ -28,6 +28,7 @@ import { Refable } from "./components/Refable/Refable";
 import styles from "./Dialog.module.scss";
 import { type DialogTriggerEvent, type DialogEvent, type DialogProps } from "./Dialog.types";
 import { LayerContext, LayerProvider } from "@vibe/layer";
+import useScopedEscape from "./hooks/useScopedEscape";
 
 function Dialog({
   // Core props
@@ -80,7 +81,8 @@ function Dialog({
   hideWhenReferenceHidden = false,
   shouldCallbackOnMount = false,
   observeContentResize = false,
-  enableNestedDialogLayer = true
+  enableNestedDialogLayer = true,
+  isEscapeScopedToLayer = false
 }: DialogProps) {
   const [isOpenState, setIsOpenState] = useState(shouldShowOnMount);
   const [preventAnimation, setPreventAnimation] = useState(false);
@@ -269,6 +271,12 @@ function Dialog({
     },
     [hideDialog]
   );
+
+  const onScopedEscape = useCallback(
+    (event: KeyboardEvent) => hideDialogIfNeeded(event, "esckey"),
+    [hideDialogIfNeeded]
+  );
+  useScopedEscape(isEscapeScopedToLayer && isShown, onScopedEscape);
 
   // Event handling
   const handleEvent = useCallback(

@@ -251,4 +251,11 @@ export interface DialogProps extends VibeComponentProps {
    * inside another Dialog, ensuring proper z-index stacking and click-outside behavior.
    */
   enableNestedDialogLayer?: boolean;
+  /**
+   * If true, Escape dismisses only this dialog. The key is stopped before it reaches any dialog this one
+   * was opened inside of, so a popup can be closed on its own instead of collapsing the whole stack —
+   * which is what WCAG 2.1.1 Keyboard requires of a nested popup.
+   * Defaults to `false`, where Escape dismisses every open dialog at once.
+   */
+  isEscapeScopedToLayer?: boolean;
 }

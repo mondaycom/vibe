@@ -1,5 +1,15 @@
 import React from "react";
-import { SplitButton, SplitButtonMenu, MenuItem, Menu, MenuTitle, Button, type SplitButtonProps } from "@vibe/core";
+import {
+  SplitButton,
+  SplitButtonMenu,
+  MenuItem,
+  Menu,
+  MenuTitle,
+  Button,
+  Dialog,
+  DialogContentContainer,
+  type SplitButtonProps
+} from "@vibe/core";
 import { Add, Announcement, Check, Download, Favorite, Moon, Sun, Upload } from "@vibe/icons";
 import { createStoryMetaSettingsDecorator } from "../../../utils/createStoryMetaSettingsDecorator";
 
@@ -217,6 +227,35 @@ export const SecondarySplitButton = {
     </>
   ),
   name: "Secondary split button"
+};
+
+export const EscapeScopedToLayer = {
+  render: () => (
+    <Dialog
+      open
+      position="bottom"
+      content={
+        <DialogContentContainer>
+          <SplitButton
+            id="scoped-escape-split-button"
+            aria-label="Add file split button"
+            isEscapeScopedToLayer
+            secondaryDialogContent={
+              <SplitButtonMenu id="scoped-escape-menu" aria-label="Add file - more actions">
+                <MenuItem id="scoped-escape-upload" icon={Upload} title="Upload from computer" />
+                <MenuItem id="scoped-escape-link" icon={Add} title="Add from link" />
+              </SplitButtonMenu>
+            }
+          >
+            Add file
+          </SplitButton>
+        </DialogContentContainer>
+      }
+    >
+      <Button id="scoped-escape-reference">Surrounding dialog</Button>
+    </Dialog>
+  ),
+  name: "Escape scoped to layer"
 };
 
 export const CustomMenu = {
