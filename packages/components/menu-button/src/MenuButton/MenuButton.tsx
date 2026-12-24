@@ -69,7 +69,8 @@ export interface MenuButtonProps extends VibeComponentProps {
    */
   zIndex?: number;
   /**
-   * The label of the button for accessibility.
+   * The label of the button for accessibility. Defaults to "Menu" when there is no `text`. When `text` is
+   * provided and this prop is omitted, no `aria-label` is rendered, so the visible text is the accessible name.
    */
   "aria-label"?: string;
   /**
@@ -176,6 +177,11 @@ export interface MenuButtonProps extends VibeComponentProps {
    * The ARIA control of the menu button for accessibility.
    */
   "aria-controls"?: string;
+  /**
+   * The kind of popup the button reveals. Defaults to `"true"` (equivalent to `"menu"`); set it to the
+   * role the revealed content actually exposes — e.g. `"dialog"` for a panel or form.
+   */
+  "aria-haspopup"?: React.AriaAttributes["aria-haspopup"];
 }
 
 const MenuButton = forwardRef(
@@ -191,7 +197,7 @@ const MenuButton = forwardRef(
       open = false,
       onClick = NOOP,
       zIndex = null,
-      "aria-label": ariaLabel = "Menu",
+      "aria-label": ariaLabel,
       closeMenuOnItemClick,
       dialogOffset = MOVE_BY,
       dialogPosition = "bottom-start",
@@ -217,7 +223,8 @@ const MenuButton = forwardRef(
       showTooltipOnlyOnTriggerElement,
       "data-testid": dataTestId,
       closeDialogOnContentClick = false,
-      "aria-controls": ariaControls
+      "aria-controls": ariaControls,
+      "aria-haspopup": ariaHasPopup = "true"
     }: MenuButtonProps,
     ref: React.ForwardedRef<HTMLElement>
   ) => {
@@ -374,10 +381,10 @@ const MenuButton = forwardRef(
           [styles.disabled]: disabled,
           [styles.text]: text
         })}
-        aria-haspopup="true"
+        aria-haspopup={ariaHasPopup}
         aria-expanded={isOpen}
         aria-controls={ariaControls}
-        aria-label={!text && ariaLabel}
+        aria-label={ariaLabel ?? (text ? undefined : "Menu")}
         onMouseUp={onMouseUp}
         aria-disabled={disabled}
         {...triggerElementProps}
