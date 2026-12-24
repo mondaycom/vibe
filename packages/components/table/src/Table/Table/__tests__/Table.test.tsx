@@ -243,11 +243,27 @@ describe("Table", () => {
         {
           role: "table",
           children: [
-            { role: "rowgroup", children: [{ role: "columnheader" }] },
+            { role: "rowgroup", children: [{ role: "row", children: [{ role: "columnheader" }] }] },
             { role: "rowgroup", children: [{ role: "row", children: [{ role: "cell" }] }] }
           ]
         }
       ]);
+    });
+
+    it("Should keep id, className and test id on the header rowgroup", () => {
+      const { getAllByRole } = render(
+        <Table {...tableBoilerplate}>
+          <TableHeader id="header" className="custom" data-testid="header-test">
+            <TableHeaderCell title="Title" />
+          </TableHeader>
+        </Table>
+      );
+
+      const headerRowgroup = getAllByRole("rowgroup")[0];
+      expect(headerRowgroup).toHaveAttribute("id", "header");
+      expect(headerRowgroup).toHaveClass("custom");
+      expect(headerRowgroup).toHaveAttribute("data-testid", "header-test");
+      expect(headerRowgroup.firstElementChild).toHaveAttribute("role", "row");
     });
 
     describe.each([
