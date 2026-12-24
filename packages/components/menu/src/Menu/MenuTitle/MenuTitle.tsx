@@ -15,25 +15,35 @@ export interface MenuTitleProps extends VibeComponentProps {
    * The position of the caption relative to the title.
    */
   captionPosition?: MenuTitleCaptionPosition;
+  /**
+   * Set by Menu when it renders the title. Inside a Menu the title renders as an `li` hidden from
+   * assistive technology, with its caption as a `span`, so Menu's `ul` only contains list items and
+   * screen readers don't count the title as a menu item. A captioned title at the top names the menu.
+   */
+  menuRef?: React.RefObject<HTMLElement>;
 }
 
 const MenuTitle = ({
   className,
   caption = "",
   captionPosition = "bottom",
+  menuRef,
   id,
   "data-testid": dataTestId
 }: MenuTitleProps) => {
+  // Rendered by Menu, the title sits inside its ul, which may only contain li elements.
+  const isInMenu = Boolean(menuRef);
   const renderCaptionIfNeeded = () => {
     if (caption) {
+      const CaptionElement = isInMenu ? "span" : "label";
       return (
-        <label
+        <CaptionElement
           className={cx(styles.titleCaption, getStyle(styles, camelCase("title__caption--" + captionPosition)))}
           id={id}
           data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_TITLE_CAPTION, id)}
         >
           {caption}
-        </label>
+        </CaptionElement>
       );
     }
   };
@@ -41,7 +51,9 @@ const MenuTitle = ({
     <Text
       color="secondary"
       type="text2"
-      className={cx(styles.title, className)}
+      element={isInMenu ? "li" : undefined}
+      aria-hidden={isInMenu || undefined}
+      className={cx(styles.title, { [styles.titleListItem]: isInMenu }, className)}
       data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_TITLE, id)}
     >
       {renderCaptionIfNeeded()}
@@ -50,7 +62,8 @@ const MenuTitle = ({
 };
 
 Object.assign(MenuTitle, {
-  isMenuChild: true
+  isMenuChild: true,
+  isMenuTitle: true
 });
 
 export default MenuTitle;
