@@ -377,16 +377,19 @@ describe("<MenuItem />", () => {
 
     it.each([
       ["a select", <select aria-label="Field" key="field" />, "combobox"],
-      ["an element with role textbox", <div role="textbox" aria-label="Field" tabIndex={0} key="field" />, "textbox"]
+      ["an element with role textbox", <div role="textbox" aria-label="Field" tabIndex={0} key="field" />, "textbox"],
+      ["a button", <button type="button" aria-label="Field" key="field" />, "button"],
+      ["a link", <a href="#field" aria-label="Field" key="field" />, "link"]
     ])("should not treat Space pressed on %s inside the menu as activation", async (_name, field, role) => {
       const onClick = vi.fn();
-      const { getByRole } = render(
+      const { getByRole, getAllByRole } = render(
         <Menu>
           <MenuItem title={title} onClick={onClick} />
           <MenuGridItem>{field}</MenuGridItem>
         </Menu>
       );
       await activateFirstItem(getByRole("menu"));
+      fireEvent.mouseEnter(getAllByRole("menuitem")[0]);
 
       let notPrevented: boolean;
       await act(async () => {

@@ -5,14 +5,25 @@ import { type CloseMenuOption } from "../../Menu/MenuConstants";
 
 const KEYS = [...SELECTION_KEYS, keyCodes.RIGHT_ARROW];
 const DOCUMENT_KEYS = [keyCodes.ENTER, keyCodes.RIGHT_ARROW];
-const EDITABLE_TAGS = ["INPUT", "TEXTAREA", "SELECT"];
-const EDITABLE_ROLES = ["textbox", "searchbox", "combobox"];
+const SPACE_OWNER_TAGS = ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"];
+const SPACE_OWNER_ROLES = [
+  "textbox",
+  "searchbox",
+  "combobox",
+  "button",
+  "link",
+  "checkbox",
+  "switch",
+  "radio",
+  "slider",
+  "tab"
+];
 
-const isEditableTarget = (target: EventTarget | null) =>
+const ownsSpaceKey = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable ||
-    EDITABLE_TAGS.includes(target.tagName) ||
-    EDITABLE_ROLES.includes(target.getAttribute("role")));
+    SPACE_OWNER_TAGS.includes(target.tagName) ||
+    SPACE_OWNER_ROLES.includes(target.getAttribute("role")));
 
 export default function useMenuItemKeyboardEvents({
   onClick,
@@ -52,7 +63,7 @@ export default function useMenuItemKeyboardEvents({
       const isKeyEvent = event instanceof KeyboardEvent;
       const isSpaceKey = isKeyEvent && (event as React.KeyboardEvent).key === keyCodes.SPACE;
 
-      if (isSpaceKey && isEditableTarget(event.target)) return;
+      if (isSpaceKey && ownsSpaceKey(event.target)) return;
       if (isSpaceKey && event.target === menuRef?.current) event.preventDefault();
 
       if (!isActive && !isMouseEnter) return;
