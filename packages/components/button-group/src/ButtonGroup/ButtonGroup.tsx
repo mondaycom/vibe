@@ -8,7 +8,8 @@ import {
   type MoveBy,
   getTestId,
   ComponentDefaultTestId,
-  ComponentVibeId
+  ComponentVibeId,
+  useKeyEvent
 } from "@vibe/shared";
 import { usePrevious } from "@vibe/hooks";
 
@@ -18,6 +19,8 @@ import { ButtonWrapper } from "./ButtonWrapper";
 import { type ButtonType, type ButtonSize } from "@vibe/button";
 import styles from "./ButtonGroup.module.scss";
 import { type TooltipPositions } from "@vibe/tooltip";
+
+const NAVIGATION_KEYS = ["ArrowRight", "ArrowLeft", "Home", "End"];
 
 type ButtonGroupOption = {
   icon?: SubIcon;
@@ -95,6 +98,13 @@ export interface ButtonGroupProps extends VibeComponentProps {
    * If true, removes focus from the button after clicking.
    */
   blurOnMouseUp?: boolean;
+  /**
+   * How keyboard users move between the options. The selected option always reports its state through `aria-pressed`.
+   * - `"none"` (default): every option is a separate tab stop.
+   * - `"toggleGroup"`: the group becomes a single tab stop with Arrow/Home/End navigation between options,
+   *   matching the toggle button group pattern.
+   */
+  selectionPattern?: "none" | "toggleGroup";
 }
 
 const ButtonGroup = forwardRef(
@@ -108,7 +118,7 @@ const ButtonGroup = forwardRef(
       onSelect,
       size = "small",
       kind = "secondary",
-      groupAriaLabel = "",
+      groupAriaLabel,
       tooltipPosition,
       tooltipHideDelay,
       tooltipShowDelay,
@@ -117,7 +127,8 @@ const ButtonGroup = forwardRef(
       blurOnMouseUp = true,
       id,
       "data-testid": dataTestId,
-      fullWidth = false
+      fullWidth = false,
+      selectionPattern = "none"
     }: ButtonGroupProps,
     ref: React.ForwardedRef<HTMLDivElement>
   ) => {
@@ -146,6 +157,70 @@ const ButtonGroup = forwardRef(
       return options.find(option => isOptionActive(option));
     }, [options, valueState]);
 
+    const isToggleGroup = selectionPattern === "toggleGroup";
+    const optionRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+    // Only attached when opted in, so no keyboard listener is registered in the default pattern.
+    const keyboardNavRef = useRef<HTMLDivElement>(null);
+    const [focusedIndex, setFocusedIndex] = useState<number>(-1);
+
+    const isOptionDisabled = useCallback((option?: ButtonGroupOption) => disabled || !!option?.disabled, [disabled]);
+
+    // The single tab stop of the group: the option the user last focused, otherwise the selected one,
+    // otherwise the first enabled option.
+    const tabStopIndex = useMemo(() => {
+      const isEnabled = (index: number) => index > -1 && index < options.length && !isOptionDisabled(options[index]);
+      if (isEnabled(focusedIndex)) return focusedIndex;
+      const selectedIndex = options.findIndex(option => option.value === valueState);
+      if (isEnabled(selectedIndex)) return selectedIndex;
+      return options.findIndex(option => !isOptionDisabled(option));
+    }, [focusedIndex, options, valueState, isOptionDisabled]);
+
+    const findEnabledIndex = useCallback(
+      (from: number, step: number) => {
+        const count = options.length;
+        for (let offset = 1; offset <= count; offset++) {
+          const index = (((from + step * offset) % count) + count) % count;
+          if (!isOptionDisabled(options[index])) return index;
+        }
+        return -1;
+      },
+      [options, isOptionDisabled]
+    );
+
+    const onNavigationKey = useCallback(
+      (event: KeyboardEvent | React.KeyboardEvent) => {
+        let nextIndex: number;
+        switch (event.key) {
+          case "ArrowRight":
+            nextIndex = findEnabledIndex(tabStopIndex, 1);
+            break;
+          case "ArrowLeft":
+            nextIndex = findEnabledIndex(tabStopIndex, -1);
+            break;
+          case "Home":
+            nextIndex = findEnabledIndex(-1, 1);
+            break;
+          case "End":
+            nextIndex = findEnabledIndex(0, -1);
+            break;
+          default:
+            return;
+        }
+
+        if (nextIndex === -1) return;
+        setFocusedIndex(nextIndex);
+        optionRefs.current[nextIndex]?.focus();
+      },
+      [findEnabledIndex, tabStopIndex]
+    );
+
+    useKeyEvent({
+      keys: NAVIGATION_KEYS,
+      callback: onNavigationKey,
+      ref: keyboardNavRef,
+      preventDefault: true
+    });
+
     const Buttons = useMemo(() => {
       return options.map((option, index) => {
         const isSelected = isOptionActive(option);
@@ -166,6 +241,16 @@ const ButtonGroup = forwardRef(
             kind="tertiary"
             preventClickAnimation
             aria-label={option["aria-label"]}
+            aria-pressed={isSelected}
+            tabIndex={isToggleGroup ? (index === tabStopIndex ? 0 : -1) : undefined}
+            onFocus={isToggleGroup ? () => setFocusedIndex(index) : undefined}
+            ref={
+              isToggleGroup
+                ? (element: HTMLButtonElement | null) => {
+                    optionRefs.current[index] = element;
+                  }
+                : undefined
+            }
             tooltipContent={option.tooltipContent}
             tooltipPosition={tooltipPosition}
             tooltipHideDelay={tooltipHideDelay}
@@ -200,7 +285,9 @@ const ButtonGroup = forwardRef(
       blurOnMouseUp,
       disabled,
       fullWidth,
-      onClick
+      onClick,
+      isToggleGroup,
+      tabStopIndex
     ]);
 
     // Effects
@@ -226,6 +313,7 @@ const ButtonGroup = forwardRef(
           aria-label={groupAriaLabel}
           className={cx(styles.buttonsContainer, { [styles.fullWidth]: fullWidth })}
           aria-disabled={disabled}
+          ref={isToggleGroup ? keyboardNavRef : undefined}
         >
           {Buttons}
         </div>
