@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from "react";
 import { type Meta, type StoryObj } from "@storybook/react";
-import { List, ListItem, ListTitle, type ListProps } from "@vibe/core/next";
+import { List, ListItem, ListTitle, ListGroup, type ListProps } from "@vibe/core/next";
 import { Board, Email, Favorite, Person, Settings, Team, ThumbsUp, Search } from "@vibe/icons";
 import { createStoryMetaSettingsDecorator } from "../../../utils/createStoryMetaSettingsDecorator";
 import { Flex, DialogContentContainer, Text } from "@vibe/core";
@@ -109,6 +109,22 @@ export const ListWithTitle: Story = {
       }
     }
   }
+};
+
+export const ListWithGroups: Story = {
+  render: () => (
+    <List id="workspaces-list" aria-label="Workspaces">
+      <ListItem label="Main workspace" value="main" />
+      <ListGroup title="My workspaces">
+        <ListItem label="Marketing" value="marketing" selected />
+        <ListItem label="Sales" value="sales" />
+      </ListGroup>
+      <ListGroup title="Shared with me">
+        <ListItem label="Design" value="design" />
+      </ListGroup>
+    </List>
+  ),
+  name: "List with groups"
 };
 
 export const StickyTitle: Story = {

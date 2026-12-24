@@ -2,7 +2,7 @@ import { vi, describe, it, expect } from "vitest";
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { List, ListItem } from "../index";
+import { List, ListItem, ListGroup } from "../index";
 import { type ListProps } from "../List.types";
 
 function renderList(props?: Partial<ListProps>) {
@@ -460,5 +460,23 @@ describe("ListItem", () => {
       await userEvent.hover(screen.getByText("Disabled"));
       expect(onHover).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe("ListGroup (next)", () => {
+  it("renders named groups inside one listbox and navigates across them", async () => {
+    render(
+      <List id="workspaces" aria-label="Workspaces">
+        <ListItem label="Main workspace" value="main" />
+        <ListGroup title="My workspaces">
+          <ListItem label="Marketing" value="marketing" />
+        </ListGroup>
+      </List>
+    );
+    expect(screen.getAllByRole("listbox")).toHaveLength(1);
+    expect(screen.getByRole("group", { name: "My workspaces" })).toBeInTheDocument();
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(screen.getByRole("option", { name: "Marketing" })).toHaveFocus();
   });
 });

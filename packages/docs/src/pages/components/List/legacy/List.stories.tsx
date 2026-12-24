@@ -7,6 +7,7 @@ import {
   type ListProps,
   Flex,
   ListTitle,
+  ListGroup,
   DialogContentContainer
 } from "@vibe/core";
 import { Board, Team, ThumbsUp } from "@vibe/icons";
@@ -66,6 +67,21 @@ export const ListWithCategories = {
       <ListTitle>Second category</ListTitle>
       <ListItem>List item 3</ListItem>
       <ListItem>List item 4</ListItem>
+    </List>
+  )
+};
+
+export const ListWithGroups = {
+  render: () => (
+    <List aria-label="Workspaces">
+      <ListItem>Main workspace</ListItem>
+      <ListGroup title="My workspaces">
+        <ListItem selected>Marketing</ListItem>
+        <ListItem>Sales</ListItem>
+      </ListGroup>
+      <ListGroup title="Shared with me">
+        <ListItem>Design</ListItem>
+      </ListGroup>
     </List>
   )
 };
