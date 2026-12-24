@@ -4,13 +4,15 @@ import { useKeyEvent, keyCodes, SELECTION_KEYS } from "@vibe/shared";
 import { type CloseMenuOption } from "../../Menu/MenuConstants";
 
 const KEYS = [...SELECTION_KEYS, keyCodes.RIGHT_ARROW];
-// Space is omitted while listening on the document: there the menu is not the focus owner
-// (an input drives it), so claiming Space would swallow characters the user is typing.
 const DOCUMENT_KEYS = [keyCodes.ENTER, keyCodes.RIGHT_ARROW];
+const EDITABLE_TAGS = ["INPUT", "TEXTAREA", "SELECT"];
+const EDITABLE_ROLES = ["textbox", "searchbox", "combobox"];
 
 const isEditableTarget = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
-  (target.isContentEditable || target.tagName === "INPUT" || target.tagName === "TEXTAREA");
+  (target.isContentEditable ||
+    EDITABLE_TAGS.includes(target.tagName) ||
+    EDITABLE_ROLES.includes(target.getAttribute("role")));
 
 export default function useMenuItemKeyboardEvents({
   onClick,
@@ -47,20 +49,19 @@ export default function useMenuItemKeyboardEvents({
 }) {
   const onClickCallback = useCallback(
     (event: React.MouseEvent | React.KeyboardEvent) => {
+      const isKeyEvent = event instanceof KeyboardEvent;
+      const isSpaceKey = isKeyEvent && (event as React.KeyboardEvent).key === keyCodes.SPACE;
+
+      if (isSpaceKey && isEditableTarget(event.target)) return;
+      if (isSpaceKey && event.target === menuRef?.current) event.preventDefault();
+
       if (!isActive && !isMouseEnter) return;
       if (!setActiveItemIndex || !setSubMenuIsOpenByIndex) {
         console.error("MenuItem must be a first level child of a menu");
         return;
       }
 
-      const isKeyEvent = event instanceof KeyboardEvent;
-
-      if (isKeyEvent && (event as React.KeyboardEvent).key === keyCodes.SPACE) {
-        // A space typed into a field inside the menu is text, not an activation.
-        if (isEditableTarget(event.target)) return;
-        // Not in clickCallback: the submenu branches below return before it, and Space must never scroll.
-        event.preventDefault();
-      }
+      if (isSpaceKey) event.preventDefault();
 
       if (isActive && hasChildren) {
         setActiveItemIndex(index);
@@ -119,6 +120,7 @@ export default function useMenuItemKeyboardEvents({
       disabled,
       index,
       closeMenu,
+      menuRef,
       isMouseEnterMenuItem,
       isMouseEnterIconButton
     ]

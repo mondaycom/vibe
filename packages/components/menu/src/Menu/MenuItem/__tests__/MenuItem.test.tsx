@@ -241,8 +241,6 @@ describe("<MenuItem />", () => {
   });
 
   describe("keyboard activation", () => {
-    // useKeyEvent listens on keydown, so these must not use fireEvent.keyUp.
-    // ArrowDown makes the first item active, which is what activation is gated on.
     const activateFirstItem = async (target: HTMLElement) => {
       await act(async () => {
         fireEvent.keyDown(target, { key: "ArrowDown" });
@@ -354,6 +352,45 @@ describe("<MenuItem />", () => {
       let notPrevented: boolean;
       await act(async () => {
         notPrevented = fireEvent.keyDown(input, { key: " " });
+      });
+
+      expect(onClick).not.toHaveBeenCalled();
+      expect(notPrevented).toBe(true);
+    });
+
+    it("should prevent the default page scroll when Space is pressed on the menu with no active item", async () => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} />
+        </Menu>
+      );
+
+      let notPrevented: boolean;
+      await act(async () => {
+        notPrevented = fireEvent.keyDown(getByRole("menu"), { key: " " });
+      });
+
+      expect(onClick).not.toHaveBeenCalled();
+      expect(notPrevented).toBe(false);
+    });
+
+    it.each([
+      ["a select", <select aria-label="Field" key="field" />, "combobox"],
+      ["an element with role textbox", <div role="textbox" aria-label="Field" tabIndex={0} key="field" />, "textbox"]
+    ])("should not treat Space pressed on %s inside the menu as activation", async (_name, field, role) => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} />
+          <MenuGridItem>{field}</MenuGridItem>
+        </Menu>
+      );
+      await activateFirstItem(getByRole("menu"));
+
+      let notPrevented: boolean;
+      await act(async () => {
+        notPrevented = fireEvent.keyDown(getByRole(role, { name: "Field" }), { key: " " });
       });
 
       expect(onClick).not.toHaveBeenCalled();
