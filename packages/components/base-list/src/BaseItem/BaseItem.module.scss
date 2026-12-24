@@ -53,6 +53,10 @@
     width: 20px;
   }
 
+  .iconLabel {
+    @include visually-hidden;
+  }
+
   .endElement {
     padding-inline-start: var(--space-8);
     margin-inline-start: auto;

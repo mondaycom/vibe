@@ -5,7 +5,7 @@ import person1 from "../Avatar/assets/person1.png";
 import person2 from "../Avatar/assets/person2.png";
 import person3 from "../Avatar/assets/person3.png";
 import person4 from "../Avatar/assets/person4.png";
-import { Email, Send, Mobile } from "@vibe/icons";
+import { Email, Send, Mobile, Team } from "@vibe/icons";
 import { Dropdown, Flex, Text, DialogContentContainer, Button } from "@vibe/core";
 
 type Story = StoryObj<typeof Dropdown>;
@@ -299,6 +299,29 @@ export const PeoplePicker: Story = {
               }
             }
           ]
+        },
+        {
+          label: "Teams",
+          options: [
+            {
+              value: "Design",
+              label: "Design",
+              startElement: {
+                type: "icon",
+                value: Team,
+                label: "Team"
+              }
+            },
+            {
+              value: "Marketing",
+              label: "Marketing",
+              startElement: {
+                type: "icon",
+                value: Team,
+                label: "Team"
+              }
+            }
+          ]
         }
       ],
       []
@@ -325,7 +348,7 @@ export const PeoplePicker: Story = {
   parameters: {
     docs: {
       liveEdit: {
-        scope: { person1, person2, person3, person4 }
+        scope: { person1, person2, person3, person4, Team }
       }
     }
   }

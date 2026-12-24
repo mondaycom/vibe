@@ -202,3 +202,59 @@ describe("with type parameter scenarios", () => {
     expect(getByTestId("complex-rendered")).toHaveTextContent("Complex Item (v2): active");
   });
 });
+
+describe("icon label", () => {
+  const Team = (props: React.SVGProps<SVGSVGElement>) => <svg data-testid="team-icon" {...props} />;
+
+  it("should add a start icon's label before the item label in the accessible name", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Team Design");
+  });
+
+  it("should add an end icon's label after the item label in the accessible name", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", endElement: { type: "icon", value: Team, label: "Team" } }}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Design Team");
+  });
+
+  it("should keep the name and DOM unchanged for an icon without a label", () => {
+    const { getByRole, container } = render(
+      <BaseItem role="option" item={{ label: "Alice", value: "alice", startElement: { type: "icon", value: Team } }} />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Alice");
+    expect(container.querySelector(".iconLabel")).not.toBeInTheDocument();
+  });
+
+  it("should keep the icon hidden from assistive technology and add no focusable element", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
+      />
+    );
+    const option = getByRole("option");
+    expect(option.querySelector("[aria-hidden='true']")).toBeInTheDocument();
+    expect(option.querySelector("[role='img']")).not.toBeInTheDocument();
+    expect(option.querySelectorAll("[tabindex]:not([tabindex='-1']), button, a[href], input")).toHaveLength(0);
+  });
+
+  it("should leave a custom itemRenderer in control of the content", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
+        itemRenderer={item => <span>{item.label}</span>}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Design");
+  });
+});

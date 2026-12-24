@@ -90,6 +90,8 @@ The box mode supports multi select option that display as chips. The selected it
 
 Can be used when there is a need for selecting people to assign a column
 
+When people and teams share the list, give the team icon a `label` (for example, a translated "Team"): `startElement: { type: "icon", value: Team, label: "Team" }`. Screen readers then announce what only the icon shows ("Team Design"). The label is not shown and takes no space in the row.
+
 <Canvas of={DropdownBoxModeStories.PeoplePicker} />
 
 ## Related components
