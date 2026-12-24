@@ -55,11 +55,6 @@ const BaseItem = forwardRef(
       [selected, disabled, listItemProps.highlighted, readOnly, listItemProps.size, className]
     );
 
-    // Leading space keeps the suffix a separate word in the computed accessible name
-    const labelSuffix = item.accessibleLabelSuffix && (
-      <span className={styles.accessibleLabelSuffix}>{` ${item.accessibleLabelSuffix}`}</span>
-    );
-
     const textVariant: TextType = listItemProps.size === "small" ? "text2" : "text1";
     const Element = listItemProps.component as React.ElementType;
 
@@ -87,13 +82,11 @@ const BaseItem = forwardRef(
               <Text type={textVariant} color="inherit" tooltipProps={{ containerSelector: "body" }}>
                 {label}
               </Text>
-              {labelSuffix}
               {endElement && (
                 <div className={styles.endElement}>{renderSideElement(endElement, disabled, textVariant)}</div>
               )}
             </>
           )}
-          {itemRenderer && labelSuffix}
         </Element>
       </Tooltip>
     );

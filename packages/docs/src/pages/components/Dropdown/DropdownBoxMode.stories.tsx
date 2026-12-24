@@ -306,19 +306,19 @@ export const PeoplePicker: Story = {
             {
               value: "Design",
               label: "Design",
-              accessibleLabelSuffix: "team",
               startElement: {
                 type: "icon",
-                value: Team
+                value: Team,
+                label: "Team"
               }
             },
             {
               value: "Marketing",
               label: "Marketing",
-              accessibleLabelSuffix: "team",
               startElement: {
                 type: "icon",
-                value: Team
+                value: Team,
+                label: "Team"
               }
             }
           ]

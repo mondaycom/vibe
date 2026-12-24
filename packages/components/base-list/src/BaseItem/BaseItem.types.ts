@@ -67,11 +67,6 @@ export type BaseItemData<Item = Record<string, unknown>> = Item & {
    */
   label: string;
   /**
-   * Text appended to the item's accessible name, after the label, for assistive technology only
-   * (e.g. "team" to tell a team apart from a person). It is visually hidden and takes no layout space.
-   */
-  accessibleLabelSuffix?: string;
-  /**
    * The start element of the list item.
    */
   startElement?: StartElement;
@@ -104,7 +99,16 @@ export type BaseItemData<Item = Record<string, unknown>> = Item & {
 
 export type SideElement =
   | { type: "avatar"; value: string; square?: boolean }
-  | { type: "icon"; value: SubIcon }
+  | {
+      type: "icon";
+      value: SubIcon;
+      /**
+       * Text alternative for an icon that carries meaning (e.g. "Team" for a team option).
+       * It is read by screen readers at the icon's position as part of the item's name, and is not shown.
+       * The icon itself stays hidden from assistive technology and out of the tab order.
+       */
+      label?: string;
+    }
   | { type: "indent" }
   | { type: "suffix"; value: string }
   | { type: "custom"; render: () => ReactNode };

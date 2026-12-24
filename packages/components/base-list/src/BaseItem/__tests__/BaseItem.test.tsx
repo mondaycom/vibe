@@ -203,46 +203,58 @@ describe("with type parameter scenarios", () => {
   });
 });
 
-describe("accessibleLabelSuffix", () => {
-  it("should append the suffix to the accessible name after the label", () => {
+describe("icon label", () => {
+  const Team = (props: React.SVGProps<SVGSVGElement>) => <svg data-testid="team-icon" {...props} />;
+
+  it("should add a start icon's label before the item label in the accessible name", () => {
     const { getByRole } = render(
-      <BaseItem role="option" item={{ label: "Design", value: "design", accessibleLabelSuffix: "team" }} />
-    );
-    expect(getByRole("option")).toHaveAccessibleName("Design team");
-  });
-
-  it("should keep the accessible name and DOM unchanged when no suffix is provided", () => {
-    const { getByRole, container } = render(<BaseItem role="option" item={{ label: "Alice", value: "alice" }} />);
-    expect(getByRole("option")).toHaveAccessibleName("Alice");
-    expect(container.querySelector(".accessibleLabelSuffix")).not.toBeInTheDocument();
-  });
-
-  it("should render the suffix outside the label text and the end element wrapper", () => {
-    const { getByText, container } = render(
       <BaseItem
         role="option"
-        item={{
-          label: "Design",
-          value: "design",
-          accessibleLabelSuffix: "team",
-          endElement: { type: "suffix", value: "3" }
-        }}
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
       />
     );
-    const suffix = container.querySelector(".accessibleLabelSuffix");
-    expect(getByText("Design")).toHaveTextContent(/^Design$/);
-    expect(suffix?.parentElement).toBe(getByText("Design").parentElement);
-    expect(suffix?.closest(".endElement")).toBeNull();
+    expect(getByRole("option")).toHaveAccessibleName("Team Design");
   });
 
-  it("should append the suffix when a custom itemRenderer is used", () => {
+  it("should add an end icon's label after the item label in the accessible name", () => {
     const { getByRole } = render(
       <BaseItem
         role="option"
-        item={{ label: "Design", value: "design", accessibleLabelSuffix: "team" }}
+        item={{ label: "Design", value: "design", endElement: { type: "icon", value: Team, label: "Team" } }}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Design Team");
+  });
+
+  it("should keep the name and DOM unchanged for an icon without a label", () => {
+    const { getByRole, container } = render(
+      <BaseItem role="option" item={{ label: "Alice", value: "alice", startElement: { type: "icon", value: Team } }} />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Alice");
+    expect(container.querySelector(".iconLabel")).not.toBeInTheDocument();
+  });
+
+  it("should keep the icon hidden from assistive technology and add no focusable element", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
+      />
+    );
+    const option = getByRole("option");
+    expect(option.querySelector("[aria-hidden='true']")).toBeInTheDocument();
+    expect(option.querySelector("[role='img']")).not.toBeInTheDocument();
+    expect(option.querySelectorAll("[tabindex]:not([tabindex='-1']), button, a[href], input")).toHaveLength(0);
+  });
+
+  it("should leave a custom itemRenderer in control of the content", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
         itemRenderer={item => <span>{item.label}</span>}
       />
     );
-    expect(getByRole("option")).toHaveAccessibleName("Design team");
+    expect(getByRole("option")).toHaveAccessibleName("Design");
   });
 });

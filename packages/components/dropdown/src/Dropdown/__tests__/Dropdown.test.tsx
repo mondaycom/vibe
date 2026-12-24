@@ -1435,17 +1435,18 @@ describe("DropdownNew", () => {
   });
 });
 
-describe("option accessibleLabelSuffix", () => {
-  it("should add the suffix to the option's accessible name only for options that set it", () => {
+describe("option icon label", () => {
+  it("should add the icon's label to the option's accessible name only for options that set it", () => {
+    const Team = () => <svg />;
     const { getByPlaceholderText, getByRole } = renderDropdown({
       options: [
         { label: "Alice", value: "alice" },
-        { label: "Design", value: "design", accessibleLabelSuffix: "team" }
+        { label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }
       ]
     });
     fireEvent.click(getByPlaceholderText("Select an option"));
     const listbox = getByRole("listbox");
-    expect(within(listbox).getByRole("option", { name: "Design team" })).toBeInTheDocument();
+    expect(within(listbox).getByRole("option", { name: "Team Design" })).toBeInTheDocument();
     expect(within(listbox).getByRole("option", { name: "Alice" })).toBeInTheDocument();
   });
 });
