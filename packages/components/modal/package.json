@@ -52,7 +52,7 @@
     "@vibe/typography": "4.0.31",
     "@vibe/wizard": "4.0.15",
     "classnames": "^2.5.1",
-    "es-toolkit": "^1.39.10",
+    "es-toolkit": "^1.53.1",
     "react-focus-lock": "^2.13.2",
     "react-remove-scroll": "^2.6.0",
     "react-transition-group": "^4.4.5"

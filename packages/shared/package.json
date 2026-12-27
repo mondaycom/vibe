@@ -46,7 +46,7 @@
     "vitest": ">=1.6.0"
   },
   "dependencies": {
-    "es-toolkit": "^1.39.10"
+    "es-toolkit": "^1.53.1"
   },
   "sideEffects": false
 }

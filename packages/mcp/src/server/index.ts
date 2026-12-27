@@ -1,14 +1,18 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z, ZodRawShape, ZodObject } from "zod";
 
-export const server = new McpServer({
-  name: "@vibe/mcp",
-  version: "0.0.1",
-  capabilities: {
-    resources: {},
-    tools: {}
+export const server = new McpServer(
+  {
+    name: "@vibe/mcp",
+    version: "0.0.1"
+  },
+  {
+    capabilities: {
+      resources: {},
+      tools: {}
+    }
   }
-});
+);
 
 type ExecuteResult = Promise<{
   content: { type: "text"; text: string }[];

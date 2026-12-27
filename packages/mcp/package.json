@@ -30,8 +30,8 @@
     "debug": "npx @modelcontextprotocol/inspector node ./dist/index.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.11.4",
-    "zod": "^3.24.4"
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

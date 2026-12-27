@@ -44,7 +44,7 @@
     "@vibe/menu": "4.1.1",
     "@vibe/shared": "4.1.0",
     "classnames": "^2.5.1",
-    "es-toolkit": "^1.39.10"
+    "es-toolkit": "^1.53.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.6",
