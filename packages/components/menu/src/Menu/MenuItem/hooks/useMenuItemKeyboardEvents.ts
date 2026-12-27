@@ -5,25 +5,9 @@ import { type CloseMenuOption } from "../../Menu/MenuConstants";
 
 const KEYS = [...SELECTION_KEYS, keyCodes.RIGHT_ARROW];
 const DOCUMENT_KEYS = [keyCodes.ENTER, keyCodes.RIGHT_ARROW];
-const SPACE_OWNER_TAGS = ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"];
-const SPACE_OWNER_ROLES = [
-  "textbox",
-  "searchbox",
-  "combobox",
-  "button",
-  "link",
-  "checkbox",
-  "switch",
-  "radio",
-  "slider",
-  "tab"
-];
 
-const ownsSpaceKey = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable ||
-    SPACE_OWNER_TAGS.includes(target.tagName) ||
-    SPACE_OWNER_ROLES.includes(target.getAttribute("role")));
+const isMenuOrMenuItem = (target: EventTarget | null, menu: HTMLElement | null) =>
+  target === menu || (target instanceof HTMLElement && target.getAttribute("role") === "menuitem");
 
 export default function useMenuItemKeyboardEvents({
   onClick,
@@ -61,18 +45,17 @@ export default function useMenuItemKeyboardEvents({
   const onClickCallback = useCallback(
     (event: React.MouseEvent | React.KeyboardEvent) => {
       const isKeyEvent = event instanceof KeyboardEvent;
-      const isSpaceKey = isKeyEvent && (event as React.KeyboardEvent).key === keyCodes.SPACE;
 
-      if (isSpaceKey && ownsSpaceKey(event.target)) return;
-      if (isSpaceKey && event.target === menuRef?.current) event.preventDefault();
+      if (isKeyEvent && (event as React.KeyboardEvent).key === keyCodes.SPACE) {
+        if (!isMenuOrMenuItem(event.target, menuRef?.current)) return;
+        event.preventDefault();
+      }
 
       if (!isActive && !isMouseEnter) return;
       if (!setActiveItemIndex || !setSubMenuIsOpenByIndex) {
         console.error("MenuItem must be a first level child of a menu");
         return;
       }
-
-      if (isSpaceKey) event.preventDefault();
 
       if (isActive && hasChildren) {
         setActiveItemIndex(index);
