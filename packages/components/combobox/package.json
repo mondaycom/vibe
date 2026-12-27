@@ -1,6 +1,6 @@
 {
   "name": "@vibe/combobox",
-  "version": "4.0.17",
+  "version": "4.0.18",
   "description": "Vibe sub-package for combobox components",
   "repository": {
     "type": "git",
