@@ -19722,6 +19722,13 @@ rollup@^2.80.0:
   optionalDependencies:
     fsevents "~2.3.2"
 
+rollup@^3.30.0:
+  version "3.30.0"
+  resolved "https://registry.yarnpkg.com/rollup/-/rollup-3.30.0.tgz#3fa506fee2c5ba9d540a38da87067376cd55966d"
+  integrity sha512-kQvGasUgN+AlWGliFn2POSajRQEsULVYFGTvOZmK06d7vCD+YhZztt70kGk3qaeAXeWYL5eO7zx+rAubBc55eA==
+  optionalDependencies:
+    fsevents "~2.3.2"
+
 rollup@^4.13.0:
   version "4.18.1"
   resolved "https://registry.npmjs.org/rollup/-/rollup-4.18.1.tgz"
