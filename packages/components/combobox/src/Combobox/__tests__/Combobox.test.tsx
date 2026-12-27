@@ -34,6 +34,19 @@ describe("Combobox tests", () => {
       clickValueCheckCallback(getByLabelText, onClickMock, "Yellow", "yellow");
     });
 
+    it("should re-render an optionRenderer that uses hooks without breaking hook order", () => {
+      const HookedOption = ({ label }: { label: string }) => {
+        const [text] = React.useState(label);
+        return <span>{text}</span>;
+      };
+      const { rerender, getByLabelText } = render(<Combobox options={mockOptions} optionRenderer={HookedOption} />);
+
+      expect(() =>
+        rerender(<Combobox options={mockOptions} optionRenderer={HookedOption} placeholder="Search" />)
+      ).not.toThrow();
+      expect(getByLabelText("Yellow")).toHaveTextContent("Yellow");
+    });
+
     it("should call callback func when onOptionHover", () => {
       const onMouseOverMock = vi.fn();
       const { getByLabelText } = render(<Combobox onOptionHover={onMouseOverMock} options={mockOptions} />);
