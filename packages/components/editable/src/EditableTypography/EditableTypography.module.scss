@@ -1,5 +1,9 @@
 @import "~@vibe/style/dist/mixins";
 
+.editableTypography.focusableRoot {
+  @include focus-style;
+}
+
 .editableTypography {
   display: inline-flex;
   min-width: 0;

@@ -152,3 +152,103 @@ describe("EditableTypography - input size measurement", () => {
     expect(screen.getByRole("input").style.getPropertyValue("--input-width")).toBe("120px");
   });
 });
+
+describe("EditableTypography - SPACE must not scroll the page", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  // fireEvent returns false when the dispatched event had its default prevented, which is what stops
+  // the browser from scrolling the page on SPACE.
+  it("should prevent the default SPACE action on a readOnly instance", () => {
+    render(<EditableTypography value="Editable text" readOnly component={Text} typographyClassName="typography" />);
+
+    expect(fireEvent.keyDown(screen.getByRole("button"), { key: " " })).toBe(false);
+    expect(screen.getByRole("button")).toBeInTheDocument();
+  });
+
+  it("should prevent the default SPACE action on a readOnly instance when focusTarget is root", () => {
+    render(
+      <EditableTypography
+        value="Editable text"
+        readOnly
+        focusTarget="root"
+        component={Text}
+        typographyClassName="typography"
+      />
+    );
+
+    expect(fireEvent.keyDown(screen.getByRole("button"), { key: " " })).toBe(false);
+  });
+
+  it("should prevent the default SPACE action when SPACE enters edit mode", () => {
+    render(<EditableTypography value="Editable text" component={Text} typographyClassName="typography" />);
+
+    expect(fireEvent.keyDown(screen.getByRole("button"), { key: " " })).toBe(false);
+    // the wrapper drops its button role once editing starts
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("should not prevent SPACE while editing, so it can still be typed into the field", () => {
+    render(<EditableTypography value="Editable text" component={Text} typographyClassName="typography" multiline />);
+
+    fireEvent.click(screen.getByRole("button"));
+
+    expect(fireEvent.keyDown(screen.getByRole("textbox"), { key: " " })).toBe(true);
+  });
+});
+
+describe("EditableTypography - focusTarget", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("should keep the text element focusable by default", () => {
+    render(
+      <EditableTypography
+        data-testid="editable"
+        value="Editable text"
+        aria-label="Widget title"
+        component={Text}
+        typographyClassName="typography"
+      />
+    );
+
+    expect(screen.getByText("Editable text")).toHaveAttribute("tabindex", "0");
+    expect(screen.getByTestId("editable")).not.toHaveAttribute("tabindex");
+  });
+
+  it("should carry focus, the button role and the accessible name on one element when focusTarget is root", () => {
+    render(
+      <EditableTypography
+        data-testid="editable"
+        value="Editable text"
+        aria-label="Widget title"
+        focusTarget="root"
+        component={Text}
+        typographyClassName="typography"
+      />
+    );
+
+    const root = screen.getByTestId("editable");
+    expect(root).toHaveAttribute("tabindex", "0");
+    expect(root).toHaveAttribute("role", "button");
+    expect(root).toHaveAccessibleName("Widget title");
+    expect(screen.getByText("Editable text")).not.toHaveAttribute("tabindex");
+  });
+
+  it("should not leave the root focusable while editing when focusTarget is root", () => {
+    render(
+      <EditableTypography
+        data-testid="editable"
+        value="Editable text"
+        focusTarget="root"
+        isEditMode
+        component={Text}
+        typographyClassName="typography"
+      />
+    );
+
+    expect(screen.getByTestId("editable")).not.toHaveAttribute("tabindex");
+  });
+});
