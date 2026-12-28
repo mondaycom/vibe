@@ -239,6 +239,95 @@ describe("<MenuItem />", () => {
     });
   });
 
+  describe("tooltip", () => {
+    const disableReason = "This update is too short";
+
+    const getMenu = (container: HTMLElement) => container.querySelector("ul[role='menu']");
+
+    it("should keep a disabled item with a disable reason as a direct child of the menu", () => {
+      const { container } = render(
+        <Menu>
+          <MenuItem title={title} disabled disableReason={disableReason} />
+        </Menu>
+      );
+
+      const menuItemElement = getMenu(container).firstElementChild;
+      expect(menuItemElement.tagName).toBe("LI");
+      expect(menuItemElement).toHaveAttribute("role", "menuitem");
+    });
+
+    it("should keep an item with tooltip content as a direct child of the menu", () => {
+      const { container } = render(
+        <Menu>
+          <MenuItem title={title} tooltipContent="More info" />
+        </Menu>
+      );
+
+      expect(getMenu(container).firstElementChild).toHaveAttribute("role", "menuitem");
+    });
+
+    it("should show the disable reason on hover", async () => {
+      const { container, findByText } = render(
+        <Menu>
+          <MenuItem title={title} disabled disableReason={disableReason} tooltipShowDelay={0} />
+        </Menu>
+      );
+
+      fireEvent.mouseEnter(getMenu(container).firstElementChild);
+
+      expect(await findByText(disableReason)).toBeTruthy();
+    });
+
+    it("should show the disable reason on focus", async () => {
+      const { container, findByText } = render(
+        <Menu>
+          <MenuItem
+            title={title}
+            disabled
+            disableReason={disableReason}
+            tooltipShowDelay={0}
+            tooltipProps={{ showTrigger: ["mouseenter", "focus"] }}
+          />
+        </Menu>
+      );
+
+      fireEvent.focus(getMenu(container).firstElementChild);
+
+      expect(await findByText(disableReason)).toBeTruthy();
+    });
+
+    it("should not close the menu when an item with tooltip content and no onClick is clicked", async () => {
+      const onClose = vi.fn();
+      const { container } = render(
+        <Menu onClose={onClose}>
+          <MenuItem title={title} tooltipContent="More info" />
+        </Menu>
+      );
+      const menuItemElement = getMenu(container).firstElementChild;
+
+      fireEvent.mouseEnter(menuItemElement);
+      fireEvent.click(menuItemElement);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it("should still call onClick of an item with tooltip content", async () => {
+      const onClick = vi.fn();
+      const { container } = render(
+        <Menu>
+          <MenuItem title={title} tooltipContent="More info" onClick={onClick} />
+        </Menu>
+      );
+      const menuItemElement = getMenu(container).firstElementChild;
+
+      fireEvent.mouseEnter(menuItemElement);
+      fireEvent.click(menuItemElement);
+
+      await waitFor(() => expect(onClick).toHaveBeenCalledTimes(1));
+    });
+  });
+
   describe.skip("click", () => {
     it("should call the callback on click", async () => {
       const onClick = vi.fn();

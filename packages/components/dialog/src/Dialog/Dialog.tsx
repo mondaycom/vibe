@@ -65,6 +65,7 @@ function Dialog({
   wrapperClassName,
   referenceWrapperClassName,
   referenceWrapperElement,
+  shouldCloneReferenceChild = false,
   onBlur: onBlurProp,
   onKeyDown: onKeyDownProp,
   onClick: onClickProp,
@@ -525,6 +526,7 @@ function Dialog({
       <Refable
         className={cx(referenceWrapperClassName)}
         wrapperElement={referenceWrapperElement}
+        shouldCloneChild={shouldCloneReferenceChild}
         ref={setReferenceElement}
         onBlur={chainedOnBlur}
         onKeyDown={chainedOnKeyDown}

@@ -1,5 +1,5 @@
 import React, { type AriaAttributes, type ForwardedRef, type ReactElement, forwardRef, useMemo, useRef } from "react";
-import { Tooltip, type TooltipProps } from "@vibe/tooltip";
+import { type TooltipProps } from "@vibe/tooltip";
 import { type IconType, type SubIcon } from "@vibe/icon";
 import { useIsOverflowing } from "@vibe/hooks";
 import { type VibeComponentProps } from "@vibe/shared";
@@ -234,50 +234,49 @@ const MenuItem = forwardRef(
     }, [label]);
 
     return (
-      <Tooltip
-        content={shouldShowTooltip ? finalTooltipContent : null}
-        position={tooltipPosition}
-        showDelay={tooltipShowDelay}
-        {...tooltipProps}
+      <BaseMenuItem
+        key={key}
+        ref={ref}
+        subMenu={children}
+        className={className}
+        disabled={disabled}
+        selected={selected}
+        tooltipProps={{
+          content: shouldShowTooltip ? finalTooltipContent : null,
+          position: tooltipPosition,
+          showDelay: tooltipShowDelay,
+          ...tooltipProps
+        }}
+        {...baseMenuProps}
       >
-        <BaseMenuItem
-          key={key}
-          ref={ref}
-          subMenu={children}
-          className={className}
-          disabled={disabled}
-          selected={selected}
-          {...baseMenuProps}
-        >
-          {Boolean(icon) && (
+        {Boolean(icon) && (
+          <MenuItemIcon
+            icon={icon}
+            type={iconType}
+            disabled={disabled}
+            selected={selected}
+            backgroundColor={iconBackgroundColor}
+            wrapperClassName={iconWrapperClassName}
+          />
+        )}
+        <div ref={titleRef} className={styles.title}>
+          {title}
+        </div>
+        <Flex gap="xs">
+          {Boolean(rightIcon) && !children && (
             <MenuItemIcon
-              icon={icon}
-              type={iconType}
+              icon={rightIcon}
+              type={rightIconType}
               disabled={disabled}
               selected={selected}
-              backgroundColor={iconBackgroundColor}
-              wrapperClassName={iconWrapperClassName}
+              backgroundColor={rightIconBackgroundColor}
+              isRightIcon={true}
+              wrapperClassName={rightIconWrapperClassName}
             />
           )}
-          <div ref={titleRef} className={styles.title}>
-            {title}
-          </div>
-          <Flex gap="xs">
-            {Boolean(rightIcon) && !children && (
-              <MenuItemIcon
-                icon={rightIcon}
-                type={rightIconType}
-                disabled={disabled}
-                selected={selected}
-                backgroundColor={rightIconBackgroundColor}
-                isRightIcon={true}
-                wrapperClassName={rightIconWrapperClassName}
-              />
-            )}
-            {renderLabel}
-          </Flex>
-        </BaseMenuItem>
-      </Tooltip>
+          {renderLabel}
+        </Flex>
+      </BaseMenuItem>
     );
   }
 );

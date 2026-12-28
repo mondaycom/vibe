@@ -92,6 +92,13 @@ export interface DialogProps extends VibeComponentProps {
    */
   referenceWrapperElement?: "span" | "div";
   /**
+   * If true, a React component child is cloned rather than wrapped in a reference wrapper element, so no extra
+   * element is inserted into the DOM. Enable it when the dialog's trigger sits inside a parent with a strict
+   * content model, such as a `ul[role="menu"]` that may only own `li[role="menuitem"]` children.
+   * The child must be able to receive a ref and must forward the chained event handlers to its rendered element.
+   */
+  shouldCloneReferenceChild?: boolean;
+  /**
    * The placement of the dialog relative to the reference element.
    */
   position?: DialogPosition;

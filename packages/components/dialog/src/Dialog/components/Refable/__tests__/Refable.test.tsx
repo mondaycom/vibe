@@ -85,4 +85,28 @@ describe("Refable", () => {
 
     expect(container.innerHTML).toBe('<span data-testid="ref-component"><div>test</div></span>');
   });
+
+  it("should clone a function component instead of wrapping it when shouldCloneChild is set", () => {
+    const onClickCallback = vi.fn();
+    const ref = React.createRef<HTMLElement>();
+    const InlineComponent = React.forwardRef<HTMLLIElement, React.HTMLProps<HTMLLIElement>>((props, forwardedRef) => (
+      <li ref={forwardedRef} {...props}>
+        test
+      </li>
+    ));
+
+    const { container } = render(
+      <ul>
+        <Refable ref={ref} onClick={onClickCallback} shouldCloneChild>
+          <InlineComponent />
+        </Refable>
+      </ul>
+    );
+
+    const item = container.querySelector("ul").firstElementChild;
+    expect(item.tagName).toBe("LI");
+    expect(ref.current).toBe(item);
+    fireEvent.click(item);
+    expect(onClickCallback).toHaveBeenCalledTimes(1);
+  });
 });
