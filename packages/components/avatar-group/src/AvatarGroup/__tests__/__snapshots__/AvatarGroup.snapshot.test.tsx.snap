@@ -19,12 +19,13 @@ exports[`AvatarGroup renders correctly > renders correctly with counter 1`] = `
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -109,11 +110,12 @@ exports[`AvatarGroup renders correctly > renders correctly with counter aria-lab
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
+        aria-label="Person 1"
         className="circle circleText"
         onBlur={[Function]}
         onClick={[Function]}
@@ -123,6 +125,7 @@ exports[`AvatarGroup renders correctly > renders correctly with counter aria-lab
         onMouseDown={[Function]}
         onMouseEnter={[Function]}
         onMouseLeave={[Function]}
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -131,7 +134,6 @@ exports[`AvatarGroup renders correctly > renders correctly with counter aria-lab
         tabIndex={0}
       >
         <span
-          aria-label="Person 1"
           className="contentText contentTextLarge"
           data-testid="avatar-content"
         >
@@ -208,7 +210,7 @@ exports[`AvatarGroup renders correctly > renders correctly with counter default-
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
@@ -222,6 +224,7 @@ exports[`AvatarGroup renders correctly > renders correctly with counter default-
         onMouseDown={[Function]}
         onMouseEnter={[Function]}
         onMouseLeave={[Function]}
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -306,12 +309,13 @@ exports[`AvatarGroup renders correctly > renders correctly with custom counter t
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -396,12 +400,13 @@ exports[`AvatarGroup renders correctly > renders correctly with custom counter v
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -432,12 +437,13 @@ exports[`AvatarGroup renders correctly > renders correctly with custom counter v
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -476,12 +482,13 @@ exports[`AvatarGroup renders correctly > renders correctly with dummy class name
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -520,12 +527,13 @@ exports[`AvatarGroup renders correctly > renders correctly with large size 1`] =
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -610,12 +618,13 @@ exports[`AvatarGroup renders correctly > renders correctly with xs size 1`] = `
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -700,12 +709,13 @@ exports[`AvatarGroup renders correctly > renders correctly without counter 1`] =
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",
@@ -736,12 +746,13 @@ exports[`AvatarGroup renders correctly > renders correctly without counter 1`] =
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
-      role="button"
+      role="presentation"
       tabIndex={-1}
     >
       <div
         aria-hidden={false}
         className="circle circleText"
+        role="button"
         style={
           {
             "backgroundColor": "var(--color-chili-blue)",

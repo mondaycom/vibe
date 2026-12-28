@@ -35,7 +35,7 @@
 }
 
 input:checked + .control {
-  border-color: var(--primary-color);
+  border-color: var(--accent-color);
   border-width: 0.3em;
 }
 
@@ -73,8 +73,12 @@ input:checked:disabled + .control {
   border-radius: 50%;
 }
 
+.inputContainer input:checked:focus-visible + .control {
+  border-color: var(--accent-color);
+}
+
 .radioButton:hover .inputContainer input:enabled:checked + .control {
-  border-color: var(--primary-hover-color);
+  border-color: var(--accent-hover-color);
 }
 
 .radioButton:hover .inputContainer input:enabled:not(:checked) + .control,

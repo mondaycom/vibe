@@ -207,6 +207,9 @@ const Avatar = ({
 
   const overrideTabIndex = tabIndex ?? defaultTabIndex;
 
+  const isFocusable = overrideTabIndex >= 0;
+  const focusableElementRole = isFocusable ? role ?? "button" : undefined;
+
   const clickHandler = useCallback(
     (event: React.MouseEvent | React.KeyboardEvent) => {
       event.preventDefault();
@@ -230,6 +233,7 @@ const Avatar = ({
         clickableProps={{
           onClick: clickHandler,
           tabIndex: -1,
+          role: isFocusable ? "presentation" : "button",
           className: styles.clickableWrapper
         }}
       >
@@ -246,6 +250,8 @@ const Avatar = ({
               avatarContentWrapperClassName
             )}
             aria-hidden={ariaHidden}
+            aria-label={isFocusable ? ariaLabel : undefined}
+            role={focusableElementRole}
             tabIndex={overrideTabIndex}
             style={{ ...backgroundColorStyle }}
           >
@@ -255,8 +261,8 @@ const Avatar = ({
               src={src}
               icon={icon}
               text={text}
-              aria-label={ariaLabel}
-              role={role}
+              aria-label={isFocusable && type !== "img" ? undefined : ariaLabel}
+              role={isFocusable ? undefined : role}
               textClassName={textClassName}
             />
           </div>

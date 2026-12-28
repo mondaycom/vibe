@@ -3,6 +3,7 @@ import React from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import TextField from "../TextField";
 import { TextFieldAriaLabel } from "../TextFieldConstants";
+import userEvent from "@testing-library/user-event";
 
 describe("TextField Tests", () => {
   let inputComponent;
@@ -153,7 +154,7 @@ describe("TextField Tests", () => {
 
   describe("char count and limit", () => {
     it("should display char count on initial", () => {
-      const { rerender, queryByLabelText } = inputComponent;
+      const { rerender, container } = inputComponent;
       const value = "hello";
       act(() => {
         rerender(
@@ -167,8 +168,8 @@ describe("TextField Tests", () => {
         );
       });
 
-      const charCount = queryByLabelText(TextFieldAriaLabel.CHAR);
-      expect(parseInt(charCount.innerHTML, 10)).toBe(value.length);
+      const charCount = container.querySelector(".counter");
+      expect(parseInt(charCount.textContent, 10)).toBe(value.length);
     });
 
     it("should display char count and max length on initial", () => {
@@ -191,7 +192,7 @@ describe("TextField Tests", () => {
     });
 
     it("char count should display correctly after changing value", () => {
-      const { rerender, queryByLabelText } = inputComponent;
+      const { rerender, container } = inputComponent;
       let value = "hello";
       act(() => {
         rerender(
@@ -211,8 +212,8 @@ describe("TextField Tests", () => {
         fireEvent.change(input, { target: { value } });
       });
 
-      const charCount = queryByLabelText(TextFieldAriaLabel.CHAR);
-      expect(parseInt(charCount.innerHTML, 10)).toEqual(value.length);
+      const charCount = container.querySelector(".counter");
+      expect(parseInt(charCount.textContent, 10)).toEqual(value.length);
     });
 
     it("should prevent typing when character limit is reached and allowExceedingMaxLength is false", () => {
@@ -363,7 +364,7 @@ describe("TextField Tests", () => {
       expect(container.querySelector("#described-validation-text").textContent).toBe("This field is required");
     });
 
-    it("should compose the validation text id with the max length hint id", () => {
+    it("should compose the validation text id with the char count text id", () => {
       const { container } = render(
         <TextField
           onChange={onChangeStub}
@@ -376,8 +377,63 @@ describe("TextField Tests", () => {
       );
 
       expect(container.querySelector("#described").getAttribute("aria-describedby")).toBe(
-        "described-validation-text described-allow-exceeding-max-length-text"
+        "described-validation-text described-char-count-text"
       );
+    });
+
+    it("should describe the input with the char count and limit, updating as the user types", () => {
+      const { container } = render(<TextField id="described" showCharCount maxLength={20} value="hello" />);
+      const input = container.querySelector("#described");
+
+      expect(input.getAttribute("aria-describedby")).toBe("described-char-count-text");
+      expect(container.querySelector("#described-char-count-text").textContent).toBe("5 out of 20");
+
+      act(() => {
+        fireEvent.change(input, { target: { value: "hello world" } });
+      });
+
+      expect(input).toHaveAccessibleDescription("11 out of 20");
+    });
+
+    it("should describe the input with the char count when allowExceedingMaxLength is set", () => {
+      const { container } = render(
+        <TextField id="described" showCharCount maxLength={5} allowExceedingMaxLength value="too long" />
+      );
+
+      expect(container.querySelector("#described").getAttribute("aria-describedby")).toBe("described-char-count-text");
+      expect(container.querySelector("#described-char-count-text").textContent).toBe("8 out of 5");
+    });
+
+    it("should state the character limit only once in the input's description", () => {
+      const { container } = render(<TextField id="described" showCharCount maxLength={255} value="abc" />);
+      const input = container.querySelector("#described");
+
+      expect(input).toHaveAccessibleDescription("3 out of 255");
+    });
+
+    it("should hide the visible count from assistive technology so the count is read only once", () => {
+      const { container } = render(<TextField id="described" showCharCount maxLength={20} value="hello" />);
+
+      expect(container.querySelector(".counter [aria-hidden='true']").textContent).toBe("5/20");
+    });
+
+    it("should not give the char counter an accessible name", () => {
+      const { container } = render(<TextField id="described" showCharCount maxLength={5} />);
+
+      expect(container.querySelector(".counter").hasAttribute("aria-label")).toBe(false);
+    });
+
+    it("should not reference a char count description when there is no maxLength", () => {
+      const { container } = render(<TextField id="described" showCharCount value="hello" />);
+
+      expect(container.querySelector("#described").hasAttribute("aria-describedby")).toBe(false);
+      expect(container.querySelector(".counter").textContent).toBe("5");
+    });
+
+    it("should not reference a missing element when allowExceedingMaxLength is set without showCharCount", () => {
+      const { container } = render(<TextField id="described" maxLength={5} allowExceedingMaxLength />);
+
+      expect(container.querySelector("#described").hasAttribute("aria-describedby")).toBe(false);
     });
 
     it("should not set aria-describedby when there is no validation text", () => {
@@ -395,6 +451,22 @@ describe("TextField Tests", () => {
     });
   });
 
+  describe("input role", () => {
+    it("should not render an empty role attribute on the input when there is no search results container", () => {
+      const { container } = render(<TextField id="no-role" />);
+
+      expect(container.querySelector("#no-role").hasAttribute("role")).toBe(false);
+    });
+
+    it("should render the combobox role on the input when a search results container is given", () => {
+      const { container } = render(<TextField id="with-role" searchResultsContainerId="results" />);
+      const input = container.querySelector("#with-role");
+
+      expect(input.getAttribute("role")).toBe("combobox");
+      expect(input.getAttribute("aria-owns")).toBe("results");
+    });
+  });
+
   describe("controlled", () => {
     it("should call onChange with the new value when controlled is true", () => {
       const handleChange = vi.fn();
@@ -407,6 +479,47 @@ describe("TextField Tests", () => {
 
       expect(handleChange).toHaveBeenCalledTimes(1);
       expect(handleChange).toHaveBeenCalledWith("new value", expect.anything());
+    });
+  });
+
+  describe("accessible name", () => {
+    it("should not render an empty aria-label when there is no inputAriaLabel or placeholder", () => {
+      const { container } = render(<TextField id="no-name" />);
+
+      expect(container.querySelector("#no-name").hasAttribute("aria-label")).toBe(false);
+    });
+
+    it("should name the input by its visible title when an explicit id is provided", () => {
+      const { container } = render(<TextField id="title-name" title="Board name" placeholder="My first project" />);
+      const input = container.querySelector("#title-name");
+
+      expect(input).not.toHaveAttribute("aria-label");
+      expect(screen.getByLabelText("Board name")).toBe(input);
+    });
+
+    it("should keep the placeholder as aria-label when there is a title but no explicit id", () => {
+      const { container } = render(<TextField title="Board name" placeholder="My first project" />);
+
+      expect(container.querySelector("#input")).toHaveAttribute("aria-label", "My first project");
+    });
+
+    it("should keep inputAriaLabel over the title", () => {
+      const { container } = render(
+        <TextField
+          id="explicit-name"
+          title="Board name"
+          placeholder="My first project"
+          inputAriaLabel="Board name, required"
+        />
+      );
+
+      expect(container.querySelector("#explicit-name")).toHaveAttribute("aria-label", "Board name, required");
+    });
+
+    it("should use the placeholder as aria-label when there is an id but no title", () => {
+      const { container } = render(<TextField id="no-title" placeholder="Search" />);
+
+      expect(container.querySelector("#no-title")).toHaveAttribute("aria-label", "Search");
     });
   });
 
@@ -477,5 +590,32 @@ describe("TextField Tests", () => {
       expect(input.getAttribute("aria-invalid")).toBe("true");
       expect(queryByText(requiredErrorText)).toBeTruthy();
     });
+  });
+});
+
+describe("TextField clear icon keyboard activation", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it.each(["{space}", "{enter}"])("should clear and refocus the input on %s without typing into it", key => {
+    const { container } = render(
+      <TextField value="Project 1" icon="close" iconLabel="Clear" clearOnIconClick id="clearable" />
+    );
+    const input = container.querySelector("#clearable") as HTMLInputElement;
+    const clearIcon = screen.getByRole("button", { name: "Clear" });
+
+    clearIcon.focus();
+    userEvent.keyboard(key);
+
+    expect(input.value).toBe("");
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("should prevent the Space default action on the clear icon", () => {
+    render(<TextField value="Project 1" icon="close" iconLabel="Clear" clearOnIconClick id="clearable" />);
+    const clearIcon = screen.getByRole("button", { name: "Clear" });
+
+    expect(fireEvent.keyDown(clearIcon, { key: " " })).toBe(false);
   });
 });

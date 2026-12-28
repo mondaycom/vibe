@@ -167,8 +167,10 @@ const Chips = forwardRef(
     ref: React.ForwardedRef<HTMLDivElement>
   ) => {
     const componentDataTestId = dataTestId || getTestId(ComponentDefaultTestId.CHIP, id);
-    const hasClickableWrapper = !!onClick || !!onMouseDown;
+    const isClickable = !!onClick || !!onMouseDown;
     const hasCloseButton = !readOnly && !disabled;
+    const hasClickableWrapper = isClickable && !hasCloseButton;
+    const hasClickableContent = isClickable && hasCloseButton;
     const overrideAriaLabel = ariaLabel || (typeof label === "string" && label) || "";
 
     const iconButtonRef = useRef(null);
@@ -198,13 +200,13 @@ const Chips = forwardRef(
       let cssVar;
       if (disabled) {
         cssVar = getCSSVar("disabled-background-color");
-      } else if (hasClickableWrapper && (isHovered || isFocused)) {
+      } else if (isClickable && (isHovered || isFocused)) {
         cssVar = getElementColor(color, true, true);
       } else {
         cssVar = getElementColor(color, true);
       }
       return { backgroundColor: cssVar };
-    }, [disabled, hasClickableWrapper, isHovered, isFocused, color]);
+    }, [disabled, isClickable, isHovered, isFocused, color]);
 
     const onDeleteCallback = useCallback(
       (e: React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
@@ -250,8 +252,8 @@ const Chips = forwardRef(
           onMouseLeave: handleMouseLeave
         }
       : {
-          className: overrideClassName,
-          "aria-label": overrideAriaLabel,
+          className: hasClickableContent ? clickableClassName : overrideClassName,
+          "aria-label": hasClickableContent ? undefined : overrideAriaLabel,
           style: backgroundColorStyle,
           ref: mergedRef,
           onClick: onClickCallback,
@@ -265,8 +267,8 @@ const Chips = forwardRef(
     const leftAvatarProps = leftAvatarType === "text" ? { text: leftAvatar } : { src: leftAvatar };
     const rightAvatarProps = leftAvatarType === "text" ? { text: rightAvatar } : { src: rightAvatar };
 
-    return (
-      <div {...wrapperProps} data-vibe={ComponentVibeId.CHIPS}>
+    const content = (
+      <>
         {leftAvatar ? (
           <Avatar
             withoutBorder
@@ -287,7 +289,7 @@ const Chips = forwardRef(
           />
         ) : null}
         {leftRenderer && <div className={cx(styles.customRenderer, styles.left)}>{leftRenderer}</div>}
-        <Text type="text2" className={styles.label}>
+        <Text type="text2" className={styles.label} element={hasClickableContent ? "span" : "div"}>
           {label}
         </Text>
         {rightIcon ? (
@@ -310,6 +312,24 @@ const Chips = forwardRef(
           />
         ) : null}
         {rightRenderer && <div className={cx(styles.customRenderer, styles.right)}>{rightRenderer}</div>}
+      </>
+    );
+
+    return (
+      <div {...wrapperProps} data-vibe={ComponentVibeId.CHIPS}>
+        {hasClickableContent ? (
+          <button
+            type="button"
+            className={styles.clickableContent}
+            aria-label={overrideAriaLabel || undefined}
+            aria-haspopup={ariaHasPopup}
+            data-testid={`${componentDataTestId}-clickable-content`}
+          >
+            {content}
+          </button>
+        ) : (
+          content
+        )}
         {hasCloseButton && (
           <IconButton
             size="xxs"

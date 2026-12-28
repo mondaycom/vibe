@@ -108,3 +108,5 @@ yarn unlink
 yarn link
 npm start
 ```
+
+<!-- release-pipeline check: trivial change to trigger a release of this package -->

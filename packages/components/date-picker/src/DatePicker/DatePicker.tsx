@@ -1,6 +1,11 @@
 import React, { type FC, createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import cx from "classnames";
-import { type DateRange, DayPicker as ReactDatePicker, InternalModifier as DayModifier } from "react-day-picker";
+import {
+  type CaptionProps,
+  type DateRange,
+  DayPicker as ReactDatePicker,
+  InternalModifier as DayModifier
+} from "react-day-picker";
 import styles from "./DatePicker.module.scss";
 import DatePickerHeader, { type DatePickerHeaderProps } from "./DatePickerHeader";
 import { type DatePickerProps, type DatePickerRange } from "./DatePicker.types";
@@ -17,6 +22,7 @@ import {
 import { RangeDayContent } from "./RangeDayContent";
 import { SingleDayContent } from "./SingleDayContent";
 import { DayContentHoverContext, DayContentHoverProvider } from "./DateContentHoverContext";
+import { FullDateDayLabelsProvider, MonthCaption } from "./DatePickerA11y";
 
 export const DEFAULT_TIME = { hours: 9, minutes: 0 };
 
@@ -38,8 +44,15 @@ const MODIFIERS_CLASS_NAMES = {
 
 const DatePickerHeaderContext = createContext<DatePickerHeaderProps>({} as DatePickerHeaderProps);
 
-const Caption = () => (
-  <DatePickerHeaderContext.Consumer>{props => <DatePickerHeader {...props} />}</DatePickerHeaderContext.Consumer>
+const Caption = ({ id, displayMonth }: CaptionProps) => (
+  <DatePickerHeaderContext.Consumer>
+    {props => (
+      <>
+        <MonthCaption id={id} displayMonth={displayMonth} />
+        <DatePickerHeader {...props} />
+      </>
+    )}
+  </DatePickerHeaderContext.Consumer>
 );
 
 const DatePicker: FC<DatePickerProps> = ({
@@ -56,13 +69,15 @@ const DatePicker: FC<DatePickerProps> = ({
   showWeekNumber,
   isDateDisabled,
   locale,
-  nextButtonAriaLabel = "Next",
-  prevButtonAriaLabel = "Previous",
+  nextButtonAriaLabel,
+  prevButtonAriaLabel,
   monthSelectionAriaLabel = "Month",
   yearSelectionAriaLabel = "Year",
   dropdownsClassName,
   intent = "to",
-  dialogContainerSelector
+  dialogContainerSelector,
+  hasFullDateDayLabels = false,
+  hasDescriptiveNavigationLabels = false
 }) => {
   const selected = useMemo(() => (mode === "single" ? date : { from: date, to: endDate }), [date, endDate, mode]);
   const [displayMonth, setDisplayMonth] = useState(date || new Date());
@@ -103,12 +118,16 @@ const DatePicker: FC<DatePickerProps> = ({
     [date, intent, mode, onDateChange, selected]
   );
 
+  const resolvedNextButtonAriaLabel = nextButtonAriaLabel ?? (hasDescriptiveNavigationLabels ? "Next month" : "Next");
+  const resolvedPrevButtonAriaLabel =
+    prevButtonAriaLabel ?? (hasDescriptiveNavigationLabels ? "Previous month" : "Previous");
+
   const DatePickerHeaderContextValue = useMemo<DatePickerHeaderProps>(
     () => ({
       setDisplayMonth,
       locale,
-      nextButtonAriaLabel,
-      prevButtonAriaLabel,
+      nextButtonAriaLabel: resolvedNextButtonAriaLabel,
+      prevButtonAriaLabel: resolvedPrevButtonAriaLabel,
       monthSelectionAriaLabel,
       yearSelectionAriaLabel,
       dropdownsClassName,
@@ -117,9 +136,9 @@ const DatePicker: FC<DatePickerProps> = ({
     [
       locale,
       monthSelectionAriaLabel,
-      nextButtonAriaLabel,
+      resolvedNextButtonAriaLabel,
       setDisplayMonth,
-      prevButtonAriaLabel,
+      resolvedPrevButtonAriaLabel,
       yearSelectionAriaLabel,
       dropdownsClassName,
       dialogContainerSelector
@@ -152,35 +171,37 @@ const DatePicker: FC<DatePickerProps> = ({
       data-testid={dataTestId}
       data-vibe="DatePicker"
     >
-      <DayContentHoverProvider>
-        <DatePickerHeaderContext.Provider value={DatePickerHeaderContextValue}>
-          <DayContentHoverContext.Consumer>
-            {({ hover }) => {
-              const modifiers = addToRangeModifiers(hover, selected as DateRange, intent);
-              return (
-                <ReactDatePicker
-                  fixedWeeks
-                  showOutsideDays
-                  showWeekNumber={showWeekNumber}
-                  mode={mode as "single"} // cast to avoid type errors from ReactDatePicker
-                  required
-                  weekStartsOn={firstDayOfWeek}
-                  disabled={isDateDisabled}
-                  selected={selected as Date} // cast to avoid type errors from ReactDatePicker
-                  onSelect={onPickerDateChange}
-                  month={displayMonth}
-                  onMonthChange={setDisplayMonth}
-                  components={{ Caption, DayContent: mode === "single" ? SingleDayContent : RangeDayContent }}
-                  classNames={classNames}
-                  modifiers={modifiers}
-                  modifiersClassNames={modifiersClassNames}
-                  locale={locale}
-                />
-              );
-            }}
-          </DayContentHoverContext.Consumer>
-        </DatePickerHeaderContext.Provider>
-      </DayContentHoverProvider>
+      <FullDateDayLabelsProvider value={hasFullDateDayLabels}>
+        <DayContentHoverProvider>
+          <DatePickerHeaderContext.Provider value={DatePickerHeaderContextValue}>
+            <DayContentHoverContext.Consumer>
+              {({ hover }) => {
+                const modifiers = addToRangeModifiers(hover, selected as DateRange, intent);
+                return (
+                  <ReactDatePicker
+                    fixedWeeks
+                    showOutsideDays
+                    showWeekNumber={showWeekNumber}
+                    mode={mode as "single"} // cast to avoid type errors from ReactDatePicker
+                    required
+                    weekStartsOn={firstDayOfWeek}
+                    disabled={isDateDisabled}
+                    selected={selected as Date} // cast to avoid type errors from ReactDatePicker
+                    onSelect={onPickerDateChange}
+                    month={displayMonth}
+                    onMonthChange={setDisplayMonth}
+                    components={{ Caption, DayContent: mode === "single" ? SingleDayContent : RangeDayContent }}
+                    classNames={classNames}
+                    modifiers={modifiers}
+                    modifiersClassNames={modifiersClassNames}
+                    locale={locale}
+                  />
+                );
+              }}
+            </DayContentHoverContext.Consumer>
+          </DatePickerHeaderContext.Provider>
+        </DayContentHoverProvider>
+      </FullDateDayLabelsProvider>
     </div>
   );
 };

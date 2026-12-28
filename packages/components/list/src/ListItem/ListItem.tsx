@@ -68,6 +68,15 @@ export interface ListItemProps extends VibeComponentProps {
    */
   role?: AriaRole;
   /**
+   * The accessible name of the list item. Required when the item's content is not plain text
+   * (e.g. an icon plus wrapped markup), since there is otherwise nothing to compute a name from.
+   */
+  "aria-label"?: string;
+  /**
+   * The ID of an element that labels the list item, when the accessible name is rendered elsewhere.
+   */
+  "aria-labelledby"?: string;
+  /**
    * Props passed to the tooltip displayed when hovering over the text.
    */
   tooltipProps?: Partial<TooltipProps>;
@@ -87,6 +96,8 @@ const ListItem = forwardRef(
       tabIndex = 0,
       children,
       "aria-current": ariaCurrent,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
       "data-testid": dataTestId,
       role = "option",
       tooltipProps
@@ -146,6 +157,8 @@ const ListItem = forwardRef(
         role={role}
         tabIndex={tabIndex}
         aria-current={ariaCurrent}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         tooltipProps={tooltipProps}
       >
         {children}

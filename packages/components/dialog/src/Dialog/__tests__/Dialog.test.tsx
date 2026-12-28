@@ -38,6 +38,18 @@ describe("Dialog tests", () => {
       expect(onClickOutsideMock).not.toBeCalled();
     });
 
+    it("should not call onClickOutside callback when clicking inside a portaled submenu", async () => {
+      const onClickOutsideMock = vi.fn();
+      const subMenu = document.createElement("div");
+      subMenu.setAttribute("data-vibe-portaled-submenu", "");
+      document.body.appendChild(subMenu);
+      renderVisibleDialogOnMount({ onClickOutside: onClickOutsideMock, content: <div>Dialog</div> });
+      await screen.findByText("Dialog");
+      userEvent.click(subMenu);
+      subMenu.remove();
+      expect(onClickOutsideMock).not.toBeCalled();
+    });
+
     it("should call onDialogDidShow callback when dialog is shown", async () => {
       const onDialogDidShowMock = vi.fn();
       renderVisibleDialogOnMount({

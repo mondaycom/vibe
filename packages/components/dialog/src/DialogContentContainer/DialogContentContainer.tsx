@@ -42,8 +42,8 @@ const DialogContentContainer = forwardRef(
     {
       id,
       className = "",
-      "aria-labelledby": ariaLabelledby = "",
-      "aria-describedby": ariaDescribedby = "",
+      "aria-labelledby": ariaLabelledby,
+      "aria-describedby": ariaDescribedby,
       type = "popover",
       size = "small",
       children,

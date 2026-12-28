@@ -86,3 +86,5 @@ The following migrations are included in this CLI:
 
 - **Migration Type**: `enums` (`--migration enums`)
 - **Description**: This migration transforms enums to TS types with version 3 of @vibe/code.
+
+<!-- release-pipeline check: trivial change to trigger a release of this package -->

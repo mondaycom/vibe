@@ -4,7 +4,7 @@
   position: absolute;
   border: 3px solid;
   border-radius: 50%;
-  border-color: var(--primary-color);
+  border-color: var(--accent-color);
   background-color: var(--primary-background-color);
   font-size: 14px;
   top: 50%;
@@ -21,7 +21,7 @@
   box-shadow: var(--box-shadow-small);
 }
 .focused {
-  border-color: var(--primary-hover-color);
+  border-color: var(--accent-hover-color);
   cursor: grab;
   box-shadow: var(--box-shadow-small);
 }
@@ -30,7 +30,7 @@
 .notDisabledThumb {
   @include focus-style(50%);
   &:hover {
-    border-color: var(--primary-hover-color);
+    border-color: var(--accent-hover-color);
     cursor: grab;
     box-shadow: var(--box-shadow-small);
   }

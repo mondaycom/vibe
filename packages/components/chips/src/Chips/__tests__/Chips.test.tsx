@@ -40,4 +40,62 @@ describe("Chips tests", () => {
     fireEvent.click(screen.getByTestId(defaultTestId));
     expect(onMouseDown.mock.calls.length).toBe(0);
   });
+
+  describe("clickable and removable", () => {
+    const contentTestId = `${defaultTestId}-clickable-content`;
+    const closeTestId = `${defaultTestId}-close`;
+
+    it("Should render the content in a sibling button of the close button", () => {
+      render(<Chips onClick={vi.fn()} label={label} />);
+      const chip = screen.getByTestId(defaultTestId);
+      const contentButton = screen.getByTestId(contentTestId);
+
+      expect(chip).not.toHaveAttribute("role");
+      expect(chip).not.toHaveAttribute("tabindex");
+      expect(chip).not.toHaveAttribute("aria-label");
+      expect(contentButton.tagName).toBe("BUTTON");
+      expect(contentButton).not.toContainElement(screen.getByTestId(closeTestId));
+      expect(contentButton.querySelector("div")).not.toBeInTheDocument();
+    });
+
+    it("Should name the content button and the close button separately", () => {
+      render(<Chips onClick={vi.fn()} label={label} closeButtonAriaLabel="Remove Chip" />);
+
+      expect(screen.getByRole("button", { name: label })).toBe(screen.getByTestId(contentTestId));
+      expect(screen.getByRole("button", { name: "Remove Chip" })).toBe(screen.getByTestId(closeTestId));
+    });
+
+    it("Should call onClick once when the content button is clicked", () => {
+      const onClick = vi.fn();
+      render(<Chips onClick={onClick} label={label} />);
+      fireEvent.click(screen.getByTestId(contentTestId));
+
+      expect(onClick.mock.calls.length).toBe(1);
+    });
+
+    it("Should not call onClick when the close button is clicked", () => {
+      const onClick = vi.fn();
+      render(<Chips onClick={onClick} label={label} />);
+      fireEvent.click(screen.getByTestId(closeTestId));
+
+      expect(onClick.mock.calls.length).toBe(0);
+    });
+
+    it("Should keep the button semantics on the chip when it is read only", () => {
+      render(<Chips onClick={vi.fn()} label={label} readOnly />);
+      const chip = screen.getByTestId(defaultTestId);
+
+      expect(chip).toHaveAttribute("role", "button");
+      expect(chip).toHaveAttribute("tabindex", "0");
+      expect(screen.queryByTestId(contentTestId)).not.toBeInTheDocument();
+      expect(screen.queryByTestId(closeTestId)).not.toBeInTheDocument();
+    });
+
+    it("Should not render a content button when there is no click handler", () => {
+      render(<Chips label={label} />);
+
+      expect(screen.queryByTestId(contentTestId)).not.toBeInTheDocument();
+      expect(screen.getByTestId(defaultTestId)).not.toHaveAttribute("role");
+    });
+  });
 });

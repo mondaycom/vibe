@@ -97,7 +97,7 @@
       &:focus-visible {
         outline: none;
         .datePickerDayContent {
-          outline: 2px solid var(--primary-color);
+          outline: 2px solid var(--accent-color);
         }
       }
 
@@ -118,20 +118,20 @@
       }
 
       &.datePickerDaySelected:not(.datePickerDayRangeMiddle):not(.datePickerRemoveFromRange) {
-        background: var(--primary-color);
-        color: var(--text-color-on-primary);
+        background: var(--accent-color);
+        color: var(--text-color-on-accent);
       }
 
       &.datePickerDayRangeStart:not(.datePickerDayRangeEnd):not(.datePickerRemoveFromRange),
       &.datePickerDayRangeEnd:not(.datePickerDayRangeStart):not(.datePickerRemoveFromRange) {
-        background: var(--primary-color);
+        background: var(--accent-color);
         width: calc(var(--day-picker-day-width) + var(--day-picker-days-horizontal-gap));
       }
 
       &.datePickerDayRangeStart.datePickerRemoveFromRange,
       &.datePickerDayRangeEnd.datePickerRemoveFromRange {
-        background: var(--primary-color);
-        color: var(--text-color-on-primary);
+        background: var(--accent-color);
+        color: var(--text-color-on-accent);
       }
 
       &.datePickerDayRangeStart.datePickerRemoveFromRange:not(.datePickerDayRangeEnd),
@@ -163,8 +163,8 @@
       &.datePickerAddToRangeEnd:not(.datePickerDayRangeStart):not(.datePickerDayRangeEnd),
       &.datePickerAddToRangeMiddle,
       &.datePickerDayRangeMiddle:not(.datePickerAddToRangeStart):not(.datePickerAddToRangeEnd) {
-        background-color: var(--primary-selected-color);
-        border: var(--day-picker-days-horizontal-gap) var(--border-style) var(--primary-selected-color);
+        background-color: var(--accent-selected-color);
+        border: var(--day-picker-days-horizontal-gap) var(--border-style) var(--accent-selected-color);
         border-top: none;
         border-bottom: none;
         width: calc(var(--day-picker-day-width) + 2 * var(--day-picker-days-horizontal-gap));
@@ -172,7 +172,9 @@
 
       &.datePickerAddToRangeMiddle,
       &.datePickerDayRangeMiddle:not(.datePickerAddToRangeStart):not(.datePickerAddToRangeEnd) {
-        background: var(--primary-selected-color);
+        background: var(--accent-selected-color);
+        /* Keep the fill off the gap borders: a translucent selected colour would double up there */
+        background-clip: padding-box;
         margin: var(--day-picker-days-vertical-gap) 0;
         border-radius: 0;
       }
@@ -195,7 +197,7 @@
           border: none;
           width: calc(var(--day-picker-day-width) + var(--day-picker-days-horizontal-gap));
           margin-inline-start: var(--day-picker-days-horizontal-gap);
-          border-inline-end: var(--day-picker-days-horizontal-gap) solid var(--primary-selected-color);
+          border-inline-end: var(--day-picker-days-horizontal-gap) solid var(--accent-selected-color);
           border-start-start-radius: var(--border-radius-small);
           border-end-start-radius: var(--border-radius-small);
         }
@@ -218,7 +220,7 @@
           border: none;
           width: calc(var(--day-picker-day-width) + var(--day-picker-days-horizontal-gap));
           margin-inline-end: var(--day-picker-days-horizontal-gap);
-          border-inline-start: var(--day-picker-days-horizontal-gap) solid var(--primary-selected-color);
+          border-inline-start: var(--day-picker-days-horizontal-gap) solid var(--accent-selected-color);
           border-start-end-radius: var(--border-radius-small);
           border-end-end-radius: var(--border-radius-small);
         }
@@ -252,8 +254,8 @@
 
     .datePickerDaySelected.datePickerDayRangeEnd.datePickerAddToRangeStart {
       border-radius: var(--border-radius-small) !important;
-      border-color: var(--primary-color) !important;
-      background-color: var(--primary-color) !important;
+      border-color: var(--accent-color) !important;
+      background-color: var(--accent-color) !important;
 
       &:not(.datePickerHalfRangeSelected) {
         margin-inline-start: calc(var(--day-picker-days-horizontal-gap) * -1);
@@ -262,12 +264,23 @@
 
     .datePickerDaySelected.datePickerDayRangeStart.datePickerAddToRangeEnd {
       border-radius: var(--border-radius-small) !important;
-      border-color: var(--primary-color) !important;
-      background-color: var(--primary-color) !important;
+      border-color: var(--accent-color) !important;
+      background-color: var(--accent-color) !important;
 
       &:not(.datePickerHalfRangeSelected) {
         margin-inline-end: calc(var(--day-picker-days-horizontal-gap) * -1);
       }
     }
   }
+}
+
+/* clip pattern taken from https://www.a11yproject.com/posts/2013-01-11-how-to-hide-content/. */
+.calendarA11yLabel {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }

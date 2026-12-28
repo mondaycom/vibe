@@ -549,14 +549,10 @@ exports[`Toast renders correctly > with button and link 1`] = `
         Something Happened
       </span>
       <a
-        aria-describedby=""
-        aria-label=""
-        aria-labelledby=""
         className="link actionLink actionLink colorPrimary"
         data-testid="toast-link"
         data-vibe="Link"
         href="https://monday.com"
-        id=""
         onClick={[Function]}
         rel="noreferrer"
         target="_blank"
@@ -674,14 +670,10 @@ exports[`Toast renders correctly > with link 1`] = `
         Something Happened
       </span>
       <a
-        aria-describedby=""
-        aria-label=""
-        aria-labelledby=""
         className="link actionLink actionLink colorPrimary"
         data-testid="toast-link"
         data-vibe="Link"
         href="https://monday.com"
-        id=""
         onClick={[Function]}
         rel="noreferrer"
         target="_blank"

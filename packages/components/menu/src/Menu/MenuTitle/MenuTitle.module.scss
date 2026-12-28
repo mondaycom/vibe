@@ -29,7 +29,7 @@
 .titleCaptionCenter::after {
   content: "";
   flex-grow: 1;
-  background-color: var(--ui-border-color);
+  background-color: var(--divider-color);
   height: 1px;
   font-size: 0;
   line-height: 0;

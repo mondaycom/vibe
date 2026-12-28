@@ -72,3 +72,5 @@ The following SCSS mixins are exported:
   - `vibe-heading($type, $weight)`
   - `line-clamp($lines)`
   - `ellipsis`
+
+<!-- release-pipeline check: trivial change to trigger a release of this package -->

@@ -15,7 +15,11 @@ enum ThemeColor {
   brandHoverColor = "brand-hover-color",
   brandSelectedColor = "brand-selected-color",
   brandSelectedHoverColor = "brand-selected-hover-color",
-  textColorOnBrand = "text-color-on-brand"
+  textColorOnBrand = "text-color-on-brand",
+  accentColor = "accent-color",
+  accentHoverColor = "accent-hover-color",
+  accentSelectedColor = "accent-selected-color",
+  textColorOnAccent = "text-color-on-accent"
 }
 
 export const ColorsEligibleForThemingTemplate = () => <ColorsDescription colorNames={Object.values(ThemeColor)} />;

@@ -130,17 +130,7 @@ const Checkbox = forwardRef(
       return "";
     }, [ariaLabel, label]);
 
-    const onKeyDownCallback = useCallback(
-      (e: React.KeyboardEvent) => {
-        if (e.key === " ") {
-          e.preventDefault();
-          inputRef.current?.click();
-        }
-      },
-      [inputRef]
-    );
-
-    const wrapperTabIndex = disabled ? undefined : tabIndex ?? 0;
+    const inputTabIndex = disabled ? undefined : tabIndex ?? 0;
 
     if (separateLabel) {
       return (
@@ -163,16 +153,14 @@ const Checkbox = forwardRef(
             aria-label={finalAriaLabel}
             aria-labelledby={ariaLabelledBy}
             checked={checked}
-            tabIndex={-1}
+            tabIndex={inputTabIndex}
           />
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
           <label
             htmlFor={id}
             className={cx(styles.checkbox, checkboxClassName)}
             data-testid={getTestId(ComponentDefaultTestId.CHECKBOX_CHECKBOX, id)}
-            tabIndex={wrapperTabIndex}
             onMouseUp={onMouseUpCallback}
-            onKeyDown={onKeyDownCallback}
             onClickCapture={onClickCaptureLabel}
           >
             <Icon
@@ -206,9 +194,7 @@ const Checkbox = forwardRef(
       // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
       <label
         className={cx(styles.wrapper, className)}
-        tabIndex={wrapperTabIndex}
         onMouseUp={onMouseUpCallback}
-        onKeyDown={onKeyDownCallback}
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.CHECKBOX, id)}
         htmlFor={id}
         onClickCapture={onClickCaptureLabel}
@@ -228,7 +214,7 @@ const Checkbox = forwardRef(
           aria-label={finalAriaLabel}
           aria-labelledby={ariaLabelledBy}
           checked={checked}
-          tabIndex={-1}
+          tabIndex={inputTabIndex}
         />
         <div
           className={cx(styles.checkbox, checkboxClassName)}
