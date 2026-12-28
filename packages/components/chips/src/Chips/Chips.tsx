@@ -175,12 +175,11 @@ const Chips = forwardRef(
 
     const iconButtonRef = useRef(null);
     const componentRef = useRef(null);
-    const clickableContentRef = useRef<HTMLButtonElement>(null);
 
     const [isHovered, setIsHovered] = useState(false);
     const handleMouseEnter = useCallback(() => setIsHovered(true), []);
     const handleMouseLeave = useCallback(() => setIsHovered(false), []);
-    const { isFocused } = useSetFocus({ ref: hasClickableContent ? clickableContentRef : componentRef });
+    const { isFocused } = useSetFocus({ ref: componentRef });
 
     const mergedRef = useMergeRef<HTMLDivElement>(ref, componentRef);
 
@@ -321,7 +320,6 @@ const Chips = forwardRef(
         {hasClickableContent ? (
           <button
             type="button"
-            ref={clickableContentRef}
             className={styles.clickableContent}
             aria-label={overrideAriaLabel || undefined}
             aria-haspopup={ariaHasPopup}
