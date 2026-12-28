@@ -30,8 +30,8 @@ export function renderSideElement(
           className={styles.icon}
           icon={element.value}
           size={20}
-          label={element.label}
-          tabindex={element.label ? -1 : undefined}
+          label={element["aria-label"]}
+          tabindex={element["aria-label"] ? -1 : undefined}
         />
       );
 

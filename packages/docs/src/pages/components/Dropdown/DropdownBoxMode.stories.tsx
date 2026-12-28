@@ -309,7 +309,7 @@ export const PeoplePicker: Story = {
               startElement: {
                 type: "icon",
                 value: Team,
-                label: "Team"
+                "aria-label": "Team"
               }
             },
             {
@@ -318,7 +318,7 @@ export const PeoplePicker: Story = {
               startElement: {
                 type: "icon",
                 value: Team,
-                label: "Team"
+                "aria-label": "Team"
               }
             }
           ]

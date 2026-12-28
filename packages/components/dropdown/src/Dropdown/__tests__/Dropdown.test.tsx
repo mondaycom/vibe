@@ -1441,7 +1441,7 @@ describe("option icon label", () => {
     const { getByPlaceholderText, getByRole } = renderDropdown({
       options: [
         { label: "Alice", value: "alice" },
-        { label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }
+        { label: "Design", value: "design", startElement: { type: "icon", value: Team, "aria-label": "Team" } }
       ]
     });
     fireEvent.click(getByPlaceholderText("Select an option"));

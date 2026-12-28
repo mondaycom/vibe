@@ -99,15 +99,7 @@ export type BaseItemData<Item = Record<string, unknown>> = Item & {
 
 export type SideElement =
   | { type: "avatar"; value: string; square?: boolean }
-  | {
-      type: "icon";
-      value: SubIcon;
-      /**
-       * Accessible name for an icon that carries meaning (e.g. "Team" for a team option).
-       * Screen readers read it as part of the item's name. Without it the icon is decorative.
-       */
-      label?: string;
-    }
+  | { type: "icon"; value: SubIcon; "aria-label"?: string }
   | { type: "indent" }
   | { type: "suffix"; value: string }
   | { type: "custom"; render: () => ReactNode };

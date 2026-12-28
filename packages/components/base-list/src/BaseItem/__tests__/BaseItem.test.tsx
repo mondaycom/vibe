@@ -210,7 +210,7 @@ describe("icon label", () => {
     const { getByRole } = render(
       <BaseItem
         role="option"
-        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, "aria-label": "Team" } }}
       />
     );
     expect(getByRole("option")).toHaveAccessibleName("Team Design");
@@ -220,7 +220,7 @@ describe("icon label", () => {
     const { getByRole } = render(
       <BaseItem
         role="option"
-        item={{ label: "Design", value: "design", endElement: { type: "icon", value: Team, label: "Team" } }}
+        item={{ label: "Design", value: "design", endElement: { type: "icon", value: Team, "aria-label": "Team" } }}
       />
     );
     expect(getByRole("option")).toHaveAccessibleName("Design Team");
@@ -242,7 +242,7 @@ describe("icon label", () => {
     const { getByRole } = render(
       <BaseItem
         role="option"
-        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, "aria-label": "Team" } }}
       />
     );
     const option = getByRole("option");
@@ -254,7 +254,7 @@ describe("icon label", () => {
     const { getByRole } = render(
       <BaseItem
         role="option"
-        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, label: "Team" } }}
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, "aria-label": "Team" } }}
         itemRenderer={item => <span>{item.label}</span>}
       />
     );
