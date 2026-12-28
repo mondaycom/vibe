@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.7.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.5...@vibe/docs@4.7.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* **ColorPicker:** name the colors listbox and expose multi-select ([#3583](https://github.com/mondaycom/vibe/issues/3583)) ([95c02c6](https://github.com/mondaycom/vibe/commit/95c02c6d86489be5e81e38d0066d4d8818de5398))
+
+
+### Features
+
+* **BaseItem:** add an aria-label to icon side elements so a meaningful icon (e.g. "Team") reaches screen readers ([#3664](https://github.com/mondaycom/vibe/issues/3664)) ([b8cefc8](https://github.com/mondaycom/vibe/commit/b8cefc80ae878fe65db3b34f4f5953049c8b2c53))
+
+
+
+
+
 ## [4.6.5](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.4...@vibe/docs@4.6.5) (2026-12-28)
 
 **Note:** Version bump only for package @vibe/docs
