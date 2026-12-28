@@ -1,11 +1,12 @@
 import { describe, it, expect } from "vitest";
 import React from "react";
 import renderer from "react-test-renderer";
-import { fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "@testing-library/react";
 import MenuButton from "../MenuButton";
 import { Bolt } from "@vibe/icons";
 import { Button } from "@vibe/button";
 import { Menu, MenuItem } from "@vibe/menu";
+import { Dialog } from "@vibe/dialog";
 import userEvent from "@testing-library/user-event";
 
 describe("MenuButton", () => {
@@ -169,5 +170,70 @@ describe("MenuButton", () => {
         }
       }
     );
+  });
+  describe("Escape", () => {
+    it("should close the menu", async () => {
+      render(
+        <MenuButton aria-label="Menu Button">
+          <Menu>
+            <MenuItem title="Menu Item" />
+          </Menu>
+        </MenuButton>
+      );
+      fireEvent.click(screen.getByLabelText("Menu Button"));
+      const menu = await screen.findByRole("menu");
+
+      act(() => {
+        fireEvent.keyDown(menu, { key: "Escape" });
+      });
+      act(() => {
+        fireEvent.keyUp(menu, { key: "Escape" });
+      });
+
+      await waitFor(() => expect(screen.queryByText("Menu Item")).not.toBeInTheDocument());
+    });
+  });
+
+  describe("Inside a Dialog", () => {
+    it("should close only the menu on the first Escape and the Dialog on the second", async () => {
+      render(
+        <Dialog
+          shouldShowOnMount
+          hideTrigger={["esckey"]}
+          content={
+            <div>
+              <span>Dialog body</span>
+              <MenuButton aria-label="Menu Button">
+                <Menu>
+                  <MenuItem title="Menu Item" />
+                </Menu>
+              </MenuButton>
+            </div>
+          }
+        >
+          <button type="button">Toggle</button>
+        </Dialog>
+      );
+      fireEvent.click(await screen.findByLabelText("Menu Button"));
+      const menu = await screen.findByRole("menu");
+
+      act(() => {
+        fireEvent.keyDown(menu, { key: "Escape" });
+      });
+      act(() => {
+        fireEvent.keyUp(menu, { key: "Escape" });
+      });
+      await waitFor(() => expect(screen.queryByText("Menu Item")).not.toBeInTheDocument());
+      expect(screen.getByText("Dialog body")).toBeInTheDocument();
+
+      const button = screen.getByLabelText("Menu Button");
+      act(() => {
+        fireEvent.keyDown(button, { key: "Escape" });
+      });
+      act(() => {
+        fireEvent.keyUp(button, { key: "Escape" });
+      });
+      await waitFor(() => expect(screen.queryByText("Dialog body")).not.toBeInTheDocument());
+    });
   });
 });
