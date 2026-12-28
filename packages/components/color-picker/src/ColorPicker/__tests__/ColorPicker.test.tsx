@@ -210,10 +210,10 @@ describe("ColorPicker accessibility", () => {
     );
   });
 
-  it("should not pass literal strings as IDREFs to the dialog container", () => {
+  it("should not set aria-labelledby or aria-describedby on the dialog container", () => {
     render(<ColorPicker />);
     const dialog = screen.getByRole("dialog");
-    expect(dialog.getAttribute("aria-labelledby") || null).toBeNull();
-    expect(dialog.getAttribute("aria-describedby") || null).toBeNull();
+    expect(dialog).not.toHaveAttribute("aria-labelledby");
+    expect(dialog).not.toHaveAttribute("aria-describedby");
   });
 });
