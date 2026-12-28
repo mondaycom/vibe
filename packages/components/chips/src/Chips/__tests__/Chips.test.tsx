@@ -41,57 +41,57 @@ describe("Chips tests", () => {
     expect(onMouseDown.mock.calls.length).toBe(0);
   });
 
-  describe("clickableTarget", () => {
+  describe("clickable and removable", () => {
     const contentTestId = `${defaultTestId}-clickable-content`;
     const closeTestId = `${defaultTestId}-close`;
 
-    it("Should nest the close button inside the clickable wrapper by default", () => {
+    it("Should render the content in a sibling button of the close button", () => {
       render(<Chips onClick={vi.fn()} label={label} />);
-      const chip = screen.getByTestId(defaultTestId);
-
-      expect(chip).toHaveAttribute("role", "button");
-      expect(chip).toContainElement(screen.getByTestId(closeTestId));
-      expect(screen.queryByTestId(contentTestId)).not.toBeInTheDocument();
-    });
-
-    it('Should render the content in a sibling button of the close button when set to "content"', () => {
-      render(<Chips onClick={vi.fn()} label={label} clickableTarget="content" />);
       const chip = screen.getByTestId(defaultTestId);
       const contentButton = screen.getByTestId(contentTestId);
 
       expect(chip).not.toHaveAttribute("role");
       expect(chip).not.toHaveAttribute("tabindex");
+      expect(chip).not.toHaveAttribute("aria-label");
       expect(contentButton.tagName).toBe("BUTTON");
       expect(contentButton).not.toContainElement(screen.getByTestId(closeTestId));
     });
 
-    it('Should name the content button and the close button separately when set to "content"', () => {
-      render(<Chips onClick={vi.fn()} label={label} clickableTarget="content" closeButtonAriaLabel="Remove Chip" />);
+    it("Should name the content button and the close button separately", () => {
+      render(<Chips onClick={vi.fn()} label={label} closeButtonAriaLabel="Remove Chip" />);
 
-      expect(screen.getByTestId(contentTestId)).toHaveAttribute("aria-label", label);
+      expect(screen.getByRole("button", { name: label })).toBe(screen.getByTestId(contentTestId));
       expect(screen.getByRole("button", { name: "Remove Chip" })).toBe(screen.getByTestId(closeTestId));
     });
 
-    it('Should call onClick when the content button is clicked when set to "content"', () => {
+    it("Should call onClick once when the content button is clicked", () => {
       const onClick = vi.fn();
-      render(<Chips onClick={onClick} label={label} clickableTarget="content" />);
+      render(<Chips onClick={onClick} label={label} />);
       fireEvent.click(screen.getByTestId(contentTestId));
 
       expect(onClick.mock.calls.length).toBe(1);
     });
 
-    it('Should not call onClick when the chip is disabled when set to "content"', () => {
+    it("Should not call onClick when the close button is clicked", () => {
       const onClick = vi.fn();
-      render(<Chips onClick={onClick} label={label} clickableTarget="content" disabled />);
-      const contentButton = screen.getByTestId(contentTestId);
-      fireEvent.click(contentButton);
+      render(<Chips onClick={onClick} label={label} />);
+      fireEvent.click(screen.getByTestId(closeTestId));
 
-      expect(contentButton).toBeDisabled();
       expect(onClick.mock.calls.length).toBe(0);
     });
 
-    it('Should keep the chip non-interactive when there is no click handler and it is set to "content"', () => {
-      render(<Chips label={label} clickableTarget="content" />);
+    it("Should keep the button semantics on the chip when it is read only", () => {
+      render(<Chips onClick={vi.fn()} label={label} readOnly />);
+      const chip = screen.getByTestId(defaultTestId);
+
+      expect(chip).toHaveAttribute("role", "button");
+      expect(chip).toHaveAttribute("tabindex", "0");
+      expect(screen.queryByTestId(contentTestId)).not.toBeInTheDocument();
+      expect(screen.queryByTestId(closeTestId)).not.toBeInTheDocument();
+    });
+
+    it("Should not render a content button when there is no click handler", () => {
+      render(<Chips label={label} />);
 
       expect(screen.queryByTestId(contentTestId)).not.toBeInTheDocument();
       expect(screen.getByTestId(defaultTestId)).not.toHaveAttribute("role");

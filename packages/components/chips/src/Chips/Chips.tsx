@@ -20,7 +20,7 @@ import { Text } from "@vibe/typography";
 import { type SubIcon } from "@vibe/icon";
 import { useClickableProps } from "@vibe/clickable";
 import styles from "./Chips.module.scss";
-import { type ChipsClickableTarget, type ChipsSize } from "./Chips.types";
+import { type ChipsSize } from "./Chips.types";
 
 const CHIPS_AVATAR_SIZE = 18;
 
@@ -129,15 +129,6 @@ export interface ChipsProps extends VibeComponentProps {
    * The size of the chip.
    */
   size?: ChipsSize;
-  /**
-   * Which element carries the button semantics when `onClick` or `onMouseDown` is provided.
-   * `"wrapper"` (default) puts them on the chip's root element, so a chip that is both clickable and removable
-   * renders the remove button nested inside another control, and the chip's accessible name absorbs the remove
-   * button's label.
-   * `"content"` renders the chip's content inside a real `<button>` that is a sibling of the remove button, so each
-   * control is announced and operated separately (WCAG 4.1.2 Name, Role, Value).
-   */
-  clickableTarget?: ChipsClickableTarget;
 }
 
 const Chips = forwardRef(
@@ -171,16 +162,15 @@ const Chips = forwardRef(
       rightRenderer,
       closeButtonAriaLabel = "Remove",
       noMargin = false,
-      size = "medium",
-      clickableTarget = "wrapper"
+      size = "medium"
     }: ChipsProps,
     ref: React.ForwardedRef<HTMLDivElement>
   ) => {
     const componentDataTestId = dataTestId || getTestId(ComponentDefaultTestId.CHIP, id);
     const isClickable = !!onClick || !!onMouseDown;
-    const hasClickableWrapper = isClickable && clickableTarget === "wrapper";
-    const hasClickableContent = isClickable && clickableTarget === "content";
     const hasCloseButton = !readOnly && !disabled;
+    const hasClickableWrapper = isClickable && !hasCloseButton;
+    const hasClickableContent = isClickable && hasCloseButton;
     const overrideAriaLabel = ariaLabel || (typeof label === "string" && label) || "";
 
     const iconButtonRef = useRef(null);
@@ -206,9 +196,6 @@ const Chips = forwardRef(
       [styles.disabled]: disabled,
       [styles.disableTextSelection]: !allowTextSelection
     });
-    const clickableContentClassName = cx(styles.clickableContent, {
-      [styles.disabled]: disabled
-    });
 
     const backgroundColorStyle = useMemo(() => {
       let cssVar;
@@ -233,10 +220,10 @@ const Chips = forwardRef(
     );
 
     const onClickCallback = useCallback(
-      (e: React.MouseEvent<HTMLElement, MouseEvent>) => {
+      (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
         if (onClick !== undefined && (e.target as HTMLElement) !== iconButtonRef.current) {
           e.preventDefault();
-          onClick(e as React.MouseEvent<HTMLDivElement, MouseEvent>);
+          onClick(e);
         }
       },
       [onClick]
@@ -266,14 +253,16 @@ const Chips = forwardRef(
           onMouseLeave: handleMouseLeave
         }
       : {
-          className: overrideClassName,
+          className: hasClickableContent ? clickableClassName : overrideClassName,
+          "aria-label": hasClickableContent ? undefined : overrideAriaLabel,
           style: backgroundColorStyle,
           ref: mergedRef,
+          onClick: onClickCallback,
+          onMouseDown,
           id: id,
           "data-testid": componentDataTestId,
           onMouseEnter: handleMouseEnter,
-          onMouseLeave: handleMouseLeave,
-          ...(hasClickableContent ? {} : { "aria-label": overrideAriaLabel, onClick: onClickCallback, onMouseDown })
+          onMouseLeave: handleMouseLeave
         };
 
     const leftAvatarProps = leftAvatarType === "text" ? { text: leftAvatar } : { src: leftAvatar };
@@ -333,10 +322,7 @@ const Chips = forwardRef(
           <button
             type="button"
             ref={clickableContentRef}
-            className={clickableContentClassName}
-            disabled={disabled}
-            onClick={onClickCallback}
-            onMouseDown={onMouseDown as React.MouseEventHandler<HTMLElement>}
+            className={styles.clickableContent}
             aria-label={overrideAriaLabel || undefined}
             aria-haspopup={ariaHasPopup}
             data-testid={`${componentDataTestId}-clickable-content`}
