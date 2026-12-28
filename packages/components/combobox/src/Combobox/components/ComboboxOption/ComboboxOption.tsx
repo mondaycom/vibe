@@ -1,5 +1,5 @@
 import cx from "classnames";
-import React, { type RefObject, useCallback, useEffect, useMemo, useRef } from "react";
+import React, { type RefObject, useCallback, useEffect, useRef } from "react";
 import { Icon, type SubIcon } from "@vibe/icon";
 import { Tooltip } from "@vibe/tooltip";
 import { useIsOverflowing } from "@vibe/hooks";
@@ -155,7 +155,8 @@ const ComboboxOption = ({
     tooltipContent = isOptionOverflowing ? label : null;
   }
 
-  const optionRendererValue = useMemo(() => optionRenderer && optionRenderer(option), [optionRenderer, option]);
+  // Not memoized: a renderer may call hooks, and skipping it on a cache hit breaks hook order.
+  const optionRendererValue = optionRenderer && optionRenderer(option);
 
   const optionValue = (
     <>

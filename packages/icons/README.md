@@ -62,3 +62,5 @@ interface IconButtonProps {
 ## Peer dependencies
 
 We are reliant on React and React DOM, we are using them as externals, and we don't package them to the package, so you must have them in your project
+
+<!-- release-pipeline check: trivial change to trigger a release of this package -->

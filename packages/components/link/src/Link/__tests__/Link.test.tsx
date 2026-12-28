@@ -48,4 +48,25 @@ describe("Link", () => {
     const element = screen.getByLabelText(ariaLabel);
     expect(element).toBeTruthy();
   });
+
+  it("should not render empty id or ARIA attributes when they are not provided", () => {
+    const { getByText } = render(<Link href="#" text="no aria" />);
+    const element = getByText("no aria").closest("a");
+    expect(element).not.toHaveAttribute("id");
+    expect(element).not.toHaveAttribute("aria-label");
+    expect(element).not.toHaveAttribute("aria-labelledby");
+    expect(element).not.toHaveAttribute("aria-describedby");
+    expect(element).toHaveAttribute("data-testid", "link");
+  });
+
+  it("should forward id and ARIA attributes when provided", () => {
+    const { getByText } = render(
+      <Link href="#" text="with aria" id="my-link" aria-labelledby="label-id" aria-describedby="desc-id" />
+    );
+    const element = getByText("with aria").closest("a");
+    expect(element).toHaveAttribute("id", "my-link");
+    expect(element).toHaveAttribute("aria-labelledby", "label-id");
+    expect(element).toHaveAttribute("aria-describedby", "desc-id");
+    expect(element).toHaveAttribute("data-testid", "link_my-link");
+  });
 });

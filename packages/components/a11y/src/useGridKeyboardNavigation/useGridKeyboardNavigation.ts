@@ -28,6 +28,7 @@ const NO_ACTIVE_INDEX = -1;
  * @param {number=} options.focusItemIndexOnMount - optional item index to focus when mounted. Only works with "options.focusOnMount".
  * @param {number[]=} options.disabledIndexes - optional array of disabled indices, which will be skipped while navigating.
  * @param {boolean=} options.circularNavigation - if true, the navigation will wrap around the grid
+ * @param {number=} options.navigationStartIndex - optional index the first arrow key press moves from while no item is active (e.g. the currently selected item). When omitted, the first arrow press activates index 0.
  * @returns {useGridKeyboardNavigationResult}
  *
  * @typedef useGridKeyboardNavigationResult
@@ -47,7 +48,8 @@ export default function useGridKeyboardNavigation({
   focusOnMount = false,
   focusItemIndexOnMount = NO_ACTIVE_INDEX,
   disabledIndexes = [],
-  circularNavigation = false
+  circularNavigation = false,
+  navigationStartIndex = NO_ACTIVE_INDEX
 }: {
   ref: MutableRefObject<HTMLElement>;
   itemsCount: number;
@@ -59,6 +61,7 @@ export default function useGridKeyboardNavigation({
   focusItemIndexOnMount?: number;
   disabledIndexes?: number[];
   circularNavigation?: boolean;
+  navigationStartIndex?: number;
 }) {
   const [isInitialActiveState, setIsInitialActiveState] = useState(
     focusOnMount && focusItemIndexOnMount !== NO_ACTIVE_INDEX
@@ -71,13 +74,14 @@ export default function useGridKeyboardNavigation({
 
   const onArrowNavigation = (direction: NavDirections) => {
     setIsUsingKeyboardNav(true);
-    if (activeIndex === NO_ACTIVE_INDEX) {
+    const hasNavigationStartIndex = navigationStartIndex >= 0 && navigationStartIndex < itemsCount;
+    if (activeIndex === NO_ACTIVE_INDEX && !hasNavigationStartIndex) {
       setActiveIndex(0);
       return;
     }
 
     const { isOutbound, nextIndex } = calcActiveIndexAfterArrowNavigation({
-      activeIndex,
+      activeIndex: activeIndex === NO_ACTIVE_INDEX ? navigationStartIndex : activeIndex,
       itemsCount,
       numberOfItemsInLine,
       direction,
