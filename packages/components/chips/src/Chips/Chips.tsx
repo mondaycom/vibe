@@ -277,6 +277,7 @@ const Chips = forwardRef(
             type={leftAvatarType}
             key={id}
             {...leftAvatarProps}
+            aria-hidden
           />
         ) : null}
         {leftIcon ? (
@@ -309,6 +310,7 @@ const Chips = forwardRef(
             type={rightAvatarType}
             key={id}
             {...rightAvatarProps}
+            aria-hidden
           />
         ) : null}
         {rightRenderer && <div className={cx(styles.customRenderer, styles.right)}>{rightRenderer}</div>}

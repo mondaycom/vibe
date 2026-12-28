@@ -98,4 +98,21 @@ describe("Chips tests", () => {
       expect(screen.getByTestId(defaultTestId)).not.toHaveAttribute("role");
     });
   });
+  describe("avatars", () => {
+    it("Should hide image avatars from assistive technology, since the label names the chip", () => {
+      const { container } = render(<Chips label="Julia Martinez" leftAvatar="person.png" rightAvatar="person.png" />);
+
+      const images = container.querySelectorAll("img");
+      expect(images).toHaveLength(2);
+      images.forEach(image => expect(image.closest('[aria-hidden="true"]')).not.toBeNull());
+      expect(screen.queryByRole("img")).not.toBeInTheDocument();
+      expect(screen.getByText("Julia Martinez")).toBeInTheDocument();
+    });
+
+    it("Should hide text avatars from assistive technology", () => {
+      render(<Chips label="Julia Martinez" leftAvatar="JM" leftAvatarType="text" />);
+
+      expect(screen.getByText("JM").closest('[aria-hidden="true"]')).not.toBeNull();
+    });
+  });
 });
