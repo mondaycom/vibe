@@ -481,4 +481,89 @@ describe("Dialog tests", () => {
       expect(onDialogDidHideMock).toBeCalled();
     });
   });
+
+  describe("Focus restoration", () => {
+    function renderFocusScenario(dialogProps: Partial<DialogProps> = {}) {
+      const scenario = (open: boolean) => (
+        <>
+          <button type="button">Trigger</button>
+          <button type="button">Elsewhere</button>
+          <Dialog {...dialogProps} open={open} content={<button type="button">Inside</button>}>
+            <span>Reference</span>
+          </Dialog>
+        </>
+      );
+
+      const { rerender } = render(scenario(false));
+      const trigger = screen.getByText("Trigger");
+      trigger.focus();
+
+      return {
+        trigger,
+        open: () => rerender(scenario(true)),
+        close: () => rerender(scenario(false))
+      };
+    }
+
+    it("should not return focus to the trigger on close by default", () => {
+      const { trigger, open, close } = renderFocusScenario();
+
+      open();
+      screen.getByText("Inside").focus();
+      close();
+
+      expect(trigger).not.toHaveFocus();
+      expect(document.body).toHaveFocus();
+    });
+
+    it("should return focus to the previously focused element on close when shouldReturnFocusOnClose is set", () => {
+      const { trigger, open, close } = renderFocusScenario({ shouldReturnFocusOnClose: true });
+
+      open();
+      screen.getByText("Inside").focus();
+      expect(trigger).not.toHaveFocus();
+      close();
+
+      expect(trigger).toHaveFocus();
+    });
+
+    it("should return focus to the trigger when the dialog content takes focus as it opens", () => {
+      const scenario = (open: boolean) => (
+        <>
+          <button type="button">Trigger</button>
+          <Dialog
+            open={open}
+            shouldReturnFocusOnClose
+            content={
+              // eslint-disable-next-line jsx-a11y/no-autofocus
+              <input aria-label="Search" autoFocus />
+            }
+          >
+            <span>Reference</span>
+          </Dialog>
+        </>
+      );
+      const { rerender } = render(scenario(false));
+      const trigger = screen.getByText("Trigger");
+      trigger.focus();
+
+      rerender(scenario(true));
+      expect(screen.getByLabelText("Search")).toHaveFocus();
+      rerender(scenario(false));
+
+      expect(trigger).toHaveFocus();
+    });
+
+    it("should not steal focus on close from an element focused while the dialog was open", () => {
+      const { trigger, open, close } = renderFocusScenario({ shouldReturnFocusOnClose: true });
+
+      open();
+      const elsewhere = screen.getByText("Elsewhere");
+      elsewhere.focus();
+      close();
+
+      expect(elsewhere).toHaveFocus();
+      expect(trigger).not.toHaveFocus();
+    });
+  });
 });

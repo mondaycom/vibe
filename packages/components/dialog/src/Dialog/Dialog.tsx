@@ -80,6 +80,7 @@ function Dialog({
   hideWhenReferenceHidden = false,
   shouldCallbackOnMount = false,
   observeContentResize = false,
+  shouldReturnFocusOnClose = false,
   enableNestedDialogLayer = true
 }: DialogProps) {
   const [isOpenState, setIsOpenState] = useState(shouldShowOnMount);
@@ -90,6 +91,7 @@ function Dialog({
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
+  const returnFocusElementRef = useRef<HTMLElement | null>(null);
 
   // Check if children are valid React elements (Refable returns null for non-elements)
   const hasValidChildren = React.Children.toArray(children).some(child => React.isValidElement(child));
@@ -99,6 +101,16 @@ function Dialog({
   // Derived state
   const isOpenInternal = useDerivedStateFromProps ? isOpenProp : isOpenState;
   const isShown = isOpenInternal || open;
+
+  // Record what had focus as the dialog opens. This runs during render, before the content mounts,
+  // so content that focuses itself on open (e.g. an autoFocus search field) is not recorded instead.
+  const wasShownRef = useRef(isShown);
+  if (isShown !== wasShownRef.current) {
+    wasShownRef.current = isShown;
+    if (isShown && shouldReturnFocusOnClose && isClient()) {
+      returnFocusElementRef.current = document.activeElement as HTMLElement | null;
+    }
+  }
 
   // Floating UI tracking, gated by `isShown` so the default (`positioningActive: true`) is unchanged.
   const isPositioningActive = isShown && positioningActive;
@@ -445,6 +457,24 @@ function Dialog({
     document.addEventListener("keyup", handler);
     return () => document.removeEventListener("keyup", handler);
   }, []);
+
+  // Opt-in focus restoration: put focus back on close where it was before the dialog opened
+  useEffect(() => {
+    if (!shouldReturnFocusOnClose || isShown || !isClient()) return;
+
+    const returnFocusElement = returnFocusElementRef.current;
+    returnFocusElementRef.current = null;
+    if (!returnFocusElement?.isConnected) return;
+
+    // Only reclaim focus the closing dialog dropped, so focus is never pulled away from an element
+    // the user deliberately moved to while the dialog was open. A detached active element counts as
+    // dropped: that is the unmounted dialog content itself.
+    const activeElement = document.activeElement;
+    const wasFocusDropped = !activeElement || activeElement === document.body || !activeElement.isConnected;
+    if (!wasFocusDropped) return;
+
+    returnFocusElement.focus();
+  }, [isShown, shouldReturnFocusOnClose]);
 
   // Handle reference hidden state
   useEffect(() => {

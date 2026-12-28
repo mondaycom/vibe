@@ -852,3 +852,45 @@ export const DisableScrollWhenDialogOpen = {
 
   name: "Disable scroll when dialog open"
 };
+
+export const ReturnFocusOnClose = {
+  render: () => {
+    const { isChecked, onChange } = useSwitch({ defaultChecked: false });
+
+    return (
+      <Flex style={{ padding: "80px var(--sb-spacing-small)" }} gap="medium">
+        <Dialog
+          open={isChecked}
+          shouldReturnFocusOnClose
+          position="bottom"
+          showTrigger={[]}
+          hideTrigger={["clickoutside", "esckey"]}
+          onDialogDidHide={onChange}
+          content={
+            <DialogContentContainer>
+              <Flex direction="column" align="start" gap="small" style={{ padding: "var(--sb-spacing-small)" }}>
+                <Button kind="tertiary" onClick={onChange}>
+                  Close without choosing
+                </Button>
+              </Flex>
+            </DialogContentContainer>
+          }
+        >
+          <Button kind="secondary" onClick={onChange} active={isChecked}>
+            Open picker
+          </Button>
+        </Dialog>
+      </Flex>
+    );
+  },
+
+  name: "Return focus on close",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "With `shouldReturnFocusOnClose`, focus returns to the element that was focused before the dialog opened. Open the dialog from the keyboard, close it without choosing anything, and focus lands back on the trigger instead of the document body. Opt in for dialogs that receive focus; leave it off for hover tooltips."
+      }
+    }
+  }
+};
