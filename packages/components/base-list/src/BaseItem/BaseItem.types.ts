@@ -99,7 +99,7 @@ export type BaseItemData<Item = Record<string, unknown>> = Item & {
 
 export type SideElement =
   | { type: "avatar"; value: string; square?: boolean }
-  | { type: "icon"; value: SubIcon }
+  | { type: "icon"; value: SubIcon; "aria-label"?: string }
   | { type: "indent" }
   | { type: "suffix"; value: string }
   | { type: "custom"; render: () => ReactNode };
