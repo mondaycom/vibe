@@ -1,6 +1,6 @@
 import { vi, describe, it, expect } from "vitest";
 import React from "react";
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import BaseItem from "../BaseItem";
 import { type BaseItemProps, type StartElement, type EndElement, type BaseItemData } from "../BaseItem.types";
 
@@ -204,7 +204,7 @@ describe("with type parameter scenarios", () => {
 });
 
 describe("icon label", () => {
-  const Team = (props: React.SVGProps<SVGSVGElement>) => <svg data-testid="team-icon" {...props} />;
+  const Team = (props: object) => <svg {...props} />;
 
   it("should add a start icon's label before the item label in the accessible name", () => {
     const { getByRole } = render(
@@ -226,15 +226,19 @@ describe("icon label", () => {
     expect(getByRole("option")).toHaveAccessibleName("Design Team");
   });
 
-  it("should keep the name and DOM unchanged for an icon without a label", () => {
-    const { getByRole, container } = render(
+  it("should keep an icon without a label decorative", () => {
+    const { getByRole } = render(
       <BaseItem role="option" item={{ label: "Alice", value: "alice", startElement: { type: "icon", value: Team } }} />
     );
-    expect(getByRole("option")).toHaveAccessibleName("Alice");
-    expect(container.querySelector(".iconLabel")).not.toBeInTheDocument();
+    const option = getByRole("option");
+    const icon = option.querySelector("svg");
+    expect(option).toHaveAccessibleName("Alice");
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(icon).not.toHaveAttribute("role");
+    expect(icon).not.toHaveAttribute("tabindex");
   });
 
-  it("should keep the icon hidden from assistive technology and add no focusable element", () => {
+  it("should expose a labelled icon as an image without adding a tab stop", () => {
     const { getByRole } = render(
       <BaseItem
         role="option"
@@ -242,8 +246,7 @@ describe("icon label", () => {
       />
     );
     const option = getByRole("option");
-    expect(option.querySelector("[aria-hidden='true']")).toBeInTheDocument();
-    expect(option.querySelector("[role='img']")).not.toBeInTheDocument();
+    expect(within(option).getByRole("img", { name: "Team" })).toHaveAttribute("tabindex", "-1");
     expect(option.querySelectorAll("[tabindex]:not([tabindex='-1']), button, a[href], input")).toHaveLength(0);
   });
 

@@ -1437,7 +1437,7 @@ describe("DropdownNew", () => {
 
 describe("option icon label", () => {
   it("should add the icon's label to the option's accessible name only for options that set it", () => {
-    const Team = () => <svg />;
+    const Team = (props: object) => <svg {...props} />;
     const { getByPlaceholderText, getByRole } = renderDropdown({
       options: [
         { label: "Alice", value: "alice" },

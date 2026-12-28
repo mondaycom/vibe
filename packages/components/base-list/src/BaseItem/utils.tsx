@@ -26,11 +26,13 @@ export function renderSideElement(
 
     case "icon":
       return (
-        <>
-          <Icon className={styles.icon} icon={element.value} size={20} />
-          {/* Spaces keep the label a separate word in the item's accessible name */}
-          {element.label && <span className={styles.iconLabel}>{` ${element.label} `}</span>}
-        </>
+        <Icon
+          className={styles.icon}
+          icon={element.value}
+          size={20}
+          label={element.label}
+          tabindex={element.label ? -1 : undefined}
+        />
       );
 
     case "indent":

@@ -103,9 +103,8 @@ export type SideElement =
       type: "icon";
       value: SubIcon;
       /**
-       * Text alternative for an icon that carries meaning (e.g. "Team" for a team option).
-       * It is read by screen readers at the icon's position as part of the item's name, and is not shown.
-       * The icon itself stays hidden from assistive technology and out of the tab order.
+       * Accessible name for an icon that carries meaning (e.g. "Team" for a team option).
+       * Screen readers read it as part of the item's name. Without it the icon is decorative.
        */
       label?: string;
     }
