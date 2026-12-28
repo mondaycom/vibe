@@ -55,6 +55,7 @@ describe("Chips tests", () => {
       expect(chip).not.toHaveAttribute("aria-label");
       expect(contentButton.tagName).toBe("BUTTON");
       expect(contentButton).not.toContainElement(screen.getByTestId(closeTestId));
+      expect(contentButton.querySelector("div")).not.toBeInTheDocument();
     });
 
     it("Should name the content button and the close button separately", () => {

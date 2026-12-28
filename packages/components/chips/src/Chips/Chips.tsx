@@ -289,7 +289,7 @@ const Chips = forwardRef(
           />
         ) : null}
         {leftRenderer && <div className={cx(styles.customRenderer, styles.left)}>{leftRenderer}</div>}
-        <Text type="text2" className={styles.label}>
+        <Text type="text2" className={styles.label} element={hasClickableContent ? "span" : "div"}>
           {label}
         </Text>
         {rightIcon ? (
