@@ -8,13 +8,13 @@ exports[`ButtonGroup renders correctly > when disabled 1`] = `
 >
   <div
     aria-disabled={true}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText disabled startBorder endBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -30,6 +30,7 @@ exports[`ButtonGroup renders correctly > when disabled 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText disabled endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -45,6 +46,7 @@ exports[`ButtonGroup renders correctly > when disabled 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText disabled endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -60,6 +62,7 @@ exports[`ButtonGroup renders correctly > when disabled 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText disabled endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -84,13 +87,13 @@ exports[`ButtonGroup renders correctly > with TERTIARY kind 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText startBorder endBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -106,6 +109,7 @@ exports[`ButtonGroup renders correctly > with TERTIARY kind 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -121,6 +125,7 @@ exports[`ButtonGroup renders correctly > with TERTIARY kind 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -136,6 +141,7 @@ exports[`ButtonGroup renders correctly > with TERTIARY kind 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -160,13 +166,13 @@ exports[`ButtonGroup renders correctly > with className 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText startBorder endBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -182,6 +188,7 @@ exports[`ButtonGroup renders correctly > with className 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -197,6 +204,7 @@ exports[`ButtonGroup renders correctly > with className 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -212,6 +220,7 @@ exports[`ButtonGroup renders correctly > with className 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -243,6 +252,7 @@ exports[`ButtonGroup renders correctly > with groupAriaLabel 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText startBorder endBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -258,6 +268,7 @@ exports[`ButtonGroup renders correctly > with groupAriaLabel 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -273,6 +284,7 @@ exports[`ButtonGroup renders correctly > with groupAriaLabel 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -288,6 +300,7 @@ exports[`ButtonGroup renders correctly > with groupAriaLabel 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -312,13 +325,13 @@ exports[`ButtonGroup renders correctly > with large size 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText startBorder endBorder button sizeLarge kindTertiary colorPrimary rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -334,6 +347,7 @@ exports[`ButtonGroup renders correctly > with large size 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeLarge kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -349,6 +363,7 @@ exports[`ButtonGroup renders correctly > with large size 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeLarge kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -364,6 +379,7 @@ exports[`ButtonGroup renders correctly > with large size 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeLarge kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -388,13 +404,13 @@ exports[`ButtonGroup renders correctly > with name 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText startBorder endBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -410,6 +426,7 @@ exports[`ButtonGroup renders correctly > with name 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -425,6 +442,7 @@ exports[`ButtonGroup renders correctly > with name 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -440,6 +458,7 @@ exports[`ButtonGroup renders correctly > with name 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -464,13 +483,13 @@ exports[`ButtonGroup renders correctly > with value 1`] = `
 >
   <div
     aria-disabled={false}
-    aria-label=""
     className="buttonsContainer"
     role="group"
   >
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={true}
       className="button optionText selected startBorder endBorder button sizeSmall kindTertiary colorPrimary colorPrimaryActive activeButton rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -486,6 +505,7 @@ exports[`ButtonGroup renders correctly > with value 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -501,6 +521,7 @@ exports[`ButtonGroup renders correctly > with value 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -516,6 +537,7 @@ exports[`ButtonGroup renders correctly > with value 1`] = `
     <button
       aria-busy={false}
       aria-disabled={false}
+      aria-pressed={false}
       className="button optionText endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"

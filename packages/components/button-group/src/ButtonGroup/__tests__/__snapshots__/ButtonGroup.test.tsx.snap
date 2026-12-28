@@ -18,6 +18,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with full wid
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="false"
         class="button optionText fullWidth startBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -32,6 +33,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with full wid
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="true"
         class="button optionText selected fullWidth endBorder button sizeSmall kindTertiary colorPrimary colorPrimaryActive activeButton rightFlat leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -46,6 +48,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with full wid
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="false"
         class="button optionText fullWidth endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -60,6 +63,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with full wid
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="false"
         class="button optionText fullWidth endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -90,6 +94,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="false"
         class="button optionText startBorder endBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -104,6 +109,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="false"
         class="button optionText button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -118,6 +124,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="true"
         class="button optionText selected endBorder button sizeSmall kindTertiary colorPrimary colorPrimaryActive activeButton rightFlat leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -132,6 +139,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="false"
         class="button optionText endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -159,6 +167,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
     <button
       aria-busy="false"
       aria-disabled="false"
+      aria-pressed="false"
       class="button optionText startBorder endBorder button sizeSmall kindTertiary colorPrimary rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -172,6 +181,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="false"
         class="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -183,6 +193,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
     <button
       aria-busy="false"
       aria-disabled="false"
+      aria-pressed="false"
       class="button optionText button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -196,6 +207,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup with tooltips
       <button
         aria-busy="false"
         aria-disabled="false"
+        aria-pressed="true"
         class="button optionText selected endBorder button sizeSmall kindTertiary colorPrimary colorPrimaryActive activeButton leftFlat preventClickAnimation"
         data-testid="button"
         data-vibe="Button"
@@ -223,6 +235,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup without toolt
     <button
       aria-busy="false"
       aria-disabled="false"
+      aria-pressed="true"
       class="button optionText selected startBorder endBorder button sizeSmall kindTertiary colorPrimary colorPrimaryActive activeButton rightFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -233,6 +246,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup without toolt
     <button
       aria-busy="false"
       aria-disabled="false"
+      aria-pressed="false"
       class="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -243,6 +257,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup without toolt
     <button
       aria-busy="false"
       aria-disabled="false"
+      aria-pressed="false"
       class="button optionText endBorder button sizeSmall kindTertiary colorPrimary rightFlat leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"
@@ -253,6 +268,7 @@ exports[`ButtonGroup tests > snapshots > should render ButtonGroup without toolt
     <button
       aria-busy="false"
       aria-disabled="false"
+      aria-pressed="false"
       class="button optionText endBorder button sizeSmall kindTertiary colorPrimary leftFlat preventClickAnimation"
       data-testid="button"
       data-vibe="Button"

@@ -37,41 +37,46 @@ export interface ButtonWrapperProps extends ButtonProps {
   fullWidth?: boolean;
 }
 
-export const ButtonWrapper = ({
-  tooltipContent,
-  tooltipPosition,
-  tooltipHideDelay,
-  tooltipShowDelay,
-  tooltipContainerSelector,
-  tooltipMoveBy,
-  fullWidth,
-  className,
-  ...otherProps
-}: ButtonWrapperProps) => {
-  const button = <Button {...otherProps} className={className} />;
+export const ButtonWrapper = React.forwardRef<HTMLButtonElement, ButtonWrapperProps>(
+  (
+    {
+      tooltipContent,
+      tooltipPosition,
+      tooltipHideDelay,
+      tooltipShowDelay,
+      tooltipContainerSelector,
+      tooltipMoveBy,
+      fullWidth,
+      className,
+      ...otherProps
+    },
+    ref
+  ) => {
+    const button = <Button {...otherProps} className={className} ref={ref} />;
 
-  if (!isNil(tooltipContent)) {
-    return (
-      <Tooltip
-        moveBy={tooltipMoveBy}
-        position={tooltipPosition}
-        hideDelay={tooltipHideDelay}
-        showDelay={tooltipShowDelay}
-        content={tooltipContent}
-        showTrigger={["mouseenter"]}
-        hideTrigger={["mouseleave"]}
-        containerSelector={tooltipContainerSelector}
-        referenceWrapperClassName={fullWidth ? styles.fullWidth : undefined}
-      >
-        {button}
-      </Tooltip>
-    );
+    if (!isNil(tooltipContent)) {
+      return (
+        <Tooltip
+          moveBy={tooltipMoveBy}
+          position={tooltipPosition}
+          hideDelay={tooltipHideDelay}
+          showDelay={tooltipShowDelay}
+          content={tooltipContent}
+          showTrigger={["mouseenter"]}
+          hideTrigger={["mouseleave"]}
+          containerSelector={tooltipContainerSelector}
+          referenceWrapperClassName={fullWidth ? styles.fullWidth : undefined}
+        >
+          {button}
+        </Tooltip>
+      );
+    }
+
+    // Always wrap in a div when fullWidth to ensure consistent structure
+    if (fullWidth) {
+      return <div className={styles.fullWidth}>{button}</div>;
+    }
+
+    return button;
   }
-
-  // Always wrap in a div when fullWidth to ensure consistent structure
-  if (fullWidth) {
-    return <div className={styles.fullWidth}>{button}</div>;
-  }
-
-  return button;
-};
+);

@@ -263,6 +263,28 @@ export const ButtonGroupAsToggle: Story = {
   name: "Button group as toggle"
 };
 
+export const AccessibleToggleGroup: Story = {
+  render: () => (
+    <ButtonGroup
+      id="accessible-toggle-button-group"
+      groupAriaLabel="File view"
+      value={1}
+      selectionPattern="toggleGroup"
+      options={[
+        {
+          value: 1,
+          text: "Grid"
+        },
+        {
+          value: 2,
+          text: "List"
+        }
+      ]}
+    />
+  ),
+  name: "Accessible toggle group"
+};
+
 export const FullWidthButtonGroup: Story = {
   render: () => (
     <div style={{ width: "100%" }}>
