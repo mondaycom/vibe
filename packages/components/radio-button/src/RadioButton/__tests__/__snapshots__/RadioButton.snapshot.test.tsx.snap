@@ -232,7 +232,7 @@ exports[`RadioButton renders correctly > with text 1`] = `
     />
   </span>
   <span
-    className="typography primary start text text2Normal label"
+    className="typography primary start singleLineEllipsis text text2Normal label"
     data-testid="radio-button-label"
   >
     test text

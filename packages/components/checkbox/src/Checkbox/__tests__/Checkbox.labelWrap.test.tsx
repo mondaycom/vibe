@@ -4,18 +4,20 @@ import { render } from "@testing-library/react";
 import Checkbox from "../Checkbox";
 
 describe("Checkbox label wrapping", () => {
-  it("should allow the label to wrap by default", () => {
+  it("should keep single-line ellipsis by default", () => {
     const { getByText } = render(<Checkbox label="A long wrapping label" />);
-    expect(getByText("A long wrapping label").className).not.toMatch(/singleLineEllipsis/);
-  });
-
-  it("should truncate the label when labelEllipsis is true", () => {
-    const { getByText } = render(<Checkbox label="A long wrapping label" labelEllipsis />);
     expect(getByText("A long wrapping label").className).toMatch(/singleLineEllipsis/);
   });
 
-  it("should allow the label to wrap by default with separateLabel", () => {
-    const { getByText } = render(<Checkbox id="cb-wrap" label="A long wrapping label" separateLabel />);
+  it("should allow the label to wrap when isLabelWrapped is true", () => {
+    const { getByText } = render(<Checkbox label="A long wrapping label" isLabelWrapped />);
+    expect(getByText("A long wrapping label").className).not.toMatch(/singleLineEllipsis/);
+  });
+
+  it("should allow the label to wrap with separateLabel when isLabelWrapped is true", () => {
+    const { getByText } = render(
+      <Checkbox id="cb-wrap" label="A long wrapping label" separateLabel isLabelWrapped />
+    );
     expect(getByText("A long wrapping label").className).not.toMatch(/singleLineEllipsis/);
   });
 });

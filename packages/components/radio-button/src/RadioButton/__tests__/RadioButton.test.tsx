@@ -76,14 +76,14 @@ describe("RadioButton tests", () => {
       expect(radioButtonComponentText).toBeTruthy();
     });
 
-    it("should allow the label to wrap by default", () => {
+    it("should keep single-line ellipsis by default", () => {
       const { getByText } = render(<RadioButton text="A long wrapping label" />);
-      expect(getByText("A long wrapping label").className).not.toMatch(/singleLineEllipsis/);
+      expect(getByText("A long wrapping label").className).toMatch(/singleLineEllipsis/);
     });
 
-    it("should truncate the label when labelEllipsis is true", () => {
-      const { getByText } = render(<RadioButton text="A long wrapping label" labelEllipsis />);
-      expect(getByText("A long wrapping label").className).toMatch(/singleLineEllipsis/);
+    it("should allow the label to wrap when isLabelWrapped is true", () => {
+      const { getByText } = render(<RadioButton text="A long wrapping label" isLabelWrapped />);
+      expect(getByText("A long wrapping label").className).not.toMatch(/singleLineEllipsis/);
     });
   });
 

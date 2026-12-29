@@ -71,10 +71,10 @@ export interface CheckBoxProps extends VibeComponentProps {
    */
   separateLabel?: boolean;
   /**
-   * If true, keeps the label on a single line with ellipsis (dense layouts).
-   * By default labels wrap so long text stays readable at narrow widths (WCAG 1.4.10).
+   * If true, allows the label to wrap onto multiple lines (WCAG 1.4.10).
+   * Defaults to false so existing layouts keep single-line ellipsis until teams opt in.
    */
-  labelEllipsis?: boolean;
+  isLabelWrapped?: boolean;
 }
 
 const Checkbox = forwardRef(
@@ -97,7 +97,7 @@ const Checkbox = forwardRef(
       name = "",
       id,
       separateLabel = false,
-      labelEllipsis = false,
+      isLabelWrapped = false,
       "data-testid": dataTestId
     }: CheckBoxProps,
     ref: React.ForwardedRef<HTMLInputElement>
@@ -187,7 +187,7 @@ const Checkbox = forwardRef(
               onMouseUp={onMouseUpCallback}
               onClickCapture={onClickCaptureLabel}
             >
-              <Text element="span" type="text2" ellipsis={labelEllipsis}>
+              <Text element="span" type="text2" ellipsis={!isLabelWrapped}>
                 {label}
               </Text>
             </label>
@@ -239,7 +239,7 @@ const Checkbox = forwardRef(
           <Text
             element="span"
             type="text2"
-            ellipsis={labelEllipsis}
+            ellipsis={!isLabelWrapped}
             className={cx(styles.label, labelClassName)}
             data-testid={getTestId(ComponentDefaultTestId.CHECKBOX_LABEL, id)}
           >
