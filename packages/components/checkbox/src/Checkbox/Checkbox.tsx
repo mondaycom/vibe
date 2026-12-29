@@ -70,6 +70,11 @@ export interface CheckBoxProps extends VibeComponentProps {
    * If using this the id prop is required for it to function correctly.
    */
   separateLabel?: boolean;
+  /**
+   * If true, allows the label to wrap onto multiple lines (WCAG 1.4.10).
+   * Defaults to false so existing layouts keep single-line ellipsis until teams opt in.
+   */
+  isLabelWrapped?: boolean;
 }
 
 const Checkbox = forwardRef(
@@ -92,6 +97,7 @@ const Checkbox = forwardRef(
       name = "",
       id,
       separateLabel = false,
+      isLabelWrapped = false,
       "data-testid": dataTestId
     }: CheckBoxProps,
     ref: React.ForwardedRef<HTMLInputElement>
@@ -181,7 +187,7 @@ const Checkbox = forwardRef(
               onMouseUp={onMouseUpCallback}
               onClickCapture={onClickCaptureLabel}
             >
-              <Text element="span" type="text2">
+              <Text element="span" type="text2" ellipsis={!isLabelWrapped}>
                 {label}
               </Text>
             </label>
@@ -233,6 +239,7 @@ const Checkbox = forwardRef(
           <Text
             element="span"
             type="text2"
+            ellipsis={!isLabelWrapped}
             className={cx(styles.label, labelClassName)}
             data-testid={getTestId(ComponentDefaultTestId.CHECKBOX_LABEL, id)}
           >

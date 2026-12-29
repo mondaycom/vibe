@@ -2,15 +2,23 @@
 
 .radioButton {
   display: grid;
-  grid-template-columns: 1.5em auto;
+  grid-template-columns: 1.5em minmax(0, 1fr);
   grid-gap: 0.5em;
+  align-items: start;
+  width: fit-content;
+  max-width: 100%;
   cursor: pointer;
+}
+
+.label {
+  min-width: 0;
 }
 
 .inputContainer {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: 0.15em; /* optically align control to first text line */
 }
 
 .input {

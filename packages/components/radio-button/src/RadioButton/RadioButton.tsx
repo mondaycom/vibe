@@ -75,6 +75,11 @@ export interface RadioButtonProps extends VibeComponentProps {
    * ID of element that describe this radio button.
    */
   "aria-describedby"?: string;
+  /**
+   * If true, allows the label to wrap onto multiple lines (WCAG 1.4.10).
+   * Defaults to false so existing layouts keep single-line ellipsis until teams opt in.
+   */
+  isLabelWrapped?: boolean;
 }
 
 const RadioButton = forwardRef(
@@ -96,6 +101,7 @@ const RadioButton = forwardRef(
       retainChildClick = true,
       childrenTabIndex = 0,
       noLabelAnimation = false,
+      isLabelWrapped = false,
       "aria-label": ariaLabel,
       "aria-describedby": ariaDescribedby,
       id,
@@ -160,7 +166,8 @@ const RadioButton = forwardRef(
             <Text
               element="span"
               type="text2"
-              className={labelClassName}
+              ellipsis={!isLabelWrapped}
+              className={cx(styles.label, labelClassName)}
               data-testid={getTestId(ComponentDefaultTestId.RADIO_BUTTON_LABEL, id)}
             >
               {text}
