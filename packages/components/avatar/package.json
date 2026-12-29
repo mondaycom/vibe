@@ -1,6 +1,6 @@
 {
   "name": "@vibe/avatar",
-  "version": "4.0.25",
+  "version": "4.0.26",
   "description": "Vibe sub-package for Avatar component",
   "repository": {
     "type": "git",

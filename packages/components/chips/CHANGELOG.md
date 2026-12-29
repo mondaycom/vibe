@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/chips@4.0.20...@vibe/chips@4.0.21) (2026-12-29)
+
+
+### Bug Fixes
+
+* **Chips:** don't repeat the label as aria-label on non-clickable chips ([#3585](https://github.com/mondaycom/vibe/issues/3585)) ([6c99d0d](https://github.com/mondaycom/vibe/commit/6c99d0d30d60d4ff441933c01097091bdd6da7e5))
+
+
+
+
+
 ## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/chips@4.0.19...@vibe/chips@4.0.20) (2026-12-28)
 
 

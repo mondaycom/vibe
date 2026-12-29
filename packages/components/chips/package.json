@@ -1,6 +1,6 @@
 {
   "name": "@vibe/chips",
-  "version": "4.0.20",
+  "version": "4.0.21",
   "description": "Vibe sub-package for Chips component",
   "repository": {
     "type": "git",
@@ -38,7 +38,7 @@
     "lint": "eslint \"./src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
-    "@vibe/avatar": "4.0.25",
+    "@vibe/avatar": "4.0.26",
     "@vibe/clickable": "4.0.19",
     "@vibe/hooks": "4.1.0",
     "@vibe/icon": "4.0.16",

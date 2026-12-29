@@ -1,6 +1,6 @@
 {
   "name": "@vibe/table",
-  "version": "4.0.17",
+  "version": "4.0.18",
   "description": "Vibe sub-package for Table component",
   "repository": {
     "type": "git",
@@ -42,8 +42,8 @@
     "@vibe/icon-button": "4.0.31",
     "@vibe/icons": "4.2.1",
     "@vibe/layout": "4.0.20",
-    "@vibe/menu": "4.1.1",
-    "@vibe/menu-button": "4.0.18",
+    "@vibe/menu": "4.1.2",
+    "@vibe/menu-button": "4.0.19",
     "@vibe/shared": "4.1.0",
     "@vibe/skeleton": "4.0.10",
     "@vibe/style": "4.4.0",

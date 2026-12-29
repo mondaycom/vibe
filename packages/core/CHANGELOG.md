@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.5.60](https://github.com/mondaycom/vibe/compare/@vibe/core@4.5.59...@vibe/core@4.5.60) (2026-12-29)
+
+**Note:** Version bump only for package @vibe/core
+
+
+
+
+
 ## [4.5.59](https://github.com/mondaycom/vibe/compare/@vibe/core@4.5.58...@vibe/core@4.5.59) (2026-12-28)
 
 **Note:** Version bump only for package @vibe/core

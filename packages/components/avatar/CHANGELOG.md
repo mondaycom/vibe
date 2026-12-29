@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.26](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.25...@vibe/avatar@4.0.26) (2026-12-29)
+
+
+### Bug Fixes
+
+* **AvatarGroup:** pass onClick only to avatars that have one ([#3593](https://github.com/mondaycom/vibe/issues/3593)) ([14dfedf](https://github.com/mondaycom/vibe/commit/14dfedf79b686213e10ed9693a6477a6e445a93a))
+
+
+
+
+
 ## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.24...@vibe/avatar@4.0.25) (2026-12-23)
 
 **Note:** Version bump only for package @vibe/avatar
