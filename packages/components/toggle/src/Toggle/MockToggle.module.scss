@@ -22,7 +22,7 @@
   }
 
   &.selected {
-    background-color: var(--accent-color);
+    background-color: var(--accent-color, var(--primary-color));
     &::after {
       inset-inline-start: 20px;
     }

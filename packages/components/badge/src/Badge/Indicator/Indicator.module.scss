@@ -6,7 +6,7 @@ $indicator-size: 8px;
   border-radius: 50%;
 
   &.primary {
-    background-color: var(--accent-color);
+    background-color: var(--accent-color, var(--primary-color));
   }
 
   &.notification {

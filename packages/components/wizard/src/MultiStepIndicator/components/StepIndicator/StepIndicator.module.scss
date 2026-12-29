@@ -171,12 +171,12 @@
 }
 
 .typePrimaryNumberContainer {
-  background-color: var(--accent-color);
-  color: var(--text-color-on-accent);
+  background-color: var(--accent-color, var(--primary-color));
+  color: var(--text-color-on-accent, var(--text-color-on-primary));
 }
 
 .typePrimaryNumberContainer:hover {
-  background-color: var(--accent-hover-color);
+  background-color: var(--accent-hover-color, var(--primary-hover-color));
 }
 
 .typeDangerNumberContainer {
@@ -205,7 +205,7 @@
 }
 
 .statusActiveNumberContainer {
-  box-shadow: 0 0 0 4px var(--primary-background-color), 0 0 0 6px var(--accent-color);
+  box-shadow: 0 0 0 4px var(--primary-background-color), 0 0 0 6px var(--accent-color, var(--primary-color));
 }
 
 .statusActiveNumberContainer.typeDangerNumberContainer {
@@ -239,8 +239,8 @@
 }
 
 .statusPendingNumberContainer.typePrimaryNumberContainer:hover {
-  background-color: var(--accent-color);
-  color: var(--text-color-on-accent);
+  background-color: var(--accent-color, var(--primary-color));
+  color: var(--text-color-on-accent, var(--text-color-on-primary));
 }
 
 .statusPendingNumberContainer.typeDangerNumberContainer:hover {

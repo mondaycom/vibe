@@ -6,7 +6,7 @@
 }
 
 .typePrimaryPrimary {
-  background-color: var(--accent-color);
+  background-color: var(--accent-color, var(--primary-color));
 }
 
 .typePrimarySecondary {
@@ -26,7 +26,7 @@
 }
 
 .typeSecondaryPrimary {
-  background-color: var(--accent-selected-color);
+  background-color: var(--accent-selected-color, var(--primary-selected-color));
 }
 
 .typeSecondarySecondary {

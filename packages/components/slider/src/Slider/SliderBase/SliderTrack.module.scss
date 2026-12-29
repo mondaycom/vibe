@@ -1,7 +1,7 @@
 .track {
   position: absolute;
   border-radius: inherit;
-  background-color: var(--accent-selected-color);
+  background-color: var(--accent-selected-color, var(--primary-selected-color));
   height: inherit;
   top: 50%;
   transform: translateY(-50%);

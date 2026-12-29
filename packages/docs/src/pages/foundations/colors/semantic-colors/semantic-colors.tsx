@@ -11,6 +11,7 @@ const colorKeys = [
   "accent-color",
   "accent-hover-color",
   "accent-selected-color",
+  "accent-selected-hover-color",
   "positive-color",
   "positive-color-hover",
   "positive-color-selected",

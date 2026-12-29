@@ -41,7 +41,7 @@
       }
 
       &.third {
-        stroke: var(--accent-color);
+        stroke: var(--accent-color, var(--primary-color));
         animation-delay: 360ms;
         animation-duration: 320ms;
       }
@@ -57,7 +57,7 @@
     animation: gradient-text-fill 680ms linear forwards;
     background-image: linear-gradient(
       to right,
-      var(--accent-color) 30%,
+      var(--accent-color, var(--primary-color)) 30%,
       var(--color-stuck-red) 40%,
       var(--color-done-green) 60%,
       var(--color-egg_yolk) 85%,
