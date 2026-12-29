@@ -398,7 +398,7 @@ const VirtualizedList = forwardRef(
                 layout={layout}
                 overscanCount={overscanCount}
                 onItemsRendered={onItemsRenderedCB}
-                className={scrollableClassName}
+                className={cx(styles.scrollableContainer, scrollableClassName)}
               >
                 {rowRenderer as React.ComponentType<ListChildComponentProps>}
               </List>

@@ -2,6 +2,9 @@
 
 .table {
   @include scroller(6px, 6px);
+  // Outside, because the sticky header and column would cover a ring drawn inside
+  @include focus-style-native;
+
   --sticky-cell-hover-background: linear-gradient(
       to right,
       var(--primary-background-hover-color),

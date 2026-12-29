@@ -3,4 +3,9 @@
 .virtualizedListWrapper {
   height: 100%;
   width: 100%;
+  @include focus-style-virtualized-scroll-area(".scrollableContainer");
+}
+
+.scrollableContainer {
+  @include focus-style-scroll-area;
 }

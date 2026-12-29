@@ -3,9 +3,11 @@
 .tableBody {
   // Take into consideration header's height since VirtualizedBody sets a static height
   height: calc(100% - var(--table-row-size));
+  @include focus-style-virtualized-scroll-area(".tableBodyItems");
 
   .tableBodyItems {
     @include scroller(6px, 6px);
+    @include focus-style-scroll-area;
   }
 
   &.withHeader {

@@ -8,4 +8,5 @@
   max-height: var(--baselist-max-height, none);
   @include smoothing-text;
   @include scroller();
+  @include focus-style-scroll-area;
 }

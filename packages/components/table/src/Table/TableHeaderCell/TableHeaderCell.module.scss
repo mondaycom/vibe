@@ -60,3 +60,8 @@
     }
   }
 }
+
+// Only a virtualized header scrolls by itself, and can be focused
+:focus-visible > .tableHeaderCell.sticky {
+  @include focus-style-scroll-area-sticky-title($full-height: true);
+}
