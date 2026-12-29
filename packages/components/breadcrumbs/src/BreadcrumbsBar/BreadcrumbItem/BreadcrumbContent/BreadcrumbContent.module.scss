@@ -40,6 +40,12 @@ a.breadcrumbContent:hover {
   outline: none;
 }
 
+.breadcrumbContent:focus-visible {
+  // The ring sits on the edge: the wrapper clips a ring drawn outside, and the default inset touches the icon
+  --focus-ring-inset-offset: calc(-1 * var(--focus-ring-width));
+  @include focus-ring(none, $inset: true);
+}
+
 .breadcrumbContent.clickable {
   cursor: pointer;
 }
