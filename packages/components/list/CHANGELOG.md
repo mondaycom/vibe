@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/list@4.0.20...@vibe/list@4.0.21) (2026-12-29)
+
+**Note:** Version bump only for package @vibe/list
+
+
+
+
+
 ## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/list@4.0.19...@vibe/list@4.0.20) (2026-12-29)
 
 **Note:** Version bump only for package @vibe/list

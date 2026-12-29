@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/chips@4.0.21...@vibe/chips@4.0.22) (2026-12-29)
+
+
+### Bug Fixes
+
+* **Chips:** hide avatars from screen readers so a chip isn't read as a file name ([#3671](https://github.com/mondaycom/vibe/issues/3671)) ([94968fa](https://github.com/mondaycom/vibe/commit/94968fad042b6531187f245989f9317f6d5900c9))
+
+
+
+
+
 ## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/chips@4.0.20...@vibe/chips@4.0.21) (2026-12-29)
 
 

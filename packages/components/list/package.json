@@ -1,6 +1,6 @@
 {
   "name": "@vibe/list",
-  "version": "4.0.20",
+  "version": "4.0.21",
   "description": "Vibe sub-package for list components",
   "repository": {
     "type": "git",
@@ -51,7 +51,7 @@
   },
   "dependencies": {
     "@vibe/avatar": "4.0.26",
-    "@vibe/base-list": "4.2.1",
+    "@vibe/base-list": "4.2.2",
     "@vibe/icon": "4.0.16",
     "@vibe/shared": "4.1.0",
     "@vibe/style": "4.4.0",
