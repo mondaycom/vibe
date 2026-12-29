@@ -156,6 +156,7 @@
   height: 36px;
   border-radius: 50%;
   display: flex;
+  @include focus-style-native;
 }
 
 .numberContainerText {

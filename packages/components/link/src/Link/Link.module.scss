@@ -12,10 +12,12 @@
 
   &.colorOnPrimary {
     color: var(--text-color-on-primary);
+    --focus-ring-color: var(--text-color-on-primary);
   }
 
   &.colorOnInverted {
     color: var(--text-color-on-inverted);
+    --focus-ring-color: var(--text-color-on-inverted);
   }
 }
 

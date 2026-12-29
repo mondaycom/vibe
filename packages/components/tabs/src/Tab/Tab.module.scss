@@ -13,6 +13,7 @@
   text-align: center;
   height: 100%;
   margin: 0;
+  @include focus-style-native($inset: true);
 
   &.stretchedUnderline {
     border-bottom: 0;

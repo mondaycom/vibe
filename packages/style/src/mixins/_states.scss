@@ -33,17 +33,69 @@
   @include focus-style;
 }
 
-@mixin focus-style($focus-radius: 4px) {
-  &:focus-visible,
-  &.focus-visible {
-    outline: none;
-    z-index: 11;
-    border-radius: $focus-radius;
-    box-shadow: 0 0 0 3px hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset;
-  }
+// Focus ring. Base themes keep the default box-shadow ring. A theme can swap it for an outline by setting
+// --focus-ring-width, --focus-ring-offset (--focus-ring-inset-offset for rings drawn inside) and
+// --focus-ring-shadow (the rebrand does).
+// The outline uses the primary color of the focused element, so local overrides of --primary-color apply. Where primary
+// has no contrast (on primary or inverted surfaces), the surface or the control sets --focus-ring-color.
+@mixin focus-ring-outline($color: var(--primary-color)) {
+  outline: var(--focus-ring-width, 0) solid var(--focus-ring-color, #{$color});
+}
 
+@mixin focus-ring($default-shadow, $inset: false, $color: var(--primary-color)) {
+  @include focus-ring-outline($color);
+  @if $inset {
+    outline-offset: var(--focus-ring-inset-offset, 0);
+  } @else {
+    outline-offset: var(--focus-ring-offset, 0);
+  }
+  box-shadow: var(--focus-ring-shadow, #{$default-shadow});
+}
+
+// Removes the browser outline on focus. Without the focus-visible polyfill class the first rule also matches keyboard
+// focus, so the second one puts the theme's outline back at the same specificity.
+@mixin focus-outline-reset($color: var(--primary-color)) {
   &:focus:not(.focus-visible) {
     outline: none;
+  }
+
+  &:focus-visible:not(.focus-visible) {
+    @include focus-ring-outline($color);
+  }
+}
+
+// $inset-outline: draw the outline inside, for elements at the edge of a scroll container that would clip it.
+// Only affects themes that use the outline, the default box-shadow ring stays outside.
+@mixin focus-style($focus-radius: 4px, $inset-outline: false) {
+  &:focus-visible,
+  &.focus-visible {
+    z-index: 11;
+    border-radius: $focus-radius;
+    @include focus-ring(
+      (0 0 0 3px hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset),
+      $inset: $inset-outline
+    );
+  }
+
+  @include focus-outline-reset;
+}
+
+// For focusable elements without a Vibe focus style. They show the theme's outline ring when it has one, and keep the
+// browser's default outline otherwise: with no --focus-ring-width the whole value is invalid, so `revert` applies.
+// The layer makes any other outline rule win, including a global `* { outline: none }`.
+@mixin focus-style-native($inset: false) {
+  @layer vibe-focus {
+    &:focus-visible {
+      --focus-ring-native: var(--focus-ring-width) solid var(--focus-ring-color, var(--primary-color));
+      outline: var(--focus-ring-native, revert);
+      @if $inset {
+        outline-offset: var(--focus-ring-inset-offset, revert);
+      } @else {
+        --focus-ring-native-radius: calc(2 * var(--focus-ring-width));
+        outline-offset: var(--focus-ring-offset, revert);
+        border-radius: var(--focus-ring-native-radius, revert);
+      }
+    }
   }
 }
 
@@ -53,20 +105,16 @@
     @include focus-style-css-inset($focus-radius, $shadow-depth);
   }
 
-  &:focus:not(.focus-visible) {
-    outline: none;
-  }
+  @include focus-outline-reset;
 }
 
-@mixin focus-style-on-primary($focus-radius: 4px) {
+@mixin focus-style-on-primary($focus-radius: 4px, $ring-color: var(--text-color-on-primary)) {
   &:focus-visible,
   &.focus-visible {
-    @include focus-style-css-on-primary($focus-radius);
+    @include focus-style-css-on-primary($focus-radius, $ring-color);
   }
 
-  &:focus:not(.focus-visible) {
-    outline: none;
-  }
+  @include focus-outline-reset($ring-color);
 }
 
 @mixin focus-style-base($focus-radius: 4px) {
@@ -75,22 +123,31 @@
   border-radius: $focus-radius;
 }
 
-@mixin focus-style-css($focus-radius: 4px, $shadow-depth: 3px) {
+@mixin focus-style-css($focus-radius: 4px, $shadow-depth: 3px, $inset-outline: false) {
   @include focus-style-base($focus-radius);
 
-  box-shadow: 0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset;
+  @include focus-ring(
+    (0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%), 0 0 0 1px var(--primary-hover-color) inset),
+    $inset: $inset-outline
+  );
 }
 
 @mixin focus-style-css-inset($focus-radius: 4px, $shadow-depth: 3px) {
   @include focus-style-base($focus-radius);
 
-  box-shadow: 0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%) inset, 0 0 0 1px var(--primary-hover-color) inset;
+  @include focus-ring(
+    (0 0 0 $shadow-depth hsl(209deg 100% 50% / 50%) inset, 0 0 0 1px var(--primary-hover-color) inset),
+    $inset: true
+  );
 }
 
-@mixin focus-style-css-on-primary($focus-radius: 4px) {
+@mixin focus-style-css-on-primary($focus-radius: 4px, $ring-color: var(--text-color-on-primary)) {
   @include focus-style-base($focus-radius);
 
-  box-shadow: 0 0 0 3px var(--text-color-on-primary-with-opacity), 0 0 0 1px var(--text-color-on-primary) inset;
+  @include focus-ring(
+    (0 0 0 3px var(--text-color-on-primary-with-opacity), 0 0 0 1px var(--text-color-on-primary) inset),
+    $color: $ring-color
+  );
 }
 
 @mixin clickable() {

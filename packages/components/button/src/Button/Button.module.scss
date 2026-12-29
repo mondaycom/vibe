@@ -214,7 +214,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindPrimary.colorFixedLight:focus {
   background-color: #e6e9ef;
   backdrop-filter: brightness(85%);
-  @include focus-style-on-primary();
+  @include focus-style-on-primary($ring-color: var(--fixed-light-color));
 }
 
 .kindPrimary.colorFixedLight.disabled {
@@ -231,7 +231,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindPrimary.colorFixedDark:hover,
 .kindPrimary.colorFixedDark:focus {
   filter: brightness(125%);
-  @include focus-style-on-primary();
+  @include focus-style-on-primary($ring-color: var(--fixed-dark-color));
 }
 
 .kindPrimary.colorFixedDark.disabled {
@@ -376,7 +376,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindSecondary.colorFixedLight:hover,
 .kindSecondary.colorFixedLight:focus {
   backdrop-filter: brightness(85%);
-  @include focus-style-on-primary();
+  @include focus-style-on-primary($ring-color: var(--fixed-light-color));
 }
 
 .kindSecondary.colorFixedDark {
@@ -388,7 +388,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindSecondary.colorFixedDark:hover,
 .kindSecondary.colorFixedDark:focus {
   background-color: var(--primary-background-hover-color);
-  @include focus-style-on-primary();
+  @include focus-style-on-primary($ring-color: var(--fixed-dark-color));
 }
 
 .kindSecondary.colorOnInvertedBackground {
@@ -519,7 +519,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindTertiary.colorFixedLight:hover,
 .kindTertiary.colorFixedLight:focus {
   backdrop-filter: brightness(85%);
-  @include focus-style-on-primary();
+  @include focus-style-on-primary($ring-color: var(--fixed-light-color));
 }
 
 .kindTertiary.colorFixedLight.disabled {
@@ -535,7 +535,7 @@ $disabled-on-primary-color-opacity: 0.5;
 .kindTertiary.colorFixedDark:hover,
 .kindTertiary.colorFixedDark:focus {
   background-color: var(--primary-background-hover-color);
-  @include focus-style-on-primary();
+  @include focus-style-on-primary($ring-color: var(--fixed-dark-color));
 }
 
 .kindTertiary.colorFixedDark.disabled {
@@ -573,6 +573,22 @@ $disabled-on-primary-color-opacity: 0.5;
   padding-inline: 0;
 }
 
+/* Primary has no contrast on an inverted surface */
+.colorOnInvertedBackground {
+  --focus-ring-color: var(--text-color-on-inverted);
+}
+
 .button.insetFocusStyle {
   @include focus-style-inset();
+
+  /* The ring is drawn over the button, so where primary has no contrast it takes the label color */
+  &.kindPrimary,
+  &.colorOnPrimaryColor,
+  &.colorFixedLight,
+  &.colorFixedDark {
+    --focus-ring-color: currentcolor;
+  }
+
+  /* On-color variants draw their own ring with the outer offset, keep it inside here too */
+  --focus-ring-offset: var(--focus-ring-inset-offset);
 }

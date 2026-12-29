@@ -8,6 +8,10 @@
 
 .itemButton .buttonComponent {
   width: 100%;
+
+  /* The label wrapper clips a ring drawn outside. Inside, primary has no contrast on a filled button. */
+  --focus-ring-offset: var(--focus-ring-inset-offset);
+  --focus-ring-color: currentcolor;
 }
 
 .itemButton .buttonComponent .content {

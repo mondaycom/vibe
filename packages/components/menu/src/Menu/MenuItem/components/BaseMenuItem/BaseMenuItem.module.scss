@@ -27,7 +27,7 @@
       border-radius: var(--border-radius-small);
 
       &:not(:hover):not(.initialSelected) {
-        @include focus-style-css();
+        @include focus-style-css($inset-outline: true);
       }
     }
   }
