@@ -74,6 +74,51 @@ describe("BaseItem", () => {
       expect(getByText("Default Item").parentNode).toHaveClass("selected");
     });
 
+    it("should show a trailing check when selected", () => {
+      const { getByText, getByTestId, queryByTestId } = renderBaseItem({
+        item: { label, value: "item1" },
+        selected: true
+      });
+      expect(getByText("Default Item").parentNode).toHaveClass("selected");
+      expect(getByTestId("icon")).toBeInTheDocument();
+      expect(queryByTestId("icon")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    it("should not show a trailing check when not selected", () => {
+      const { queryByTestId } = renderBaseItem({
+        item: { label, value: "item1" },
+        selected: false
+      });
+      expect(queryByTestId("icon")).not.toBeInTheDocument();
+    });
+
+    it("should not show a trailing check when readOnly even if selected", () => {
+      const { queryByTestId } = renderBaseItem({
+        item: { label, value: "item1" },
+        selected: true,
+        readOnly: true
+      });
+      expect(queryByTestId("icon")).not.toBeInTheDocument();
+    });
+
+    it("should append the trailing check after an existing end element", () => {
+      const { getByText, getByTestId, container } = renderBaseItem({
+        item: {
+          label,
+          value: "item1",
+          endElement: { type: "suffix", value: "⌘M" }
+        },
+        selected: true
+      });
+      const suffix = getByText("⌘M");
+      const check = getByTestId("icon");
+      const end = container.querySelector("[class*='endElement']");
+      expect(end?.contains(suffix)).toBe(true);
+      expect(end?.contains(check)).toBe(true);
+      // Suffix before check (append, do not replace)
+      expect(suffix.compareDocumentPosition(check) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
     it("should apply the disabled class", () => {
       const { getByText } = renderBaseItem({
         item: {
