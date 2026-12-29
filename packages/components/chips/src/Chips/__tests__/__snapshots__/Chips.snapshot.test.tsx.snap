@@ -198,7 +198,7 @@ exports[`Chips renders correctly > renders correctly with left avatar 1`] = `
     }
   >
     <div
-      aria-hidden={false}
+      aria-hidden={true}
       className="circle circleImg withoutBorder"
       style={{}}
       tabIndex={-1}
@@ -359,7 +359,7 @@ exports[`Chips renders correctly > renders correctly with right avatar 1`] = `
     }
   >
     <div
-      aria-hidden={false}
+      aria-hidden={true}
       className="circle circleImg withoutBorder"
       style={{}}
       tabIndex={-1}
