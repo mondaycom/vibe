@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useMemo, useRef, useState } from "react";
+import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import cx from "classnames";
 import { camelCase } from "es-toolkit";
 import { Dialog, type DialogEvent, DialogContentContainer } from "@vibe/dialog";
@@ -23,6 +23,7 @@ import {
 } from "@vibe/shared";
 
 import { type MenuButtonComponentPosition, type MenuButtonSize } from "./MenuButton.types";
+import { getAdjacentTabbableElement } from "./utils/menuButtonUtils";
 import { type MenuChild } from "@vibe/menu";
 
 import { Menu } from "@vibe/icons";
@@ -129,6 +130,13 @@ export interface MenuButtonProps extends VibeComponentProps {
    */
   removeTabCloseTrigger?: boolean;
   /**
+   * If true, Tab and Shift+Tab inside the open menu close it and move focus on, following the WAI-ARIA menu button pattern:
+   * Tab moves focus to the next tabbable element after the trigger, and Shift+Tab moves focus to the trigger.
+   * When false (default), Tab closes the menu and returns focus to the trigger.
+   * Takes precedence over `removeTabCloseTrigger`.
+   */
+  shouldTabMoveFocus?: boolean;
+  /**
    * The triggers that cause the tooltip to show or hide.
    */
   tooltipTriggers?: DialogTriggerEvent | DialogTriggerEvent[];
@@ -209,6 +217,7 @@ const MenuButton = forwardRef(
       tooltipPosition = "right",
       startingEdge = "bottom",
       removeTabCloseTrigger = false,
+      shouldTabMoveFocus = false,
       tooltipReferenceClassName,
       hideWhenReferenceHidden = true,
       dialogContainerSelector,
@@ -222,6 +231,7 @@ const MenuButton = forwardRef(
     ref: React.ForwardedRef<HTMLElement>
   ) => {
     const componentRef = useRef(null);
+    const contentRef = useRef<HTMLElement>(null);
     const mergedRef = useMergeRef(ref, componentRef);
 
     const [isOpen, setIsOpen] = useState(open);
@@ -263,6 +273,40 @@ const MenuButton = forwardRef(
       [handleMenuClose, isOpen]
     );
 
+    useEffect(() => {
+      if (!shouldTabMoveFocus || !isOpen) return;
+
+      const onTabKeyDown = (event: KeyboardEvent) => {
+        if (event.key !== "Tab") return;
+        const button: HTMLElement = componentRef.current;
+        const content = contentRef.current;
+        const target = event.target as HTMLElement;
+        const isFromContent = !!content?.contains(target);
+        if (!button || (!isFromContent && target !== button)) return;
+
+        const isFromMenu = isFromContent && !!target.closest('[role="menu"]');
+        if (isFromContent && !isFromMenu && getAdjacentTabbableElement(target, event.shiftKey, content)) {
+          // Let Tab move between the focusable elements of a non-menu content
+          return;
+        }
+
+        // The dialog is portalled, so the browser's own Tab order is relative to the portal, not the trigger
+        const adjacentElement =
+          event.shiftKey && isFromContent ? button : getAdjacentTabbableElement(button, event.shiftKey, null, content);
+        // Fall back to the trigger so focus is not lost on the closing menu
+        const nextFocusTarget = adjacentElement || (isFromContent ? button : null);
+        handleMenuClose(false);
+        if (nextFocusTarget) {
+          event.preventDefault();
+          nextFocusTarget.focus();
+        }
+      };
+
+      // Capture phase, so it runs before the Menu's own Tab handler cancels the key event
+      document.addEventListener("keydown", onTabKeyDown, true);
+      return () => document.removeEventListener("keydown", onTabKeyDown, true);
+    }, [shouldTabMoveFocus, isOpen, handleMenuClose]);
+
     const onDialogDidShow = useCallback(() => {
       setIsOpen(true);
       onMenuShow();
@@ -276,7 +320,7 @@ const MenuButton = forwardRef(
         triggers.add("enter");
       }
 
-      if (removeTabCloseTrigger) {
+      if (removeTabCloseTrigger || shouldTabMoveFocus) {
         triggers.delete("tab");
       }
       const childrenArr = React.Children.toArray(children) as MenuChild[];
@@ -303,12 +347,12 @@ const MenuButton = forwardRef(
         return React.cloneElement(child, newProps);
       });
       return [cloned, Array.from(triggers)];
-    }, [children, onMenuDidClose, closeDialogOnContentClick, removeTabCloseTrigger]);
+    }, [children, onMenuDidClose, closeDialogOnContentClick, removeTabCloseTrigger, shouldTabMoveFocus]);
 
     const content = useMemo(() => {
       if (clonedChildren.length === 0) return null;
       return (
-        <DialogContentContainer size={dialogPaddingSize} type="popover" role={null}>
+        <DialogContentContainer ref={contentRef} size={dialogPaddingSize} type="popover" role={null}>
           {clonedChildren}
         </DialogContentContainer>
       );
