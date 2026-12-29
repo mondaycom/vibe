@@ -124,4 +124,32 @@ describe("ModalHeader", () => {
     expect(useModalMockedReturnedValue.setTitleId).toHaveBeenCalledWith("modal-id_custom-header-id_label");
     expect(useModalMockedReturnedValue.setDescriptionId).toHaveBeenCalledWith("modal-id_custom-header-id_desc");
   });
+
+  describe("label wrapping", () => {
+    it("should allow the title to wrap by default", () => {
+      const longTitle = "Archive this board and permanently remove access for every guest?";
+      const { getByRole } = render(<ModalHeader title={longTitle} />);
+      expect(getByRole("heading", { name: longTitle }).className).not.toMatch(/Ellipsis/);
+    });
+
+    it("should clamp the title when titleMaxLines is set", () => {
+      const longTitle = "Archive this board and permanently remove access for every guest?";
+      const { getByRole } = render(<ModalHeader title={longTitle} titleMaxLines={2} />);
+      expect(getByRole("heading", { name: longTitle }).className).toMatch(/multiLineEllipsis/);
+    });
+
+    it("should allow the description to wrap by default", () => {
+      const longDescription = "This action cannot be undone and will stop connected automations.";
+      const { getByText } = render(<ModalHeader title={title} description={longDescription} />);
+      expect(getByText(longDescription).className).not.toMatch(/singleLineEllipsis/);
+    });
+
+    it("should truncate the description when descriptionEllipsis is true", () => {
+      const longDescription = "This action cannot be undone and will stop connected automations.";
+      const { getByText } = render(
+        <ModalHeader title={title} description={longDescription} descriptionEllipsis />
+      );
+      expect(getByText(longDescription).className).toMatch(/singleLineEllipsis/);
+    });
+  });
 });

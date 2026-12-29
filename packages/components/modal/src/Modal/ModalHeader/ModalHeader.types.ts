@@ -5,6 +5,7 @@ import { type SubIcon } from "@vibe/icon";
 interface WithoutDescription {
   description?: never;
   descriptionIcon?: never;
+  descriptionEllipsis?: never;
 }
 
 interface WithDescription {
@@ -27,6 +28,11 @@ interface WithDescription {
         name: SubIcon;
         className?: string;
       };
+  /**
+   * If true, keeps the description on a single line with ellipsis (dense layouts).
+   * By default descriptions wrap so long text stays readable at narrow widths (WCAG 1.4.10).
+   */
+  descriptionEllipsis?: boolean;
 }
 
 export type ModalHeaderProps = {
@@ -43,5 +49,11 @@ export type ModalHeaderProps = {
    * @see [WAI-ARIA Authoring Practices for Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#wai-ariaroles,states,andproperties)
    */
   title: string | React.ReactNode;
+  /**
+   * When set, clamps the string title to this many lines with ellipsis (dense layouts).
+   * By default titles wrap with no line limit so long headings stay readable at narrow widths (WCAG 1.4.10).
+   * Pass `2` to restore the previous hard clamp.
+   */
+  titleMaxLines?: number;
 } & (WithDescription | WithoutDescription) &
   VibeComponentProps;

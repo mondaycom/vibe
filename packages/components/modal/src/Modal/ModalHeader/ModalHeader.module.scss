@@ -1,14 +1,28 @@
 .header {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   align-self: flex-start;
 
   .title {
     width: 100%;
+    min-width: 0;
+  }
+
+  .description {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .descriptionText {
+    min-width: 0;
+    flex: 1 1 auto;
   }
 
   .descriptionIcon {
     flex-shrink: 0;
     margin-inline-end: var(--space-4);
+    margin-top: 2px; /* optically align icon to first description line */
     color: var(--icon-color);
   }
 }

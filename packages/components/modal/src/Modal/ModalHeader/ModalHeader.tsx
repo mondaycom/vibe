@@ -10,12 +10,22 @@ import { useModal } from "../context/ModalContext";
 
 const ModalHeader = forwardRef(
   (
-    { title, description, descriptionIcon, className, id, "data-testid": dataTestId }: ModalHeaderProps,
+    {
+      title,
+      titleMaxLines,
+      description,
+      descriptionIcon,
+      descriptionEllipsis = false,
+      className,
+      id,
+      "data-testid": dataTestId
+    }: ModalHeaderProps,
     ref: React.ForwardedRef<HTMLDivElement>
   ) => {
     const { modalId, setDescriptionId, setTitleId } = useModal();
     const titleId = id ? `${modalId}_${id}_label` : `${modalId}_label`;
     const descriptionId = id ? `${modalId}_${id}_desc` : `${modalId}_desc`;
+    const clampTitle = titleMaxLines != null && titleMaxLines > 0;
 
     useEffect(() => {
       if (!modalId) return;
@@ -35,7 +45,15 @@ const ModalHeader = forwardRef(
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.MODAL_HEADER, id)}
       >
         {typeof title === "string" ? (
-          <Heading id={titleId} align="inherit" type="h2" weight="medium" maxLines={2} className={styles.title}>
+          <Heading
+            id={titleId}
+            align="inherit"
+            type="h2"
+            weight="medium"
+            ellipsis={clampTitle}
+            maxLines={clampTitle ? titleMaxLines : undefined}
+            className={styles.title}
+          >
             {title}
           </Heading>
         ) : (
@@ -43,7 +61,7 @@ const ModalHeader = forwardRef(
         )}
 
         {description && (
-          <Flex id={descriptionId}>
+          <Flex id={descriptionId} align="start" className={styles.description}>
             {descriptionIcon && (
               <Icon
                 icon={typeof descriptionIcon === "object" ? descriptionIcon.name : descriptionIcon}
@@ -51,7 +69,13 @@ const ModalHeader = forwardRef(
               />
             )}
             {typeof description === "string" ? (
-              <Text element="span" align="inherit" type="text1">
+              <Text
+                element="span"
+                align="inherit"
+                type="text1"
+                ellipsis={descriptionEllipsis}
+                className={styles.descriptionText}
+              >
                 {description}
               </Text>
             ) : (
