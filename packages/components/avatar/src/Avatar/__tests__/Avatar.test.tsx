@@ -72,7 +72,10 @@ describe("avatar", () => {
       const { container } = renderComponent({ "aria-label": "Julia Martinez", onClick: vi.fn(), disabled: true });
 
       expect(container.querySelector('[role="button"]')).toHaveAttribute("tabindex", "-1");
-      expect(container.querySelector('[tabindex="-1"][role="button"] [role]')).toBeNull();
+      expect(container.querySelector('[role="button"] [role="button"]')).toBeNull();
+      expect(container.querySelector('[role="button"]')).toContainElement(
+        container.querySelector('[role="img"][aria-label="Julia Martinez"]')
+      );
     });
 
     it("keeps the name and role on the content element when the avatar is not focusable", () => {
@@ -123,6 +126,30 @@ describe("avatar", () => {
       expect(content).toHaveAttribute("aria-hidden", "false");
       expect(content).not.toHaveAttribute("aria-label");
       expect(content).not.toHaveAttribute("tabindex");
+    });
+  });
+
+  describe("labelled text avatar", () => {
+    it("should expose its name as an image when it is not focusable", () => {
+      const { getByRole } = renderComponent({ text: "P1", "aria-label": "Person 1", withoutTooltip: true });
+      expect(getByRole("img", { name: "Person 1" })).toBe(document.querySelector("[data-testid='avatar-content']"));
+    });
+
+    it("should leave the name on the focused element when it is focusable", () => {
+      const { queryByRole, getByRole } = renderComponent({ text: "P1", "aria-label": "Person 1" });
+      expect(getByRole("button", { name: "Person 1" })).toBeInTheDocument();
+      expect(queryByRole("img")).not.toBeInTheDocument();
+    });
+
+    it("should keep a role passed by the consumer", () => {
+      const { queryByRole, getByRole } = renderComponent({
+        text: "P1",
+        "aria-label": "Person 1",
+        role: "status",
+        withoutTooltip: true
+      });
+      expect(getByRole("status", { name: "Person 1" })).toBeInTheDocument();
+      expect(queryByRole("img")).not.toBeInTheDocument();
     });
   });
 });

@@ -35,6 +35,17 @@ describe("AvatarGroup avatars without onClick", () => {
     );
     expect(screen.getByLabelText("Person 1")).toHaveAttribute("tabindex", "0");
   });
+
+  it("keeps the name of a labelled avatar that has no tooltip", () => {
+    render(
+      <AvatarGroup max={2}>
+        <Avatar text="P1" aria-label="Person 1" withoutTooltip />
+        <Avatar text="P2" />
+      </AvatarGroup>
+    );
+    expect(screen.getByRole("img", { name: "Person 1" })).toBeInTheDocument();
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+  });
 });
 
 describe("AvatarGroup avatars with onClick", () => {
