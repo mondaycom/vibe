@@ -3,6 +3,49 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/color-picker@4.0.20...@vibe/color-picker@4.0.21) (2026-12-28)
+
+
+### Bug Fixes
+
+* **ColorPicker:** name the colors listbox and expose multi-select ([#3583](https://github.com/mondaycom/vibe/issues/3583)) ([95c02c6](https://github.com/mondaycom/vibe/commit/95c02c6d86489be5e81e38d0066d4d8818de5398))
+
+
+
+
+
+## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/color-picker@4.0.19...@vibe/color-picker@4.0.20) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/color-picker
+
+
+
+
+
+## [4.0.19](https://github.com/mondaycom/vibe/compare/@vibe/color-picker@4.0.18...@vibe/color-picker@4.0.19) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/color-picker
+
+
+
+
+
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/color-picker@4.0.17...@vibe/color-picker@4.0.18) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/color-picker
+
+
+
+
+
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/color-picker@4.0.16...@vibe/color-picker@4.0.17) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/color-picker
+
+
+
+
+
 ## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/color-picker@4.0.15...@vibe/color-picker@4.0.16) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/color-picker

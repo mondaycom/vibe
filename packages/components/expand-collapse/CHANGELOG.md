@@ -3,6 +3,41 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/expand-collapse@4.0.24...@vibe/expand-collapse@4.0.25) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/expand-collapse
+
+
+
+
+
+## [4.0.24](https://github.com/mondaycom/vibe/compare/@vibe/expand-collapse@4.0.23...@vibe/expand-collapse@4.0.24) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/expand-collapse
+
+
+
+
+
+## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/expand-collapse@4.0.22...@vibe/expand-collapse@4.0.23) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/expand-collapse
+
+
+
+
+
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/expand-collapse@4.0.21...@vibe/expand-collapse@4.0.22) (2026-12-17)
+
+
+### Bug Fixes
+
+* **style:** rebrand dividers use the layout border ([#3624](https://github.com/mondaycom/vibe/issues/3624)) ([7a18038](https://github.com/mondaycom/vibe/commit/7a180385ef9f59470bbdaeda9a4e0fb319c4f2ba))
+
+
+
+
+
 ## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/expand-collapse@4.0.20...@vibe/expand-collapse@4.0.21) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/expand-collapse

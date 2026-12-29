@@ -3,6 +3,108 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.28](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.27...@vibe/date-picker@4.0.28) (2026-12-28)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.27](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.26...@vibe/date-picker@4.0.27) (2026-12-28)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.26](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.25...@vibe/date-picker@4.0.26) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DatePicker:** add hasDescriptiveNavigationLabels to name the month buttons "Previous month" / "Next month" ([#3663](https://github.com/mondaycom/vibe/issues/3663)) ([8d519d0](https://github.com/mondaycom/vibe/commit/8d519d0ea4e0dcd4302ac1225df9778906de56c1))
+
+
+
+
+
+## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.24...@vibe/date-picker@4.0.25) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.24](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.23...@vibe/date-picker@4.0.24) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.22...@vibe/date-picker@4.0.23) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.21...@vibe/date-picker@4.0.22) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.20...@vibe/date-picker@4.0.21) (2026-12-22)
+
+
+### Bug Fixes
+
+* **DatePicker:** announce the displayed month and name the calendar grid ([#3579](https://github.com/mondaycom/vibe/issues/3579)) ([be930d2](https://github.com/mondaycom/vibe/commit/be930d28fd3b5ffd00c6293329cfddf6f3848ac3))
+
+
+
+
+
+## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.19...@vibe/date-picker@4.0.20) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.19](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.18...@vibe/date-picker@4.0.19) (2026-12-20)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.17...@vibe/date-picker@4.0.18) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.16...@vibe/date-picker@4.0.17) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/date-picker
+
+
+
+
+
 ## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/date-picker@4.0.15...@vibe/date-picker@4.0.16) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/date-picker

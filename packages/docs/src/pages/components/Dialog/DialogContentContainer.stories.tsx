@@ -1,5 +1,5 @@
 import React from "react";
-import { DialogContentContainer, Box } from "@vibe/core";
+import { DialogContentContainer, Box, Heading, Text } from "@vibe/core";
 import { createStoryMetaSettingsDecorator } from "../../../utils/createStoryMetaSettingsDecorator";
 import { createComponentTemplate } from "vibe-storybook-components";
 
@@ -45,6 +45,19 @@ export const Modal = {
   render: () => (
     <DialogContentContainer type="modal">
       <Box margin="medium" padding="medium" />
+    </DialogContentContainer>
+  )
+};
+
+export const WithAccessibleName = {
+  render: () => (
+    <DialogContentContainer type="modal" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <Box margin="medium" padding="medium">
+        <Heading id="dialog-title" type="h3">
+          Share this board
+        </Heading>
+        <Text id="dialog-description">Anyone with the link will be able to view this board.</Text>
+      </Box>
     </DialogContentContainer>
   )
 };

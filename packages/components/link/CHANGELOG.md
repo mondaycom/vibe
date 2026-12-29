@@ -3,6 +3,41 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.19](https://github.com/mondaycom/vibe/compare/@vibe/link@4.0.18...@vibe/link@4.0.19) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/link
+
+
+
+
+
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/link@4.0.17...@vibe/link@4.0.18) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/link
+
+
+
+
+
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/link@4.0.16...@vibe/link@4.0.17) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** Link — id, aria-label, aria-labelledby and aria-describedby default to "" and are always emitted, so every Lin ([#3595](https://github.com/mondaycom/vibe/issues/3595)) ([70916e7](https://github.com/mondaycom/vibe/commit/70916e7ad8502b45bf695ed15ec968324d9f9efd))
+
+
+
+
+
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/link@4.0.15...@vibe/link@4.0.16) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/link
+
+
+
+
+
 ## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/link@4.0.14...@vibe/link@4.0.15) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/link

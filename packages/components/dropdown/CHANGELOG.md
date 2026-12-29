@@ -3,6 +3,97 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.3.0](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.16...@vibe/dropdown@4.3.0) (2026-12-28)
+
+
+### Features
+
+* **BaseItem:** add an aria-label to icon side elements so a meaningful icon (e.g. "Team") reaches screen readers ([#3664](https://github.com/mondaycom/vibe/issues/3664)) ([b8cefc8](https://github.com/mondaycom/vibe/commit/b8cefc80ae878fe65db3b34f4f5953049c8b2c53))
+
+
+
+
+
+## [4.2.16](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.15...@vibe/dropdown@4.2.16) (2026-12-28)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.15](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.14...@vibe/dropdown@4.2.15) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.14](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.13...@vibe/dropdown@4.2.14) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.13](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.12...@vibe/dropdown@4.2.13) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.12](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.11...@vibe/dropdown@4.2.12) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.11](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.10...@vibe/dropdown@4.2.11) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.10](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.9...@vibe/dropdown@4.2.10) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.9](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.8...@vibe/dropdown@4.2.9) (2026-12-20)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.8](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.7...@vibe/dropdown@4.2.8) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
+## [4.2.7](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.6...@vibe/dropdown@4.2.7) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/dropdown
+
+
+
+
+
 ## [4.2.6](https://github.com/mondaycom/vibe/compare/@vibe/dropdown@4.2.5...@vibe/dropdown@4.2.6) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/dropdown

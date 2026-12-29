@@ -99,6 +99,30 @@
     cursor: default;
   }
 
+  .clickableContent {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    cursor: pointer;
+
+    @supports selector(:has(*)) {
+      &:focus-visible {
+        box-shadow: none;
+      }
+    }
+
+    @supports not selector(:has(*)) {
+      @include focus-style-inset;
+    }
+  }
+
+  &:has(> .clickableContent:focus-visible) {
+    @include focus-style-css;
+  }
+
   &.clickable {
     @include clickable;
     &.disabled {

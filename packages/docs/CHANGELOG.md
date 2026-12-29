@@ -3,6 +3,162 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.7.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.5...@vibe/docs@4.7.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* **ColorPicker:** name the colors listbox and expose multi-select ([#3583](https://github.com/mondaycom/vibe/issues/3583)) ([95c02c6](https://github.com/mondaycom/vibe/commit/95c02c6d86489be5e81e38d0066d4d8818de5398))
+
+
+### Features
+
+* **BaseItem:** add an aria-label to icon side elements so a meaningful icon (e.g. "Team") reaches screen readers ([#3664](https://github.com/mondaycom/vibe/issues/3664)) ([b8cefc8](https://github.com/mondaycom/vibe/commit/b8cefc80ae878fe65db3b34f4f5953049c8b2c53))
+
+
+
+
+
+## [4.6.5](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.4...@vibe/docs@4.6.5) (2026-12-28)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.6.4](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.3...@vibe/docs@4.6.4) (2026-12-27)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.6.3](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.2...@vibe/docs@4.6.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DatePicker:** add hasDescriptiveNavigationLabels to name the month buttons "Previous month" / "Next month" ([#3663](https://github.com/mondaycom/vibe/issues/3663)) ([8d519d0](https://github.com/mondaycom/vibe/commit/8d519d0ea4e0dcd4302ac1225df9778906de56c1))
+* **Tabs:** let TabList be named and label each TabPanel by its Tab ([#3660](https://github.com/mondaycom/vibe/issues/3660)) ([2a1da25](https://github.com/mondaycom/vibe/commit/2a1da25b3705a8eaf909e9a02d0f44e3921ef321))
+
+
+
+
+
+## [4.6.2](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.1...@vibe/docs@4.6.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **DialogContentContainer:** omit aria-labelledby/aria-describedby when not provided ([#3656](https://github.com/mondaycom/vibe/issues/3656)) ([6f05807](https://github.com/mondaycom/vibe/commit/6f05807020a0b557c23547631ac5d84c21d15310))
+
+
+
+
+
+## [4.6.1](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.6.0...@vibe/docs@4.6.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **List:** support role="link" rows (keyboard reachable, named, real anchors) ([#3650](https://github.com/mondaycom/vibe/issues/3650)) ([34b4ae1](https://github.com/mondaycom/vibe/commit/34b4ae1045ec254dc6a5c0a3125da971e86a3bad))
+* **TextField:** describe the input with its character count and limit ([#3587](https://github.com/mondaycom/vibe/issues/3587)) ([ba8d858](https://github.com/mondaycom/vibe/commit/ba8d8587709ea8e8b2cf41325b8976b9c5272734))
+
+
+
+
+
+# [4.6.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.5.0...@vibe/docs@4.6.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **a11y:** MenuItem — aria-haspopup is a hardcoded boolean `true` whenever children are present, with no prop to emit "di ([#3582](https://github.com/mondaycom/vibe/issues/3582)) ([5022b99](https://github.com/mondaycom/vibe/commit/5022b996cf0551841bc452e8255073da4e9be4d8))
+
+
+### Features
+
+* **MenuItem:** add shouldPortalSubMenu so submenus escape clipping containers ([#3577](https://github.com/mondaycom/vibe/issues/3577)) ([84bf362](https://github.com/mondaycom/vibe/commit/84bf3622d025b01e218e2451ff340d8326f4981a))
+
+
+
+
+
+# [4.5.0](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.11...@vibe/docs@4.5.0) (2026-12-22)
+
+
+### Features
+
+* **BreadcrumbsBar:** accept aria-label and aria-labelledby to name the navigation landmark ([#3581](https://github.com/mondaycom/vibe/issues/3581)) ([e1fc296](https://github.com/mondaycom/vibe/commit/e1fc29689c2aa76feee9114a92e1404a1ee308b4))
+
+
+
+
+
+## [4.4.11](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.10...@vibe/docs@4.4.11) (2026-12-22)
+
+
+### Bug Fixes
+
+* **DatePicker:** announce the displayed month and name the calendar grid ([#3579](https://github.com/mondaycom/vibe/issues/3579)) ([be930d2](https://github.com/mondaycom/vibe/commit/be930d28fd3b5ffd00c6293329cfddf6f3848ac3))
+
+
+
+
+
+## [4.4.10](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.9...@vibe/docs@4.4.10) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Avatar:** name the focused element and give it a role by default ([#3575](https://github.com/mondaycom/vibe/issues/3575)) ([46db1dd](https://github.com/mondaycom/vibe/commit/46db1ddb4f1368af795d000bd36920b14ccc303c))
+
+
+
+
+
+## [4.4.9](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.8...@vibe/docs@4.4.9) (2026-12-20)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.4.8](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.7...@vibe/docs@4.4.8) (2026-12-20)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.4.7](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.6...@vibe/docs@4.4.7) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.4.6](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.5...@vibe/docs@4.4.6) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
+## [4.4.5](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.4...@vibe/docs@4.4.5) (2026-12-17)
+
+**Note:** Version bump only for package @vibe/docs
+
+
+
+
+
 ## [4.4.4](https://github.com/mondaycom/vibe/compare/@vibe/docs@4.4.3...@vibe/docs@4.4.4) (2026-12-08)
 
 **Note:** Version bump only for package @vibe/docs

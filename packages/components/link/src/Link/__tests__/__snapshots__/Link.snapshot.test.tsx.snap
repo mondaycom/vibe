@@ -3,13 +3,10 @@
 exports[`Link renders correctly > with aria-describedby 1`] = `
 <a
   aria-describedby="aria described by"
-  aria-label=""
-  aria-labelledby=""
   className="link colorPrimary"
   data-testid="link"
   data-vibe="Link"
   href=""
-  id=""
   onClick={[Function]}
   rel="noreferrer"
   target="_blank"
@@ -24,14 +21,11 @@ exports[`Link renders correctly > with aria-describedby 1`] = `
 
 exports[`Link renders correctly > with aria-label 1`] = `
 <a
-  aria-describedby=""
   aria-label="arialabel link"
-  aria-labelledby=""
   className="link colorPrimary"
   data-testid="link"
   data-vibe="Link"
   href=""
-  id=""
   onClick={[Function]}
   rel="noreferrer"
   target="_blank"
@@ -46,14 +40,11 @@ exports[`Link renders correctly > with aria-label 1`] = `
 
 exports[`Link renders correctly > with aria-labelledby 1`] = `
 <a
-  aria-describedby=""
-  aria-label=""
   aria-labelledby="aria label link"
   className="link colorPrimary"
   data-testid="link"
   data-vibe="Link"
   href=""
-  id=""
   onClick={[Function]}
   rel="noreferrer"
   target="_blank"
@@ -68,14 +59,10 @@ exports[`Link renders correctly > with aria-labelledby 1`] = `
 
 exports[`Link renders correctly > with className 1`] = `
 <a
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
   className="link testClassName colorPrimary"
   data-testid="link"
   data-vibe="Link"
   href=""
-  id=""
   onClick={[Function]}
   rel="noreferrer"
   target="_blank"
@@ -90,14 +77,10 @@ exports[`Link renders correctly > with className 1`] = `
 
 exports[`Link renders correctly > with icon 1`] = `
 <a
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
   className="link colorPrimary"
   data-testid="link"
   data-vibe="Link"
   href=""
-  id=""
   onClick={[Function]}
   rel="noreferrer"
   target="_blank"
@@ -120,9 +103,6 @@ exports[`Link renders correctly > with icon 1`] = `
 
 exports[`Link renders correctly > with id 1`] = `
 <a
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
   className="link colorPrimary"
   data-testid="link_TestId"
   data-vibe="Link"
@@ -142,14 +122,10 @@ exports[`Link renders correctly > with id 1`] = `
 
 exports[`Link renders correctly > with right icon 1`] = `
 <a
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
   className="link colorPrimary"
   data-testid="link"
   data-vibe="Link"
   href=""
-  id=""
   onClick={[Function]}
   rel="noreferrer"
   target="_blank"
@@ -172,14 +148,10 @@ exports[`Link renders correctly > with right icon 1`] = `
 
 exports[`Link renders correctly > with text 1`] = `
 <a
-  aria-describedby=""
-  aria-label=""
-  aria-labelledby=""
   className="link colorPrimary"
   data-testid="link"
   data-vibe="Link"
   href=""
-  id=""
   onClick={[Function]}
   rel="noreferrer"
   target="_blank"
