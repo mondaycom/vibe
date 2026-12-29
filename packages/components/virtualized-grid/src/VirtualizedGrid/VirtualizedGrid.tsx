@@ -292,7 +292,7 @@ const VirtualizedGrid = forwardRef(
                 rowCount={calcRowCount}
                 onScroll={onScrollCB}
                 onItemsRendered={onItemsRenderedCB}
-                className={scrollableClassName}
+                className={cx(styles.scrollableContainer, scrollableClassName)}
               >
                 {cellRenderer as unknown as React.ComponentType<GridChildComponentProps>}
               </Grid>

@@ -3,6 +3,7 @@
 .wrapper {
   overflow-y: auto;
   @include scroller();
+  @include focus-style-scroll-area;
   padding: 0;
   margin: 0;
 
@@ -15,6 +16,10 @@
       position: sticky;
       top: 0;
     }
+  }
+
+  &:focus-visible > .groupTitle.sticky {
+    @include focus-style-scroll-area-sticky-title;
   }
 
   > li:not(:last-child) {

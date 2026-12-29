@@ -1,3 +1,5 @@
+@import "~@vibe/style/dist/mixins";
+
 .tableHeader {
   display: grid;
   grid-template-columns: var(--table-grid-template-columns);
@@ -16,6 +18,7 @@
     overflow: auto;
     width: auto;
     scrollbar-width: none;
+    @include focus-style-scroll-area;
 
     &::-webkit-scrollbar {
       display: none;

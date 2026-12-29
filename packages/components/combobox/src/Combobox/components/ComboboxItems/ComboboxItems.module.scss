@@ -2,12 +2,18 @@
 
 .scrollableContainer {
   @include scroller;
+  @include focus-style-scroll-area;
 }
 
 .optionsContainer {
   overflow-x: visible;
   overflow-y: auto;
   margin-top: var(--space-8);
+
+  // The focus ring of the virtualized list, above the sticky category header (10) and below the search (12)
+  &::after {
+    z-index: 11;
+  }
 }
 
 .categoryWithOptions,

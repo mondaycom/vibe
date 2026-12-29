@@ -99,6 +99,55 @@
   }
 }
 
+// For a scroll container, which the browser makes focusable when nothing inside it is.
+// The ring sits on the edge, clear of the content.
+@mixin focus-style-scroll-area() {
+  @include focus-style-native($inset: true);
+
+  @layer vibe-focus {
+    &:focus-visible {
+      --focus-ring-native-edge: calc(-1 * var(--focus-ring-width));
+      outline-offset: var(--focus-ring-native-edge, revert);
+    }
+  }
+}
+
+// For a sticky title while the scroll area around it is focused, as in `.area:focus-visible > .title`.
+// It would cover the ring, so its edges are trimmed to let the ring show.
+// $full-height: also trim the bottom, for a sticky cell that is as tall as the scroll area.
+@mixin focus-style-scroll-area-sticky-title($full-height: false) {
+  @layer vibe-focus {
+    @if $full-height {
+      clip-path: inset(var(--focus-ring-width));
+    } @else {
+      clip-path: inset(var(--focus-ring-width) var(--focus-ring-width) 0);
+    }
+  }
+}
+
+// For the wrapper of a virtualized list (wrapper > AutoSizer > react-window's scroll container).
+// The rows are positioned, so they cover a ring drawn on the scroll container. This draws it above them.
+@mixin focus-style-virtualized-scroll-area($scroll-container) {
+  @layer vibe-focus {
+    position: relative;
+
+    &:has(> * > #{$scroll-container}:focus-visible)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color, var(--primary-color));
+      outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
+    // The wrapper draws the ring, so hide the scroll container's own: with padding between them both would show
+    &:has(> * > #{$scroll-container}:focus-visible) > * > #{$scroll-container} {
+      --focus-ring-native-hidden: calc(0 * var(--focus-ring-width));
+      outline-width: var(--focus-ring-native-hidden, revert);
+    }
+  }
+}
+
 @mixin focus-style-inset($focus-radius: 4px, $shadow-depth: 3px) {
   &:focus-visible,
   &.focus-visible {

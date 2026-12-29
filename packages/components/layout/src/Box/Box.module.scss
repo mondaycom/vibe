@@ -8,6 +8,7 @@
   &.scrollable {
     overflow: auto;
     @include scroller;
+    @include focus-style-scroll-area;
   }
 }
 
