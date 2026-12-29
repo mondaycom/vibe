@@ -253,7 +253,7 @@ const Chips = forwardRef(
         }
       : {
           className: hasClickableContent ? clickableClassName : overrideClassName,
-          "aria-label": hasClickableContent ? undefined : overrideAriaLabel,
+          "aria-label": hasClickableContent ? undefined : ariaLabel,
           style: backgroundColorStyle,
           ref: mergedRef,
           onClick: onClickCallback,
