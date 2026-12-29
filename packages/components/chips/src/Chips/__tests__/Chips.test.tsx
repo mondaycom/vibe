@@ -50,10 +50,10 @@ describe("Chips tests", () => {
       expect(root).toHaveTextContent(label);
     });
 
-    it("Should not add aria-label when it equals the visible label", () => {
+    it("Should keep an explicit aria-label that equals the label", () => {
       render(<Chips label={label} aria-label={label} readOnly />);
 
-      expect(screen.getByTestId(defaultTestId)).not.toHaveAttribute("aria-label");
+      expect(screen.getByTestId(defaultTestId)).toHaveAttribute("aria-label", label);
     });
 
     it("Should not emit an empty aria-label when the label is not a string", () => {
