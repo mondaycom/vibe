@@ -41,34 +41,36 @@ describe("Chips tests", () => {
     expect(onMouseDown.mock.calls.length).toBe(0);
   });
 
-  describe("wrapper aria-label", () => {
-    it("Should keep aria-label on a non-clickable chip's root by default", () => {
+  describe("non-clickable root aria-label", () => {
+    it("Should not repeat the visible label as aria-label", () => {
       render(<Chips label={label} readOnly />);
       const root = screen.getByTestId(defaultTestId);
-      expect(root).toHaveAttribute("aria-label", label);
-      expect(root).not.toHaveAttribute("role");
-    });
 
-    it("Should omit aria-label from a non-clickable chip's root when shouldOmitWrapperAriaLabel is set", () => {
-      render(<Chips label={label} readOnly shouldOmitWrapperAriaLabel />);
-      const root = screen.getByTestId(defaultTestId);
       expect(root).not.toHaveAttribute("aria-label");
-      expect(root).not.toHaveAttribute("role");
       expect(root).toHaveTextContent(label);
     });
 
-    it("Should not emit an empty aria-label when shouldOmitWrapperAriaLabel is set and the label is not a string", () => {
-      render(<Chips label={<span>{label}</span>} readOnly shouldOmitWrapperAriaLabel />);
+    it("Should not add aria-label when it equals the visible label", () => {
+      render(<Chips label={label} aria-label={label} readOnly />);
+
       expect(screen.getByTestId(defaultTestId)).not.toHaveAttribute("aria-label");
     });
 
-    it("Should ignore an explicit aria-label on a non-clickable chip when shouldOmitWrapperAriaLabel is set", () => {
-      render(<Chips label={label} aria-label="Custom" readOnly shouldOmitWrapperAriaLabel />);
+    it("Should not emit an empty aria-label when the label is not a string", () => {
+      render(<Chips label={<span>{label}</span>} readOnly />);
+
       expect(screen.getByTestId(defaultTestId)).not.toHaveAttribute("aria-label");
     });
 
-    it("Should keep the accessible name on a clickable chip's button root when shouldOmitWrapperAriaLabel is set", () => {
-      render(<Chips label={label} onClick={vi.fn()} readOnly shouldOmitWrapperAriaLabel />);
+    it("Should keep an explicit aria-label that differs from the label", () => {
+      render(<Chips label={label} aria-label="Custom" readOnly />);
+
+      expect(screen.getByTestId(defaultTestId)).toHaveAttribute("aria-label", "Custom");
+    });
+
+    it("Should keep the accessible name on a clickable chip's button root", () => {
+      render(<Chips label={label} onClick={vi.fn()} readOnly />);
+
       expect(screen.getByRole("button", { name: label })).toHaveAttribute("aria-label", label);
     });
   });
