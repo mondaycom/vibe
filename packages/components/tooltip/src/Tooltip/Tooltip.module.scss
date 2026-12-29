@@ -10,6 +10,7 @@
   word-break: break-word;
   background-color: var(--inverted-color-background);
   color: var(--text-color-on-inverted);
+  --focus-ring-color: var(--text-color-on-inverted);
   --tooltip-max-width: 240px;
   white-space: pre-wrap;
 
@@ -67,4 +68,5 @@
 .arrow.primary {
   background-color: var(--primary-color);
   color: var(--text-color-on-primary);
+  --focus-ring-color: var(--text-color-on-primary);
 }

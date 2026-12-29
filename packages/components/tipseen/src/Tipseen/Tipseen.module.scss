@@ -39,9 +39,11 @@
       top: var(--space-8);
       inset-inline-end: var(--space-8);
       z-index: 2;
+      --focus-ring-color: currentcolor; /* it can sit on media, not on the tooltip surface */
 
       &.dark {
         color: var(--color-asphalt);
+        --focus-ring-color: var(--fixed-dark-color);
       }
     }
   }

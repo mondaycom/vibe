@@ -1,6 +1,7 @@
 .breadcrumbMenuWrapper {
   display: inline-flex;
   overflow: hidden;
+  --focus-ring-offset: var(--focus-ring-inset-offset); /* clips a ring drawn outside the button */
   list-style-type: none;
   cursor: default;
 }

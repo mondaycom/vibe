@@ -38,6 +38,7 @@
 
 .colorOnInvertedBackground.dot {
   background: var(--placeholder-color);
+  --focus-ring-color: var(--text-color-on-inverted);
 }
 
 .colorOnInvertedBackground.dot.isActive {

@@ -21,7 +21,7 @@
   button {
     &:focus:not(:active),
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--primary-color);
+      box-shadow: var(--focus-ring-shadow, 0 0 0 2px var(--primary-color));
       background: var(--primary-background-color) !important;
     }
   }

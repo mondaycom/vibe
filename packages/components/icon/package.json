@@ -39,6 +39,7 @@
   },
   "dependencies": {
     "@vibe/shared": "4.1.0",
+    "@vibe/style": "4.4.0",
     "classnames": "^2.5.1",
     "dompurify": "^3.4.16",
     "es-toolkit": "^1.39.10",

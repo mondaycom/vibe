@@ -38,6 +38,7 @@
     border: 1px solid transparent;
     padding: 0 var(--space-4);
     border-radius: var(--border-radius-small);
+    @include focus-style-native($inset: true); // the wrapper clips anything drawn outside
 
     &:hover:not(.disabled) {
       border-color: var(--ui-border-color);

@@ -1,5 +1,8 @@
+@import "~@vibe/style/dist/mixins";
+
 .icon {
   position: relative;
+  @include focus-style-native;
 }
 
 .icon:before {

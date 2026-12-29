@@ -97,7 +97,8 @@
       &:focus-visible {
         outline: none;
         .datePickerDayContent {
-          outline: 2px solid var(--accent-color);
+          --day-focus-ring: var(--focus-ring-width) solid var(--focus-ring-color, var(--primary-color));
+          outline: var(--day-focus-ring, 2px solid var(--accent-color));
         }
       }
 

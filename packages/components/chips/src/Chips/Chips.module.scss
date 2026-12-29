@@ -83,6 +83,8 @@
     &.close {
       margin-inline-start: var(--space-4);
       color: var(--primary-text-color);
+      /* The close button is an on-primary button, but the chip surface is light */
+      --focus-ring-color: var(--primary-color);
     }
   }
 
@@ -110,6 +112,7 @@
 
     @supports selector(:has(*)) {
       &:focus-visible {
+        outline: none;
         box-shadow: none;
       }
     }
