@@ -3,14 +3,6 @@ import React from "react";
 import { fireEvent, render, cleanup, screen } from "@testing-library/react";
 import Checkbox from "../Checkbox";
 
-vi.mock("@vibe/shared", async importOriginal => {
-  const actual = await importOriginal();
-  return {
-    ...(actual as object),
-    isFirefox: vi.fn()
-  };
-});
-
 function createCheckboxesVariables() {
   return {
     formName: "myForm",
@@ -278,23 +270,19 @@ describe("Checkbox tests", () => {
       option3Text
     } = createCheckboxesVariables();
 
+    const originalUserAgent = window.navigator.userAgent;
+
     beforeAll(() => {
-      vi.mock("@vibe/shared", async importOriginal => {
-        const actual = await importOriginal();
-        return {
-          ...(actual as object),
-          isFirefox: vi.fn().mockImplementation(() => true)
-        };
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        get: () => "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/115.0"
       });
     });
 
     afterAll(() => {
-      vi.mock("@vibe/shared", async importOriginal => {
-        const actual = await importOriginal();
-        return {
-          ...(actual as object),
-          isFirefox: vi.fn()
-        };
+      Object.defineProperty(window.navigator, "userAgent", {
+        configurable: true,
+        get: () => originalUserAgent
       });
     });
 

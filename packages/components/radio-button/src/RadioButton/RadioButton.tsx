@@ -75,6 +75,11 @@ export interface RadioButtonProps extends VibeComponentProps {
    * ID of element that describe this radio button.
    */
   "aria-describedby"?: string;
+  /**
+   * If true, keeps the label on a single line with ellipsis (dense layouts).
+   * By default labels wrap so long text stays readable at narrow widths (WCAG 1.4.10).
+   */
+  labelEllipsis?: boolean;
 }
 
 const RadioButton = forwardRef(
@@ -96,6 +101,7 @@ const RadioButton = forwardRef(
       retainChildClick = true,
       childrenTabIndex = 0,
       noLabelAnimation = false,
+      labelEllipsis = false,
       "aria-label": ariaLabel,
       "aria-describedby": ariaDescribedby,
       id,
@@ -160,7 +166,8 @@ const RadioButton = forwardRef(
             <Text
               element="span"
               type="text2"
-              className={labelClassName}
+              ellipsis={labelEllipsis}
+              className={cx(styles.label, labelClassName)}
               data-testid={getTestId(ComponentDefaultTestId.RADIO_BUTTON_LABEL, id)}
             >
               {text}
