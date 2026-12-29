@@ -73,7 +73,9 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
           size: size || avatar?.props?.size,
           type: type || avatar?.props?.type,
           className: cx(styles.avatarContainer, avatarClassName),
-          onClick: (event: React.MouseEvent | React.KeyboardEvent) => avatarOnClick(event, avatar.props),
+          ...(avatar?.props?.onClick && {
+            onClick: (event: React.MouseEvent | React.KeyboardEvent) => avatarOnClick(event, avatar.props)
+          }),
           disabled
         });
       }),
