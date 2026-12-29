@@ -18,7 +18,7 @@ export default function useClickOutside({
         return;
       }
 
-      const shouldIgnoreClasses = ignoreClasses && event.target instanceof HTMLElement;
+      const shouldIgnoreClasses = ignoreClasses && event.target instanceof Element;
       if (shouldIgnoreClasses && event.target.closest(ignoreClasses.join(","))) {
         return;
       }

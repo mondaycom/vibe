@@ -41,6 +41,40 @@ describe("Clickable tests", () => {
     expect(onClick.mock.calls.length).toBe(1);
   });
 
+  describe("Space key default action", () => {
+    it("should prevent the default action of Space pressed on the clickable itself", () => {
+      const onClick = vi.fn();
+      const { getByTestId } = renderComponent({ onClick });
+      expect(fireEvent.keyDown(getByTestId(defaultTestId), { key: " " })).toBe(false);
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("should not prevent the default action of Enter", () => {
+      const onClick = vi.fn();
+      const { getByTestId } = renderComponent({ onClick });
+      expect(fireEvent.keyDown(getByTestId(defaultTestId), { key: "Enter" })).toBe(true);
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("should not prevent the default action of Space bubbling from a nested element", () => {
+      const onClick = vi.fn();
+      const { getByLabelText } = render(
+        <Clickable onClick={onClick}>
+          <input aria-label="nested" />
+        </Clickable>
+      );
+      expect(fireEvent.keyDown(getByLabelText("nested"), { key: " " })).toBe(true);
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("should not handle Space when disabled", () => {
+      const onClick = vi.fn();
+      const { getByTestId } = renderComponent({ onClick, disabled: true });
+      expect(fireEvent.keyDown(getByTestId(defaultTestId), { key: " " })).toBe(true);
+      expect(onClick).not.toHaveBeenCalled();
+    });
+  });
+
   describe("a11y", () => {
     it("should add the label", () => {
       const ariaLabel = "Lable Name";

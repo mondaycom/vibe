@@ -1,6 +1,6 @@
 import { vi, describe, it, expect } from "vitest";
 import React from "react";
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import BaseItem from "../BaseItem";
 import { type BaseItemProps, type StartElement, type EndElement, type BaseItemData } from "../BaseItem.types";
 
@@ -200,5 +200,64 @@ describe("with type parameter scenarios", () => {
 
     const { getByTestId } = render(<BaseItem item={complexItem} itemRenderer={typedRenderer} />);
     expect(getByTestId("complex-rendered")).toHaveTextContent("Complex Item (v2): active");
+  });
+});
+
+describe("icon label", () => {
+  const Team = (props: object) => <svg {...props} />;
+
+  it("should add a start icon's label before the item label in the accessible name", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, "aria-label": "Team" } }}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Team Design");
+  });
+
+  it("should add an end icon's label after the item label in the accessible name", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", endElement: { type: "icon", value: Team, "aria-label": "Team" } }}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Design Team");
+  });
+
+  it("should keep an icon without a label decorative", () => {
+    const { getByRole } = render(
+      <BaseItem role="option" item={{ label: "Alice", value: "alice", startElement: { type: "icon", value: Team } }} />
+    );
+    const option = getByRole("option");
+    const icon = option.querySelector("svg");
+    expect(option).toHaveAccessibleName("Alice");
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(icon).not.toHaveAttribute("role");
+    expect(icon).not.toHaveAttribute("tabindex");
+  });
+
+  it("should expose a labelled icon as an image without adding a tab stop", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, "aria-label": "Team" } }}
+      />
+    );
+    const option = getByRole("option");
+    expect(within(option).getByRole("img", { name: "Team" })).toHaveAttribute("tabindex", "-1");
+    expect(option.querySelectorAll("[tabindex]:not([tabindex='-1']), button, a[href], input")).toHaveLength(0);
+  });
+
+  it("should leave a custom itemRenderer in control of the content", () => {
+    const { getByRole } = render(
+      <BaseItem
+        role="option"
+        item={{ label: "Design", value: "design", startElement: { type: "icon", value: Team, "aria-label": "Team" } }}
+        itemRenderer={item => <span>{item.label}</span>}
+      />
+    );
+    expect(getByRole("option")).toHaveAccessibleName("Design");
   });
 });

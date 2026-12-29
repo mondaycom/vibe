@@ -2,7 +2,6 @@ import { BASE_SIZES } from "@vibe/shared";
 import styles from "./TextField.module.scss";
 
 export enum TextFieldAriaLabel {
-  CHAR = "Input char count",
   VALIDATION_TEXT = "Additional helper text"
 }
 

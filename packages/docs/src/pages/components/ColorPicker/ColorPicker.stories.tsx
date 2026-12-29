@@ -22,7 +22,8 @@ const colorPickerTemplate = createComponentTemplate(ColorPicker);
 export const Overview = {
   render: colorPickerTemplate.bind({}),
   args: {
-    id: "overview-color-picker"
+    id: "overview-color-picker",
+    "aria-label": "Item color"
   },
   name: "Overview"
 };
@@ -71,6 +72,7 @@ export const SelectedIcon = {
   render: colorPickerTemplate.bind({}),
   args: {
     id: "multiselect-color-picker",
+    "aria-label": "Label colors",
     isMultiselect: true,
     SelectedIndicatorIcon: Check,
     value: "peach"

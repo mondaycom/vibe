@@ -133,6 +133,112 @@ describe("<MenuItem />", () => {
     expect(labelTextElement).toHaveClass("kindLine");
   });
 
+  describe("shouldPortalSubMenu", () => {
+    const renderMenuWithSubMenu = (shouldPortalSubMenu?: boolean) => {
+      const onClose = vi.fn();
+      const { container } = render(
+        <Menu onClose={onClose}>
+          <MenuItem title="Main Item" isParentMenuVisible hasOpenSubMenu shouldPortalSubMenu={shouldPortalSubMenu}>
+            <Menu tabIndex={0}>
+              <MenuItem title="Sub Item" />
+            </Menu>
+          </MenuItem>
+        </Menu>
+      );
+      return { container, onClose, menuElement: container.querySelector('[role="menu"]') };
+    };
+
+    it("should keep the submenu inside the menu by default", async () => {
+      const { container } = renderMenuWithSubMenu();
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(container.querySelector("[data-popper-placement]")).toBeInTheDocument());
+      expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeNull();
+    });
+
+    it("should move the submenu out of the menu subtree when opted in", async () => {
+      const { container, menuElement } = renderMenuWithSubMenu(true);
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeInTheDocument());
+      const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
+      // The point of the fix: the submenu is no longer inside an ancestor that can clip it.
+      expect(menuElement.contains(subMenu)).toBe(false);
+      expect(container.querySelector("[data-popper-placement]")).toBeNull();
+    });
+
+    it("should point the menu item at its portaled submenu with aria-owns", async () => {
+      const { container } = renderMenuWithSubMenu(true);
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeInTheDocument());
+      const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
+      expect(menuItemElement).toHaveAttribute("aria-owns", subMenu.id);
+    });
+
+    it("should not set aria-owns when the submenu is inline", () => {
+      const { container } = renderMenuWithSubMenu();
+      expect(container.querySelector('[role="menuitem"]')).not.toHaveAttribute("aria-owns");
+    });
+
+    it("should not set aria-owns when the portaled child is not a Menu and will not render", () => {
+      const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const { getByRole } = render(
+        <MenuItem id="item" title={title} shouldPortalSubMenu>
+          <div>Not a menu</div>
+        </MenuItem>
+      );
+      expect(getByRole("menuitem")).not.toHaveAttribute("aria-owns");
+      consoleErrorSpy.mockRestore();
+    });
+
+    it("should not close the owning menu when focus moves into a portaled submenu", async () => {
+      const { container, onClose, menuElement } = renderMenuWithSubMenu(true);
+      const menuItemElement = container.querySelector('[role="menuitem"]');
+      await act(async () => {
+        fireEvent.mouseEnter(menuItemElement);
+      });
+
+      await waitFor(() => expect(document.body.querySelector("[data-vibe-portaled-submenu]")).toBeInTheDocument());
+      const subMenu = document.body.querySelector("[data-vibe-portaled-submenu]");
+
+      await act(async () => {
+        fireEvent.focus(menuItemElement);
+        fireEvent.blur(menuElement, { relatedTarget: subMenu });
+      });
+
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it("should still close the owning menu when focus moves outside it entirely", async () => {
+      const outside = document.createElement("button");
+      document.body.appendChild(outside);
+
+      try {
+        const { container, onClose, menuElement } = renderMenuWithSubMenu(true);
+        const menuItemElement = container.querySelector('[role="menuitem"]');
+
+        await act(async () => {
+          fireEvent.focus(menuItemElement);
+          fireEvent.blur(menuElement, { relatedTarget: outside });
+        });
+
+        expect(onClose).toHaveBeenCalled();
+      } finally {
+        outside.remove();
+      }
+    });
+  });
+
   describe.skip("click", () => {
     it("should call the callback on click", async () => {
       const onClick = vi.fn();
@@ -145,6 +251,72 @@ describe("<MenuItem />", () => {
       });
 
       await waitFor(() => expect(onClick.mock.calls.length).toEqual(1));
+    });
+  });
+
+  describe("aria-haspopup", () => {
+    it("should not set aria-haspopup or aria-expanded without a submenu", () => {
+      const { getByRole } = render(<MenuItem title={title} />);
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).not.toHaveAttribute("aria-haspopup");
+      expect(menuItem).not.toHaveAttribute("aria-expanded");
+    });
+
+    it("should default to aria-haspopup='true' with aria-expanded for a Menu submenu", () => {
+      const { getByRole } = render(
+        <MenuItem title={title}>
+          <Menu>
+            <MenuItem title="Sub Item" />
+          </Menu>
+        </MenuItem>
+      );
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).toHaveAttribute("aria-haspopup", "true");
+      expect(menuItem).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("should use the provided aria-haspopup value over the submenu default", () => {
+      const { getByRole } = render(
+        <MenuItem title={title} aria-haspopup="dialog">
+          <Menu>
+            <MenuItem title="Sub Item" />
+          </Menu>
+        </MenuItem>
+      );
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).toHaveAttribute("aria-haspopup", "dialog");
+      expect(menuItem).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("should set the provided aria-haspopup value on an item without a submenu", () => {
+      const { getByRole } = render(<MenuItem title={title} aria-haspopup="dialog" />);
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).toHaveAttribute("aria-haspopup", "dialog");
+      expect(menuItem).not.toHaveAttribute("aria-expanded");
+    });
+
+    it("should allow suppressing aria-haspopup with false", () => {
+      const { getByRole } = render(
+        <MenuItem title={title} aria-haspopup={false}>
+          <Menu>
+            <MenuItem title="Sub Item" />
+          </Menu>
+        </MenuItem>
+      );
+      expect(getByRole("menuitem")).toHaveAttribute("aria-haspopup", "false");
+    });
+
+    it("should not advertise a popup when the child is not a Menu and will not render", () => {
+      const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const { getByRole } = render(
+        <MenuItem title={title}>
+          <div>Not a menu</div>
+        </MenuItem>
+      );
+      const menuItem = getByRole("menuitem");
+      expect(menuItem).not.toHaveAttribute("aria-haspopup");
+      expect(menuItem).not.toHaveAttribute("aria-expanded");
+      consoleErrorSpy.mockRestore();
     });
   });
 });

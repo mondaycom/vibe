@@ -104,6 +104,75 @@ describe("List", () => {
     });
   });
 
+  describe("link items", () => {
+    it("keeps link items in the roving tabindex", () => {
+      const { getByTestId } = render(
+        <List role="navigation" component="nav">
+          <ListItem data-testid="link-1" role="link" aria-label="First board">
+            1
+          </ListItem>
+          <ListItem data-testid="link-2" role="link" aria-label="Second board">
+            2
+          </ListItem>
+        </List>
+      );
+      expect(getByTestId("link-1")).toHaveAttribute("tabindex", "0");
+      expect(getByTestId("link-2")).toHaveAttribute("tabindex", "-1");
+    });
+
+    it("moves focus between link items with arrow keys", () => {
+      const { getByTestId } = render(
+        <List id="list" role="navigation" component="nav">
+          <ListItem data-testid="link-1" role="link" aria-label="First board">
+            1
+          </ListItem>
+          <ListItem data-testid="link-2" role="link" aria-label="Second board">
+            2
+          </ListItem>
+        </List>
+      );
+      getByTestId("link-1").focus();
+      userEvent.keyboard("{arrowdown}");
+      expect(getByTestId("link-2")).toHaveFocus();
+    });
+
+    it("keeps a link item's own component", () => {
+      const { getByTestId } = render(
+        <List role="list" component="ul">
+          <ListItem data-testid="link-1" component="a" role="link" aria-label="First board">
+            1
+          </ListItem>
+        </List>
+      );
+      expect(getByTestId("link-1").tagName).toBe("A");
+    });
+
+    it("still derives the element from the list for non-link items", () => {
+      const { getByTestId } = render(
+        <List role="list" component="ul">
+          <ListItem data-testid="item-1" component="a" role="listitem">
+            1
+          </ListItem>
+        </List>
+      );
+      expect(getByTestId("item-1").tagName).toBe("LI");
+    });
+
+    it("omits aria-activedescendant when the active item is a link", () => {
+      const { getByRole } = render(
+        <List role="navigation" component="nav">
+          <ListItem id="link-1" role="link" aria-label="First board">
+            1
+          </ListItem>
+          <ListItem id="link-2" role="link" aria-label="Second board" selected>
+            2
+          </ListItem>
+        </List>
+      );
+      expect(getByRole("navigation")).not.toHaveAttribute("aria-activedescendant");
+    });
+  });
+
   describe("custom roles", () => {
     it("List render with a custom role", () => {
       const { getByRole, getAllByRole } = render(

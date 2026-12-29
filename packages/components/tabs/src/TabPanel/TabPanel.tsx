@@ -13,24 +13,32 @@ export interface TabPanelProps extends VibeComponentProps {
    * The index of the tab panel.
    */
   index?: number;
+  /**
+   * The id of the element that labels the tab panel, usually its associated Tab.
+   * Inside TabsContext this defaults to the id of the matching Tab.
+   */
+  "aria-labelledby"?: string;
 }
 
-const TabPanel: FC<TabPanelProps> = forwardRef(({ className, id, children, index, "data-testid": dataTestId }, ref) => {
-  const componentRef = useRef(null);
-  const mergedRef = useMergeRef(ref, componentRef);
+const TabPanel: FC<TabPanelProps> = forwardRef(
+  ({ className, id, children, index, "aria-labelledby": ariaLabelledBy, "data-testid": dataTestId }, ref) => {
+    const componentRef = useRef(null);
+    const mergedRef = useMergeRef(ref, componentRef);
 
-  return (
-    <div
-      key={`${id}_${index}`}
-      ref={mergedRef}
-      className={cx(styles.tabPanelWrapper, className)}
-      id={id}
-      data-testid={dataTestId || getTestId(ComponentDefaultTestId.TAB_PANEL, id)}
-      role="tabpanel"
-    >
-      {children}
-    </div>
-  );
-});
+    return (
+      <div
+        key={`${id}_${index}`}
+        ref={mergedRef}
+        className={cx(styles.tabPanelWrapper, className)}
+        id={id}
+        data-testid={dataTestId || getTestId(ComponentDefaultTestId.TAB_PANEL, id)}
+        role="tabpanel"
+        aria-labelledby={ariaLabelledBy || undefined}
+      >
+        {children}
+      </div>
+    );
+  }
+);
 
 export default TabPanel;
