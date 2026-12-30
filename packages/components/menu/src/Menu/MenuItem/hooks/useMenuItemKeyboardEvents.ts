@@ -1,9 +1,13 @@
 import type React from "react";
 import { useCallback } from "react";
-import { useKeyEvent, keyCodes } from "@vibe/shared";
+import { useKeyEvent, keyCodes, SELECTION_KEYS } from "@vibe/shared";
 import { type CloseMenuOption } from "../../Menu/MenuConstants";
 
-const KEYS = [keyCodes.ENTER, keyCodes.RIGHT_ARROW];
+const KEYS = [...SELECTION_KEYS, keyCodes.RIGHT_ARROW];
+const DOCUMENT_KEYS = [keyCodes.ENTER, keyCodes.RIGHT_ARROW];
+
+const isMenuOrMenuItem = (target: EventTarget | null, menu: HTMLElement | null) =>
+  target === menu || (target instanceof HTMLElement && target.getAttribute("role") === "menuitem");
 
 export default function useMenuItemKeyboardEvents({
   onClick,
@@ -40,13 +44,18 @@ export default function useMenuItemKeyboardEvents({
 }) {
   const onClickCallback = useCallback(
     (event: React.MouseEvent | React.KeyboardEvent) => {
+      const isKeyEvent = event instanceof KeyboardEvent;
+
+      if (isKeyEvent && (event as React.KeyboardEvent).key === keyCodes.SPACE) {
+        if (!isMenuOrMenuItem(event.target, menuRef?.current)) return;
+        event.preventDefault();
+      }
+
       if (!isActive && !isMouseEnter) return;
       if (!setActiveItemIndex || !setSubMenuIsOpenByIndex) {
         console.error("MenuItem must be a first level child of a menu");
         return;
       }
-
-      const isKeyEvent = event instanceof KeyboardEvent;
 
       if (isActive && hasChildren) {
         setActiveItemIndex(index);
@@ -105,6 +114,7 @@ export default function useMenuItemKeyboardEvents({
       disabled,
       index,
       closeMenu,
+      menuRef,
       isMouseEnterMenuItem,
       isMouseEnterIconButton
     ]
@@ -113,7 +123,7 @@ export default function useMenuItemKeyboardEvents({
   const onKeyboardClick = useCallback((event: React.KeyboardEvent) => onClickCallback(event), [onClickCallback]);
 
   useKeyEvent({
-    keys: KEYS,
+    keys: useDocumentEventListeners ? DOCUMENT_KEYS : KEYS,
     callback: onKeyboardClick,
     ref: useDocumentEventListeners ? undefined : menuRef
   });

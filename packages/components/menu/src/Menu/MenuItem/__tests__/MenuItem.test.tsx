@@ -3,6 +3,7 @@ import React from "react";
 import { render, waitFor, fireEvent, act, within } from "@testing-library/react";
 import MenuItem from "../MenuItem";
 import Menu from "../../Menu/Menu";
+import MenuGridItem from "../../MenuGridItem/MenuGridItem";
 import { Label } from "@vibe/label";
 
 const title = "Menu Item";
@@ -236,6 +237,203 @@ describe("<MenuItem />", () => {
       } finally {
         outside.remove();
       }
+    });
+  });
+
+  describe("keyboard activation", () => {
+    const activateFirstItem = async (target: HTMLElement) => {
+      await act(async () => {
+        fireEvent.keyDown(target, { key: "ArrowDown" });
+      });
+    };
+
+    it("should call the callback when Space is pressed on the active item", async () => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} />
+        </Menu>
+      );
+      const menuElement = getByRole("menu");
+      await activateFirstItem(menuElement);
+
+      await act(async () => {
+        fireEvent.keyDown(menuElement, { key: " " });
+      });
+
+      await waitFor(() => expect(onClick).toHaveBeenCalledTimes(1));
+    });
+
+    it("should prevent the default page scroll when Space activates the active item", async () => {
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={vi.fn()} />
+        </Menu>
+      );
+      const menuElement = getByRole("menu");
+      await activateFirstItem(menuElement);
+
+      let notPrevented: boolean;
+      await act(async () => {
+        notPrevented = fireEvent.keyDown(menuElement, { key: " " });
+      });
+
+      expect(notPrevented).toBe(false);
+    });
+
+    it("should still call the callback when Enter is pressed on the active item", async () => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} />
+        </Menu>
+      );
+      const menuElement = getByRole("menu");
+      await activateFirstItem(menuElement);
+
+      await act(async () => {
+        fireEvent.keyDown(menuElement, { key: "Enter" });
+      });
+
+      await waitFor(() => expect(onClick).toHaveBeenCalledTimes(1));
+    });
+
+    it("should not call the callback when Space is pressed on a disabled item", async () => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} disabled />
+        </Menu>
+      );
+      const menuElement = getByRole("menu");
+      await activateFirstItem(menuElement);
+
+      await act(async () => {
+        fireEvent.keyDown(menuElement, { key: " " });
+      });
+
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it("should open the submenu when Space is pressed on an item with children", async () => {
+      const { getByRole, container } = render(
+        <Menu>
+          <MenuItem title="Main Item">
+            <Menu>
+              <MenuItem title="Sub Item" />
+            </Menu>
+          </MenuItem>
+        </Menu>
+      );
+      const menuElement = getByRole("menu");
+      await activateFirstItem(menuElement);
+
+      await act(async () => {
+        fireEvent.keyDown(menuElement, { key: " " });
+      });
+
+      await waitFor(() => expect(container.querySelector("[data-popper-placement]")).toBeVisible());
+    });
+
+    it("should not treat a space typed into a field inside the menu as activation", async () => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} />
+          <MenuGridItem>
+            <input aria-label="Filter" />
+          </MenuGridItem>
+        </Menu>
+      );
+      const menuElement = getByRole("menu");
+      await activateFirstItem(menuElement);
+      const input = getByRole("textbox", { name: "Filter" });
+
+      let notPrevented: boolean;
+      await act(async () => {
+        notPrevented = fireEvent.keyDown(input, { key: " " });
+      });
+
+      expect(onClick).not.toHaveBeenCalled();
+      expect(notPrevented).toBe(true);
+    });
+
+    it("should prevent the default page scroll when Space is pressed on the menu with no active item", async () => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} />
+        </Menu>
+      );
+
+      let notPrevented: boolean;
+      await act(async () => {
+        notPrevented = fireEvent.keyDown(getByRole("menu"), { key: " " });
+      });
+
+      expect(onClick).not.toHaveBeenCalled();
+      expect(notPrevented).toBe(false);
+    });
+
+    it.each([
+      ["a select", <select aria-label="Field" key="field" />, "combobox"],
+      ["an element with role textbox", <div role="textbox" aria-label="Field" tabIndex={0} key="field" />, "textbox"],
+      ["a button", <button type="button" aria-label="Field" key="field" />, "button"],
+      ["a link", <a href="#field" aria-label="Field" key="field" />, "link"]
+    ])("should not treat Space pressed on %s inside the menu as activation", async (_name, field, role) => {
+      const onClick = vi.fn();
+      const { getByRole, getAllByRole } = render(
+        <Menu>
+          <MenuItem title={title} onClick={onClick} />
+          <MenuGridItem>{field}</MenuGridItem>
+        </Menu>
+      );
+      await activateFirstItem(getByRole("menu"));
+      fireEvent.mouseEnter(getAllByRole("menuitem")[0]);
+
+      let notPrevented: boolean;
+      await act(async () => {
+        notPrevented = fireEvent.keyDown(getByRole(role, { name: "Field" }), { key: " " });
+      });
+
+      expect(onClick).not.toHaveBeenCalled();
+      expect(notPrevented).toBe(true);
+    });
+
+    describe("useDocumentEventListeners", () => {
+      it("should leave Space to the focused element, since the menu does not own focus", async () => {
+        const onClick = vi.fn();
+        render(
+          <Menu useDocumentEventListeners>
+            <MenuItem title={title} onClick={onClick} />
+          </Menu>
+        );
+        await activateFirstItem(document.body);
+
+        let notPrevented: boolean;
+        await act(async () => {
+          notPrevented = fireEvent.keyDown(document.body, { key: " " });
+        });
+
+        expect(onClick).not.toHaveBeenCalled();
+        expect(notPrevented).toBe(true);
+      });
+
+      it("should still call the callback on Enter", async () => {
+        const onClick = vi.fn();
+        render(
+          <Menu useDocumentEventListeners>
+            <MenuItem title={title} onClick={onClick} />
+          </Menu>
+        );
+        await activateFirstItem(document.body);
+
+        await act(async () => {
+          fireEvent.keyDown(document.body, { key: "Enter" });
+        });
+
+        await waitFor(() => expect(onClick).toHaveBeenCalledTimes(1));
+      });
     });
   });
 
