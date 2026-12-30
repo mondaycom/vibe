@@ -12,6 +12,8 @@ import {
 import { useBaseListFocus } from "./hooks/useBaseListFocus";
 import { useBaseListKeyboard } from "./hooks/useBaseListKeyboard";
 import { getChildRole, getItemComponentType, getItemId, isListItem } from "./utils/baseListUtils";
+import BaseListGroup from "../BaseListGroup/BaseListGroup";
+import { type BaseListGroupProps } from "../BaseListGroup/BaseListGroup.types";
 import styles from "./BaseList.module.scss";
 
 const BaseList = forwardRef(
@@ -70,7 +72,9 @@ const BaseList = forwardRef(
       const childArray = React.Children.toArray(children) as ReactElement[];
       childrenRefs.current = childrenRefs.current.slice(0, childArray.length);
 
-      return childArray.map((child, index) => {
+      let itemIndex = 0;
+      const enrichItem = (child: ReactElement) => {
+        const index = itemIndex++;
         if (!React.isValidElement(child)) {
           return child;
         }
@@ -103,6 +107,18 @@ const BaseList = forwardRef(
             {child}
           </BaseListItemProvider>
         );
+      };
+
+      return childArray.map((child, childIndex) => {
+        if (!React.isValidElement(child) || child.type !== BaseListGroup) {
+          return enrichItem(child);
+        }
+        const groupProps = child.props as BaseListGroupProps;
+        return React.cloneElement(child as ReactElement<BaseListGroupProps>, {
+          id: groupProps.id || `${id}-group-${childIndex}`,
+          component: getItemComponentType(as),
+          children: (React.Children.toArray(groupProps.children) as ReactElement[]).map(enrichItem)
+        });
       });
     }, [children, as, focusIndex, id, role, size, childrenRefs]);
 

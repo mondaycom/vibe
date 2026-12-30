@@ -24,6 +24,8 @@ import {
 import { VirtualizedListItems } from "./VirtualizedListItems/VirtualizedListItems";
 import { type ListItemProps } from "../ListItem/ListItem";
 import { type ListTitleProps } from "../ListTitle/ListTitle";
+import ListGroup from "../ListGroup/ListGroup";
+import { type ListGroupProps } from "../ListGroup/ListGroup.types";
 import { type ListElement } from "./List.types";
 import { ListContext } from "./utils/ListContext";
 import {
@@ -55,9 +57,12 @@ export interface ListProps extends VibeComponentProps {
    */
   "aria-controls"?: AriaAttributes["aria-controls"];
   /**
-   * The child elements inside the list.
+   * The child elements inside the list. Use ListGroup to split items into labelled groups that share one
+   * keyboard navigation sequence. ListGroup isn't supported with `renderOnlyVisibleItems`.
    */
-  children?: ReactElement<ListItemProps | ListTitleProps> | ReactElement<ListItemProps | ListTitleProps>[];
+  children?:
+    | ReactElement<ListItemProps | ListTitleProps | ListGroupProps>
+    | ReactElement<ListItemProps | ListTitleProps | ListGroupProps>[];
   /**
    * If true, uses a virtualized list to render only visible items for performance optimization.
    */
@@ -139,6 +144,10 @@ const List = forwardRef(
     });
 
     useEffect(() => {
+      // Item ids derive from overrideId, which useListId resolves only after the first render.
+      if (!overrideId) {
+        return;
+      }
       const selectedItemIndex = childrenRefs.current.findIndex(
         child => child instanceof HTMLElement && isListItem(child) && child?.getAttribute("aria-selected") === "true"
       );
@@ -150,7 +159,7 @@ const List = forwardRef(
           updateFocusedItem(getListItemIdByIndex(childrenRefs, firstFocusableIndex));
         }
       }
-    }, [updateFocusedItem]);
+    }, [updateFocusedItem, overrideId]);
 
     const overrideChildren = useMemo(() => {
       let override: ReactElement | ReactElement[] = Array.isArray(children) ? children : [children];
@@ -158,7 +167,9 @@ const List = forwardRef(
         override = <VirtualizedListItems>{override}</VirtualizedListItems>;
       } else {
         childrenRefs.current = childrenRefs.current.slice(0, override.length);
-        override = React.Children.map(override, (child, index) => {
+        let itemIndex = 0;
+        const enrichItem = (child: ReactElement) => {
+          const index = itemIndex++;
           if (!React.isValidElement(child)) {
             return child;
           }
@@ -177,6 +188,17 @@ const List = forwardRef(
                 ? childProps.component
                 : getListItemComponentType(component),
             role: childProps.role
+          });
+        };
+        override = React.Children.map(override, (child, childIndex) => {
+          if (!React.isValidElement(child) || child.type !== ListGroup) {
+            return enrichItem(child);
+          }
+          const groupProps = child.props as ListGroupProps;
+          return React.cloneElement(child as ReactElement<ListGroupProps>, {
+            id: groupProps.id || `${overrideId}-group-${childIndex}`,
+            component: getListItemComponentType(component),
+            children: React.Children.map(groupProps.children, enrichItem)
           });
         });
       }
