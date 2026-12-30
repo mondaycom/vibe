@@ -24,6 +24,12 @@ export interface ModalProps extends VibeComponentProps {
    */
   size?: ModalSize;
   /**
+   * If true, clamps the modal width to the viewport (with gutters) so large sizes
+   * stay fully visible at narrow widths / zoom (WCAG 1.4.4, 1.4.10).
+   * Defaults to false so existing layouts keep fixed px widths until teams opt in.
+   */
+  isWidthResponsive?: boolean;
+  /**
    * Theme color for the close button.
    */
   closeButtonTheme?: ModalTopActionsProps["theme"];
