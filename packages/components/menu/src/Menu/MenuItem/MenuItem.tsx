@@ -11,6 +11,7 @@ import MenuItemIcon from "./components/MenuItemIcon/MenuItemIcon";
 import { type TooltipPositions } from "@vibe/tooltip";
 import { type SubmenuPosition } from "./MenuItem.types";
 import { Flex } from "@vibe/layout";
+import { Info } from "@vibe/icons";
 
 export interface MenuItemProps extends VibeComponentProps {
   /**
@@ -53,6 +54,12 @@ export interface MenuItemProps extends VibeComponentProps {
    * If true, the menu item is disabled.
    */
   disabled?: boolean;
+  /**
+   * If true with `disabled`, the item stays in keyboard navigation, announces as disabled,
+   * shows a focus ring, and a non-colour Info cue. Activation and submenu open stay blocked.
+   * Default keeps current skip-disabled keyboard behavior.
+   */
+  accessibleDisabled?: boolean;
   /**
    * The reason for disabling the item, shown in a tooltip.
    */
@@ -200,6 +207,7 @@ const MenuItem = forwardRef(
       iconType,
       iconBackgroundColor,
       disabled = false,
+      accessibleDisabled = false,
       disableReason,
       selected = false,
       key,
@@ -213,6 +221,7 @@ const MenuItem = forwardRef(
     ref: ForwardedRef<HTMLElement>
   ) => {
     const titleRef = useRef();
+    const isAccessibleDisabled = disabled && accessibleDisabled;
 
     const isTitleHoveredAndOverflowing = useIsOverflowing({ ref: titleRef });
     const shouldShowTooltip = isTitleHoveredAndOverflowing || disabled || tooltipContent;
@@ -246,6 +255,7 @@ const MenuItem = forwardRef(
           subMenu={children}
           className={className}
           disabled={disabled}
+          accessibleDisabled={accessibleDisabled}
           selected={selected}
           {...baseMenuProps}
         >
@@ -273,6 +283,9 @@ const MenuItem = forwardRef(
                 isRightIcon={true}
                 wrapperClassName={rightIconWrapperClassName}
               />
+            )}
+            {isAccessibleDisabled && (
+              <MenuItemIcon icon={Info} type="svg" disabled={disabled} selected={false} isRightIcon />
             )}
             {renderLabel}
           </Flex>

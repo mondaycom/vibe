@@ -45,6 +45,9 @@ export default function useMenuItemKeyboardEvents({
         console.error("MenuItem must be a first level child of a menu");
         return;
       }
+      // Block activation and submenu open for disabled items (including accessibleDisabled).
+      // Without this, ArrowRight/Enter can set hasOpenSubMenu and trap keyboard navigation.
+      if (disabled) return;
 
       const isKeyEvent = event instanceof KeyboardEvent;
 

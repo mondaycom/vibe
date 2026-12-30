@@ -319,4 +319,55 @@ describe("<MenuItem />", () => {
       consoleErrorSpy.mockRestore();
     });
   });
+
+  describe("accessibleDisabled", () => {
+    it("sets aria-disabled on disabled items", () => {
+      const { getByRole } = render(<MenuItem title={title} disabled />);
+      expect(getByRole("menuitem")).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("does not call onClick when accessibleDisabled item is activated", () => {
+      const onClick = vi.fn();
+      const { getByRole } = render(
+        <MenuItem
+          title={title}
+          disabled
+          accessibleDisabled
+          onClick={onClick}
+          index={0}
+          activeItemIndex={0}
+          setActiveItemIndex={vi.fn()}
+          setSubMenuIsOpenByIndex={vi.fn()}
+          closeMenu={vi.fn()}
+        />
+      );
+      fireEvent.click(getByRole("menuitem"));
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it("does not open a submenu when accessibleDisabled parent is activated", () => {
+      const setSubMenuIsOpenByIndex = vi.fn();
+      const { getByRole, queryByText } = render(
+        <MenuItem
+          title="Main Item"
+          disabled
+          accessibleDisabled
+          index={0}
+          activeItemIndex={0}
+          isParentMenuVisible
+          setActiveItemIndex={vi.fn()}
+          setSubMenuIsOpenByIndex={setSubMenuIsOpenByIndex}
+          closeMenu={vi.fn()}
+        >
+          <Menu>
+            <MenuItem title="Sub Item" />
+          </Menu>
+        </MenuItem>
+      );
+      fireEvent.click(getByRole("menuitem"));
+      fireEvent.keyDown(getByRole("menuitem"), { key: "ArrowRight" });
+      expect(setSubMenuIsOpenByIndex).not.toHaveBeenCalled();
+      expect(queryByText("Sub Item")).toBeFalsy();
+    });
+  });
 });

@@ -2,6 +2,7 @@
 
 exports[`Snapshots > renders correctly when disabled 1`] = `
 <li
+  aria-disabled={true}
   aria-selected={false}
   className="typography primary start singleLineEllipsis text text2Normal item disabled"
   data-testid="menu-item"

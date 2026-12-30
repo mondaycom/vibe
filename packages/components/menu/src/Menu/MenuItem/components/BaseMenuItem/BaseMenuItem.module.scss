@@ -30,6 +30,12 @@
         @include focus-style-css();
       }
     }
+
+    // Opt-in: focusable disabled items show the ring without the hover fill.
+    // After #3626 merges, rebase to focus-style-css($inset-outline: true).
+    &.accessibleDisabled:not(:hover):not(.initialSelected) {
+      @include focus-style-css();
+    }
   }
 
   &.selected:not(.disabled) {

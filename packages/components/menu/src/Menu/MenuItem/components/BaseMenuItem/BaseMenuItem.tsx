@@ -19,6 +19,7 @@ const BaseMenuItem = forwardRef(
       className,
       menuRef,
       disabled = false,
+      accessibleDisabled = false,
       selected = false,
       onClick,
       activeItemIndex = -1,
@@ -47,6 +48,7 @@ const BaseMenuItem = forwardRef(
   ) => {
     const isActive = activeItemIndex === index;
     const isSubMenuOpen = isActive && hasOpenSubMenu;
+    const isAccessibleDisabled = disabled && accessibleDisabled;
     const shouldShowSubMenu = !disabled && Boolean(subMenu) && isParentMenuVisible && isSubMenuOpen;
     // MenuItemSubMenu renders nothing for a non-Menu child, so it must not be announced as a popup
     const hasValidSubMenu = Boolean(subMenu?.type?.isMenu);
@@ -130,6 +132,7 @@ const BaseMenuItem = forwardRef(
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_ITEM, index)}
         className={cx(styles.item, className, {
           [styles.disabled]: disabled,
+          [styles.accessibleDisabled]: isAccessibleDisabled,
           [styles.focused]: isActive,
           [styles.selected]: selected,
           [styles.initialSelected]: isInitialSelectedState,
@@ -138,6 +141,7 @@ const BaseMenuItem = forwardRef(
         ref={mergedRef}
         onClick={onClickCallback}
         role="menuitem"
+        aria-disabled={disabled || undefined}
         aria-selected={isActive}
         onMouseLeave={onMouseLeave}
         onMouseEnter={onMouseEnter}

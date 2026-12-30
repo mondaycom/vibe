@@ -16,6 +16,13 @@ describe("isMenuChildSelectable utility function", () => {
       const isDisabledMenuItemSelectable = isMenuChildSelectable(React.createElement(MenuItem, { disabled: true }));
       expect(isDisabledMenuItemSelectable).toBe(false);
     });
+
+    it("should return true for disabled MenuItem with accessibleDisabled", () => {
+      const isAccessibleDisabledSelectable = isMenuChildSelectable(
+        React.createElement(MenuItem, { disabled: true, accessibleDisabled: true })
+      );
+      expect(isAccessibleDisabledSelectable).toBe(true);
+    });
   });
 
   describe("with non-selectable child", () => {
