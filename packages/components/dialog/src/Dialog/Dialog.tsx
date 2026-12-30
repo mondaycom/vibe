@@ -29,6 +29,21 @@ import styles from "./Dialog.module.scss";
 import { type DialogTriggerEvent, type DialogEvent, type DialogProps } from "./Dialog.types";
 import { LayerContext, LayerProvider } from "@vibe/layer";
 
+const DIALOG_CONTENT_WRAPPER_CLASS = "monday-style-dialog-content-wrapper";
+let escapeKeyDownWasHandled = false;
+if (isClient()) {
+  document.addEventListener(
+    "keydown",
+    event => {
+      if (event.key === "Escape") escapeKeyDownWasHandled = true;
+    },
+    true
+  );
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") escapeKeyDownWasHandled = false;
+  });
+}
+
 function Dialog({
   // Core props
   id,
@@ -400,6 +415,9 @@ function Dialog({
     [onContextMenuProp, onContextMenu]
   );
 
+  const isTargetInOwnContent = (target: EventTarget | null) =>
+    target instanceof Element && target.closest(`.${DIALOG_CONTENT_WRAPPER_CLASS}`) === containerRef.current;
+
   // Document-level keyboard handler using stable ref pattern
   // Must handle Escape, Tab, and Enter at document level to match old behavior
   const closeDialogOnEscapeRef = useRef<(event: KeyboardEvent) => void>();
@@ -408,6 +426,7 @@ function Dialog({
 
     switch (event.key) {
       case "Escape":
+        if (escapeKeyDownWasHandled && !isTargetInOwnContent(event.target)) break;
         hideDialogIfNeeded(event, "esckey");
         break;
       case "Tab":

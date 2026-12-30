@@ -1,7 +1,7 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import userEvent from "@testing-library/user-event";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import Dialog, { type DialogProps } from "../Dialog";
 
 function renderVisibleDialogOnMount(dialogProps: DialogProps) {
@@ -10,6 +10,19 @@ function renderVisibleDialogOnMount(dialogProps: DialogProps) {
 
 function renderDialogOnMount(dialogProps: DialogProps) {
   return render(<Dialog {...dialogProps} />);
+}
+
+function EscapeHandlingField() {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const field = ref.current;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") event.stopPropagation();
+    };
+    field.addEventListener("keydown", onKeyDown);
+    return () => field.removeEventListener("keydown", onKeyDown);
+  }, []);
+  return <input ref={ref} aria-label="Inner field" />;
 }
 
 describe("Dialog tests", () => {
@@ -204,6 +217,59 @@ describe("Dialog tests", () => {
       vi.runAllTimers();
 
       await waitFor(() => expect(screen.queryByText("Press Escape")).not.toBeInTheDocument());
+    });
+
+    function pressEscape(target: Element) {
+      act(() => {
+        fireEvent.keyDown(target, { key: "Escape" });
+      });
+      act(() => {
+        fireEvent.keyUp(target, { key: "Escape" });
+      });
+      vi.runAllTimers();
+    }
+
+    it("should hide only the inner dialog when an element in it handled the Escape keydown", async () => {
+      render(
+        <Dialog
+          shouldShowOnMount
+          hideTrigger={["esckey"]}
+          content={
+            <div>
+              <span>Outer content</span>
+              <Dialog shouldShowOnMount hideTrigger={["esckey"]} content={<EscapeHandlingField />}>
+                <button type="button">Inner toggle</button>
+              </Dialog>
+            </div>
+          }
+        >
+          <button type="button">Outer toggle</button>
+        </Dialog>
+      );
+      vi.runAllTimers();
+      const field = await screen.findByLabelText("Inner field");
+
+      pressEscape(field);
+
+      await waitFor(() => expect(screen.queryByLabelText("Inner field")).not.toBeInTheDocument());
+      expect(screen.getByText("Outer content")).toBeInTheDocument();
+
+      pressEscape(screen.getByText("Inner toggle"));
+
+      await waitFor(() => expect(screen.queryByText("Outer content")).not.toBeInTheDocument());
+    });
+
+    it("should still hide the dialog when an element in its own content handled the Escape keydown", async () => {
+      render(
+        <Dialog shouldShowOnMount hideTrigger={["esckey"]} content={<EscapeHandlingField />}>
+          <button type="button">Toggle</button>
+        </Dialog>
+      );
+      vi.runAllTimers();
+
+      pressEscape(await screen.findByLabelText("Inner field"));
+
+      await waitFor(() => expect(screen.queryByLabelText("Inner field")).not.toBeInTheDocument());
     });
 
     it("should trigger enter event on Enter key", async () => {
