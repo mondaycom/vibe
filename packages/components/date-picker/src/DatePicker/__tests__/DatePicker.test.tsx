@@ -122,11 +122,20 @@ describe("DatePicker tests", () => {
     expect(selectedDay).toHaveAttribute("aria-selected", "true");
   });
 
-  it("should not select outside-month days", () => {
+  it("keeps outside-month days selectable by default", () => {
+    const date = new Date(1992, 1, 15);
+    const { container } = renderDatePicker({ date });
+
+    const outsideDay = container.querySelector(".datePickerDayOutside");
+    expect(outsideDay).toBeTruthy();
+    expect(outsideDay).not.toHaveAttribute("disabled");
+  });
+
+  it("should not select outside-month days when areOutsideDaysDisabled is true", () => {
     // Feb 1992 starts mid-week, so January days appear as outside cells
     const date = new Date(1992, 1, 15);
     const onDateChange = vi.fn();
-    const { container } = renderDatePicker({ date, onDateChange });
+    const { container } = renderDatePicker({ date, onDateChange, areOutsideDaysDisabled: true });
 
     const outsideDay = container.querySelector(".datePickerDayOutside");
     expect(outsideDay).toBeTruthy();

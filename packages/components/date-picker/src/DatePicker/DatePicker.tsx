@@ -56,6 +56,7 @@ const DatePicker: FC<DatePickerProps> = ({
   firstDayOfWeek = 0,
   showWeekNumber,
   isDateDisabled,
+  areOutsideDaysDisabled = false,
   locale,
   nextButtonAriaLabel = "Next",
   prevButtonAriaLabel = "Previous",
@@ -146,16 +147,16 @@ const DatePicker: FC<DatePickerProps> = ({
     [dayClassName]
   );
 
-  // Outside-month days stay visible for calendar shape but are not operable.
-  // Muted (--disabled-text-color) is then exempt from 4.5:1 operable contrast.
+  // Opt-in: outside-month days stay visible but are not operable, so muted
+  // (--disabled-text-color) is exempt from 4.5:1 operable contrast (WCAG 1.4.3).
   const isDayDisabled = useCallback(
     (day: Date) => {
-      if (!isSameMonth(day, displayMonth)) {
+      if (areOutsideDaysDisabled && !isSameMonth(day, displayMonth)) {
         return true;
       }
       return isDateDisabled?.(day) ?? false;
     },
-    [displayMonth, isDateDisabled]
+    [areOutsideDaysDisabled, displayMonth, isDateDisabled]
   );
 
   return (
@@ -178,7 +179,7 @@ const DatePicker: FC<DatePickerProps> = ({
                   mode={mode as "single"} // cast to avoid type errors from ReactDatePicker
                   required
                   weekStartsOn={firstDayOfWeek}
-                  disabled={isDayDisabled}
+                  disabled={areOutsideDaysDisabled || isDateDisabled ? isDayDisabled : undefined}
                   selected={selected as Date} // cast to avoid type errors from ReactDatePicker
                   onSelect={onPickerDateChange}
                   month={displayMonth}
