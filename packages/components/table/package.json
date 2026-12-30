@@ -51,7 +51,7 @@
     "@vibe/typography": "4.0.31",
     "@vibe/virtualized-list": "4.0.13",
     "classnames": "^2.5.1",
-    "es-toolkit": "^1.39.10",
+    "es-toolkit": "^1.53.1",
     "react-virtualized-auto-sizer": "^1.0.7",
     "react-window": "^1.8.7"
   },

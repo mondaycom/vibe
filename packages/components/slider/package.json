@@ -47,7 +47,7 @@
     "@vibe/tooltip": "4.0.31",
     "@vibe/typography": "4.0.31",
     "classnames": "^2.5.1",
-    "es-toolkit": "^1.39.10"
+    "es-toolkit": "^1.53.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.6",
