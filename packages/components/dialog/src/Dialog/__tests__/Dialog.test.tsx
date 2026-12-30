@@ -481,4 +481,25 @@ describe("Dialog tests", () => {
       expect(onDialogDidHideMock).toBeCalled();
     });
   });
+
+  describe("constrainToViewport", () => {
+    it("does not apply constrained class by default", async () => {
+      renderVisibleDialogOnMount({
+        content: <div>Dialog</div>,
+        "data-testid": "dialog-clamp"
+      });
+      const wrapper = await screen.findByTestId("dialog-clamp");
+      expect(wrapper.className).not.toMatch(/constrained/);
+    });
+
+    it("applies constrained class when constrainToViewport is true", async () => {
+      renderVisibleDialogOnMount({
+        content: <div>Dialog</div>,
+        constrainToViewport: true,
+        "data-testid": "dialog-clamp"
+      });
+      const wrapper = await screen.findByTestId("dialog-clamp");
+      expect(wrapper.className).toMatch(/constrained/);
+    });
+  });
 });

@@ -251,4 +251,10 @@ export interface DialogProps extends VibeComponentProps {
    * inside another Dialog, ensuring proper z-index stacking and click-outside behavior.
    */
   enableNestedDialogLayer?: boolean;
+  /**
+   * If true, clamps dialog content to the available viewport (or clipping ancestor) size
+   * so it can scroll instead of overflowing. Default keeps current unbounded sizing.
+   * Prefer portaled submenus (`shouldPortalSubMenu`) when using this with nested menus.
+   */
+  constrainToViewport?: boolean;
 }

@@ -6,12 +6,15 @@ import {
   offset,
   flip,
   shift,
+  size,
   hide,
   arrow as arrowMiddleware,
   autoUpdate,
   type Placement,
   type Middleware
 } from "@floating-ui/react-dom";
+
+const VIEWPORT_PADDING = 8;
 import { isFunction } from "es-toolkit";
 import {
   chainFunctions,
@@ -80,7 +83,8 @@ function Dialog({
   hideWhenReferenceHidden = false,
   shouldCallbackOnMount = false,
   observeContentResize = false,
-  enableNestedDialogLayer = true
+  enableNestedDialogLayer = true,
+  constrainToViewport = false
 }: DialogProps) {
   const [isOpenState, setIsOpenState] = useState(shouldShowOnMount);
   const [preventAnimation, setPreventAnimation] = useState(false);
@@ -126,10 +130,31 @@ function Dialog({
 
     // Core positioning middleware - skip if user provided their own
     if (!hasCustomFlip) {
-      middlewareList.push(flip());
+      middlewareList.push(
+        flip(constrainToViewport ? { fallbackAxisSideDirection: "start", padding: VIEWPORT_PADDING } : undefined)
+      );
     }
     if (!hasCustomShift) {
-      middlewareList.push(shift());
+      middlewareList.push(shift(constrainToViewport ? { padding: VIEWPORT_PADDING } : undefined));
+    }
+
+    const hasCustomSize = validMiddleware.some(m => m.name === "size");
+    if (constrainToViewport && !hasCustomSize) {
+      middlewareList.push(
+        size({
+          padding: VIEWPORT_PADDING,
+          apply({ availableWidth, availableHeight, elements }) {
+            elements.floating.style.setProperty(
+              "--dialog-available-width",
+              `${Math.max(0, availableWidth)}px`
+            );
+            elements.floating.style.setProperty(
+              "--dialog-available-height",
+              `${Math.max(0, availableHeight)}px`
+            );
+          }
+        })
+      );
     }
 
     // Add user-provided middleware
@@ -146,7 +171,15 @@ function Dialog({
     }
 
     return middlewareList;
-  }, [isPositioningActive, moveBy.main, moveBy.secondary, tooltip, hideWhenReferenceHidden, middlewareProp]);
+  }, [
+    isPositioningActive,
+    moveBy.main,
+    moveBy.secondary,
+    tooltip,
+    hideWhenReferenceHidden,
+    middlewareProp,
+    constrainToViewport
+  ]);
 
   // Configure autoUpdate for position tracking
   const whileElementsMounted = useCallback(
@@ -507,6 +540,7 @@ function Dialog({
       hasTooltip={!!tooltip}
       containerSelector={containerSelector}
       disableContainerScroll={disableContainerScroll}
+      constrainToViewport={constrainToViewport}
     >
       {contentRendered}
       {tooltip && (
