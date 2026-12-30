@@ -52,6 +52,14 @@
   padding: 6px;
 }
 
+.constrained .contentComponent > :first-child {
+  box-sizing: border-box;
+  max-width: calc(var(--dialog-available-width, 100vw) - var(--space-8));
+  max-height: calc(var(--dialog-available-height, 100vh) - var(--space-8));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
 // Animations
 
 $translate-minus-px: calc(var(--space-16) * -1);

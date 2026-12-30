@@ -173,6 +173,12 @@ export interface MenuButtonProps extends VibeComponentProps {
    */
   closeDialogOnContentClick?: boolean;
   /**
+   * If true, clamps the menu dialog to the available viewport so tall menus scroll
+   * instead of overflowing (WCAG 1.4.10). Default keeps unbounded dialog sizing.
+   * Prefer `shouldPortalSubMenu` on nested MenuItems when enabling this.
+   */
+  constrainDialogToViewport?: boolean;
+  /**
    * The ARIA control of the menu button for accessibility.
    */
   "aria-controls"?: string;
@@ -217,6 +223,7 @@ const MenuButton = forwardRef(
       showTooltipOnlyOnTriggerElement,
       "data-testid": dataTestId,
       closeDialogOnContentClick = false,
+      constrainDialogToViewport = false,
       "aria-controls": ariaControls
     }: MenuButtonProps,
     ref: React.ForwardedRef<HTMLElement>
@@ -287,6 +294,7 @@ const MenuButton = forwardRef(
           focusOnMount?: boolean;
           focusItemIndexOnMount?: number;
           onClose?: (event: React.KeyboardEvent) => void;
+          shouldScrollMenu?: boolean;
         } = {};
         if (child.type && child.type.supportFocusOnMount) {
           newProps.focusOnMount = true;
@@ -298,12 +306,15 @@ const MenuButton = forwardRef(
 
         if (child.type && child.type.isMenu) {
           newProps.onClose = onMenuDidClose;
+          if (constrainDialogToViewport) {
+            newProps.shouldScrollMenu = true;
+          }
         }
 
         return React.cloneElement(child, newProps);
       });
       return [cloned, Array.from(triggers)];
-    }, [children, onMenuDidClose, closeDialogOnContentClick, removeTabCloseTrigger]);
+    }, [children, onMenuDidClose, closeDialogOnContentClick, removeTabCloseTrigger, constrainDialogToViewport]);
 
     const content = useMemo(() => {
       if (clonedChildren.length === 0) return null;
@@ -407,6 +418,7 @@ const MenuButton = forwardRef(
         zIndex={zIndex}
         isOpen={isOpen}
         hideWhenReferenceHidden={hideWhenReferenceHidden}
+        constrainToViewport={constrainDialogToViewport}
       >
         {dialogChildren}
       </Dialog>

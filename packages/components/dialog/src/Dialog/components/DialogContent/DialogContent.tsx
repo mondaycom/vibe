@@ -108,6 +108,10 @@ export interface DialogContentProps extends VibeComponentProps {
    * Callback fired on context menu (right-click) events.
    */
   onContextMenu?: (e: React.MouseEvent) => void;
+  /**
+   * If true, clamps content to Floating UI available size CSS variables.
+   */
+  constrainToViewport?: boolean;
 }
 
 const PORTALED_SUB_MENU_SELECTORS = [PORTALED_SUB_MENU_SELECTOR];
@@ -133,6 +137,7 @@ const DialogContent = forwardRef<HTMLElement, DialogContentProps>(
       hasTooltip = false,
       containerSelector,
       disableContainerScroll = false,
+      constrainToViewport = false,
       "data-testid": dataTestId
     },
     forwardedRef
@@ -224,7 +229,9 @@ const DialogContent = forwardRef<HTMLElement, DialogContentProps>(
     return (
       <span
         // Legacy class name preserved for Monolith overrides
-        className={cx("monday-style-dialog-content-wrapper", styles.contentWrapper, wrapperClassName)}
+        className={cx("monday-style-dialog-content-wrapper", styles.contentWrapper, wrapperClassName, {
+          [styles.constrained]: constrainToViewport
+        })}
         ref={mergedWrapperRef}
         data-testid={dataTestId}
         style={styleObject}
