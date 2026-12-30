@@ -82,6 +82,11 @@ $full-view-margin: 40px;
     border-end-end-radius: unset;
   }
 
+  // Opt-in viewport clamp (isWidthResponsive). Exclude full-view: --modal-width is auto.
+  &.responsiveWidth:not(.sizeFullView) {
+    width: min(var(--modal-width), calc(100% - var(--space-24) * 2));
+  }
+
   @media (min-width: 1280px) {
     &.sizeSmall {
       --modal-width: 480px;

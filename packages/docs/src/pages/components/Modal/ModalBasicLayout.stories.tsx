@@ -150,6 +150,65 @@ export const Sizes: Story = {
   }
 };
 
+export const ResponsiveWidth: Story = {
+  render: () => {
+    const [showFixed, setShowFixed] = useState(false);
+    const [showResponsive, setShowResponsive] = useState(false);
+
+    return (
+      <>
+        <Flex gap="large" style={{ paddingBlock: 40 }}>
+          <Button onClick={() => setShowFixed(true)}>Large (fixed width)</Button>
+          <Button onClick={() => setShowResponsive(true)}>Large (isWidthResponsive)</Button>
+        </Flex>
+
+        <Modal id="modal-basic-large-fixed" show={showFixed} size="large" onClose={() => setShowFixed(false)}>
+          <ModalBasicLayout>
+            <ModalHeader title="Fixed large modal" description="May clip at narrow viewports / zoom." />
+            <ModalContent>
+              <Text type="text1" align="inherit" element="p">
+                Default behavior — width stays at the large size token even when the viewport is narrower.
+              </Text>
+            </ModalContent>
+          </ModalBasicLayout>
+          <ModalFooter
+            primaryButton={{ text: "Confirm", onClick: () => setShowFixed(false) }}
+            secondaryButton={{ text: "Cancel", onClick: () => setShowFixed(false) }}
+          />
+        </Modal>
+
+        <Modal
+          id="modal-basic-large-responsive"
+          show={showResponsive}
+          size="large"
+          isWidthResponsive
+          onClose={() => setShowResponsive(false)}
+        >
+          <ModalBasicLayout>
+            <ModalHeader title="Responsive large modal" description="Clamps to the viewport with gutters." />
+            <ModalContent>
+              <Text type="text1" align="inherit" element="p">
+                Opt-in <code>isWidthResponsive</code> — width is min(size token, viewport minus gutters).
+              </Text>
+            </ModalContent>
+          </ModalBasicLayout>
+          <ModalFooter
+            primaryButton={{ text: "Confirm", onClick: () => setShowResponsive(false) }}
+            secondaryButton={{ text: "Cancel", onClick: () => setShowResponsive(false) }}
+          />
+        </Modal>
+      </>
+    );
+  },
+  parameters: {
+    docs: {
+      liveEdit: {
+        isEnabled: false
+      }
+    }
+  }
+};
+
 export const AlertModal: Story = {
   decorators: [(Story, context) => withOpenedModalPreview(Story, { isDocsView: context.viewMode === "docs" })],
   render: (_, { show, setShow, container }) => {

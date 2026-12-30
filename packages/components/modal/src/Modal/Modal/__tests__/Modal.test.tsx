@@ -103,6 +103,26 @@ describe("Modal", () => {
     expect(getByRole("dialog")).toHaveClass("sizeLarge");
   });
 
+  it("should not apply responsiveWidth by default", () => {
+    const { getByRole } = render(
+      <Modal id={id} show size="large">
+        {childrenContent}
+      </Modal>
+    );
+
+    expect(getByRole("dialog")).not.toHaveClass("responsiveWidth");
+  });
+
+  it("should apply responsiveWidth when isWidthResponsive is true", () => {
+    const { getByRole } = render(
+      <Modal id={id} show size="large" isWidthResponsive>
+        {childrenContent}
+      </Modal>
+    );
+
+    expect(getByRole("dialog")).toHaveClass("responsiveWidth");
+  });
+
   it("should call onClose when the close button is clicked with mouse", () => {
     const mockOnClose = vi.fn();
     const { getByLabelText } = render(

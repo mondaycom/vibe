@@ -24,6 +24,7 @@ const Modal = forwardRef(
       id,
       show,
       size = "medium",
+      isWidthResponsive = false,
       renderHeaderAction,
       closeButtonTheme,
       closeButtonAriaLabel,
@@ -164,6 +165,7 @@ const Modal = forwardRef(
                         getStyle(styles, camelCase("size-" + size)),
                         { [styles.withHeaderAction]: !!renderHeaderAction },
                         { [styles.fixedPosition]: useFixedPosition },
+                        { [styles.responsiveWidth]: isWidthResponsive },
                         className
                       )}
                       id={id}
