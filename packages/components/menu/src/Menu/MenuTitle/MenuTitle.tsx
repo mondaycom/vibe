@@ -50,7 +50,8 @@ const MenuTitle = ({
 };
 
 Object.assign(MenuTitle, {
-  isMenuChild: true
+  isMenuChild: true,
+  isMenuTitle: true
 });
 
 export default MenuTitle;

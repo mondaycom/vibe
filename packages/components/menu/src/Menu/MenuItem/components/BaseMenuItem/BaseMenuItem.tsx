@@ -41,7 +41,8 @@ const BaseMenuItem = forwardRef(
       submenuPosition = "right",
       autoAdjustOnSubMenuContentResize,
       shouldPortalSubMenu,
-      "aria-haspopup": ariaHasPopup
+      "aria-haspopup": ariaHasPopup,
+      "aria-describedby": ariaDescribedBy
     }: BaseMenuItemProps,
     ref: React.ForwardedRef<HTMLElement>
   ) => {
@@ -126,6 +127,7 @@ const BaseMenuItem = forwardRef(
         type="text2"
         aria-haspopup={ariaHasPopup ?? (hasValidSubMenu ? true : undefined)}
         aria-expanded={hasValidSubMenu ? shouldShowSubMenu : undefined}
+        aria-describedby={ariaDescribedBy}
         aria-owns={hasValidSubMenu && shouldPortalSubMenu && id ? `${id}-sub-menu` : undefined}
         data-testid={dataTestId || getTestId(ComponentDefaultTestId.MENU_ITEM, index)}
         className={cx(styles.item, className, {

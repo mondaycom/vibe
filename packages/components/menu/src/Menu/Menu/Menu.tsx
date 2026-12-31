@@ -94,7 +94,7 @@ const Menu = forwardRef(
       className,
       size = SIZES.MEDIUM,
       tabIndex = 0,
-      "aria-label": ariaLabel = "Menu",
+      "aria-label": ariaLabelProp,
       "aria-describedby": ariaDescribedBy,
       children: originalChildren,
       isVisible = true,
@@ -223,6 +223,31 @@ const Menu = forwardRef(
       }
     });
 
+    const leadingChild = children[0];
+    const leadingTitleId =
+      !ariaLabelProp && leadingChild?.type?.isMenuTitle && (leadingChild.props as { caption?: unknown }).caption
+        ? generateMenuItemId(overrideId, leadingChild, 0)
+        : undefined;
+    const ariaLabel = leadingTitleId ? undefined : ariaLabelProp ?? "Menu";
+
+    const sectionTitleIds = useMemo(() => {
+      const ids: Record<number, string> = {};
+      let pendingTitleId: string | undefined;
+      children.forEach((child, index) => {
+        if (child.type?.isMenuTitle) {
+          const hasCaption = Boolean((child.props as { caption?: unknown }).caption);
+          pendingTitleId =
+            hasCaption && !(index === 0 && leadingTitleId) ? generateMenuItemId(overrideId, child, index) : undefined;
+          return;
+        }
+        if (child.type?.isSelectable && pendingTitleId) {
+          ids[index] = pendingTitleId;
+          pendingTitleId = undefined;
+        }
+      });
+      return ids;
+    }, [children, overrideId, leadingTitleId]);
+
     return (
       <ul
         onFocus={focusWithinProps?.onFocus}
@@ -234,34 +259,46 @@ const Menu = forwardRef(
         ref={mergedRef}
         tabIndex={tabIndex}
         aria-label={ariaLabel}
+        aria-labelledby={leadingTitleId}
         role="menu"
         aria-describedby={ariaDescribedBy}
         onMouseOver={onMouseMove}
       >
         {children &&
           React.Children.map(children, (child, index) => {
-            return React.isValidElement(child)
-              ? React.cloneElement(child, {
-                  ...child?.props,
-                  activeItemIndex,
-                  index,
-                  setActiveItemIndex: updateActiveItemIndex,
-                  menuRef: ref,
-                  resetOpenSubMenuIndex,
-                  isParentMenuVisible: isVisible,
-                  setSubMenuIsOpenByIndex,
-                  hasOpenSubMenu: index === openSubMenuIndex,
-                  closeMenu: onCloseMenu,
-                  id: generateMenuItemId(overrideId, child, index),
-                  useDocumentEventListeners,
-                  isInitialSelectedState,
-                  shouldScrollMenu,
-                  getNextSelectableIndex,
-                  getPreviousSelectableIndex,
-                  isUnderSubMenu: isSubMenu,
-                  splitMenuItemIconButtonRef
-                })
-              : null;
+            if (!React.isValidElement(child)) return null;
+            const menuChild = child as MenuChild;
+            const sectionTitleId = sectionTitleIds[index];
+            const ownDescribedBy = (child.props as { "aria-describedby"?: string })["aria-describedby"];
+            const clonedChild = React.cloneElement(child, {
+              ...child?.props,
+              ...(sectionTitleId && {
+                "aria-describedby": [ownDescribedBy, sectionTitleId].filter(Boolean).join(" ")
+              }),
+              activeItemIndex,
+              index,
+              setActiveItemIndex: updateActiveItemIndex,
+              menuRef: ref,
+              resetOpenSubMenuIndex,
+              isParentMenuVisible: isVisible,
+              setSubMenuIsOpenByIndex,
+              hasOpenSubMenu: index === openSubMenuIndex,
+              closeMenu: onCloseMenu,
+              id: generateMenuItemId(overrideId, child, index),
+              useDocumentEventListeners,
+              isInitialSelectedState,
+              shouldScrollMenu,
+              getNextSelectableIndex,
+              getPreviousSelectableIndex,
+              isUnderSubMenu: isSubMenu,
+              splitMenuItemIconButtonRef
+            });
+            if (menuChild.type?.isSelectable) return clonedChild;
+            return (
+              <li role="none" className={styles.nonItem} aria-hidden={menuChild.type?.isMenuTitle ? true : undefined}>
+                {clonedChild}
+              </li>
+            );
           })}
       </ul>
     );

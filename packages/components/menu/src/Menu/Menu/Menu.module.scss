@@ -6,6 +6,10 @@
   position: relative;
 }
 
+.nonItem {
+  list-style: none;
+}
+
 .menu:focus {
   outline: none;
 }
