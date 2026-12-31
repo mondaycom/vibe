@@ -29,7 +29,9 @@ const TableHeader = forwardRef(
         role="rowgroup"
         onScroll={onHeadScroll}
       >
-        {children}
+        <div className={styles.headerRow} role="row">
+          {children}
+        </div>
       </div>
     );
   }
