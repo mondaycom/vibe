@@ -6,6 +6,7 @@ import { act } from "@testing-library/react-hooks";
 import Menu from "../Menu";
 import MenuItem from "../../MenuItem/MenuItem";
 import MenuTitle from "../../MenuTitle/MenuTitle";
+import MenuDivider from "../../MenuDivider/MenuDivider";
 import { Divider } from "@vibe/divider";
 import { mockRequestAnimationFrame, restoreRequestAnimationFrameMock } from "@vibe/shared";
 
@@ -128,5 +129,147 @@ describe.skip("<Menu />", () => {
 
     vi.advanceTimersByTime(1000);
     expect(menuComponent).toHaveAttribute("aria-activedescendant", menuItem1Id);
+  });
+});
+
+describe("Non-item children", () => {
+  it("wraps titles and dividers in li elements so the menu's ul only contains list items", () => {
+    const { container } = render(
+      <Menu aria-label="Board menu">
+        <MenuTitle caption="Board actions" />
+        <MenuItem title="Rename" />
+        <MenuDivider />
+        <MenuTitle caption="Share" />
+        <MenuItem title="Copy link" />
+      </Menu>
+    );
+
+    const children = Array.from(container.querySelector("ul").children);
+    expect(children.map(child => child.tagName)).toEqual(["LI", "LI", "LI", "LI", "LI"]);
+    expect(children.map(child => child.getAttribute("role"))).toEqual(["none", "menuitem", "none", "none", "menuitem"]);
+  });
+
+  it("leaves titles and dividers unchanged inside their wrapper", () => {
+    const { getByText } = render(
+      <Menu>
+        <MenuItem title="Rename" />
+        <MenuDivider />
+        <MenuTitle caption="Share" />
+        <MenuItem title="Copy link" />
+      </Menu>
+    );
+
+    const caption = getByText("Share");
+    expect(caption.tagName).toBe("LABEL");
+    expect(caption.parentElement.tagName).toBe("DIV");
+    expect(caption.parentElement.parentElement.tagName).toBe("LI");
+  });
+
+  it("names the menu by a captioned title at the top and hides that title", () => {
+    const { getByRole, getByText } = render(
+      <Menu>
+        <MenuTitle caption="Summarize this update" />
+        <MenuItem title="Short summary" />
+        <MenuItem title="Detailed summary" />
+      </Menu>
+    );
+
+    const menu = getByRole("menu", { name: "Summarize this update" });
+    expect(menu).not.toHaveAttribute("aria-label");
+    expect(getByText("Summarize this update").closest("li")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("hides titles further down and reads each one with the first item of its section", () => {
+    const { getByRole, getByText } = render(
+      <Menu>
+        <MenuTitle caption="Board actions" />
+        <MenuItem title="Rename" />
+        <MenuItem title="Duplicate" />
+        <MenuDivider />
+        <MenuTitle caption="Share" />
+        <MenuItem title="Copy link" />
+        <MenuItem title="Invite" />
+      </Menu>
+    );
+
+    expect(getByText("Share").closest("li")).toHaveAttribute("aria-hidden", "true");
+    expect(getByRole("menuitem", { name: "Copy link" })).toHaveAccessibleDescription("Share");
+    expect(getByRole("menuitem", { name: "Invite" })).not.toHaveAttribute("aria-describedby");
+    expect(getByRole("menuitem", { name: "Rename" })).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("keeps the menu's own aria-label and reads a leading title with the first item", () => {
+    const { getByRole, getByText } = render(
+      <Menu aria-label="Board menu">
+        <MenuTitle caption="Board actions" />
+        <MenuItem title="Rename" />
+      </Menu>
+    );
+
+    expect(getByRole("menu", { name: "Board menu" })).not.toHaveAttribute("aria-labelledby");
+    expect(getByText("Board actions").closest("li")).toHaveAttribute("aria-hidden", "true");
+    expect(getByRole("menuitem", { name: "Rename" })).toHaveAccessibleDescription("Board actions");
+  });
+
+  it("keeps an item's own description next to its section title", () => {
+    const { getByRole } = render(
+      <>
+        <span id="rename-hint">Opens an editor</span>
+        <Menu aria-label="Board menu">
+          <MenuTitle caption="Board actions" />
+          <MenuItem title="Rename" aria-describedby="rename-hint" />
+        </Menu>
+      </>
+    );
+
+    expect(getByRole("menuitem", { name: "Rename" })).toHaveAccessibleDescription("Opens an editor Board actions");
+  });
+
+  it("counts only the items as menu items", () => {
+    const { getAllByRole, queryAllByRole } = render(
+      <Menu aria-label="Board menu">
+        <MenuTitle caption="Board actions" />
+        <MenuItem title="Rename" />
+        <MenuDivider />
+        <MenuTitle caption="Share" />
+        <MenuItem title="Copy link" />
+      </Menu>
+    );
+
+    expect(getAllByRole("menuitem")).toHaveLength(2);
+    expect(queryAllByRole("listitem", { hidden: true })).toHaveLength(0);
+  });
+
+  it("keeps the default name when the menu doesn't start with a captioned title", () => {
+    const { getByRole } = render(
+      <Menu>
+        <MenuItem title="Rename" />
+        <MenuTitle caption="Share" />
+        <MenuItem title="Copy link" />
+      </Menu>
+    );
+
+    expect(getByRole("menu", { name: "Menu" })).toBeInTheDocument();
+  });
+
+  it("keeps keyboard navigation on the items", () => {
+    const { getByRole } = render(
+      <Menu>
+        <MenuTitle caption="Summarize this update" />
+        <MenuItem title="Short summary" />
+        <MenuDivider />
+        <MenuItem title="Detailed summary" />
+      </Menu>
+    );
+
+    const menu = getByRole("menu");
+    act(() => {
+      fireEvent.keyDown(menu, { key: "ArrowDown" });
+    });
+    expect(menu).toHaveAttribute("aria-activedescendant", getByRole("menuitem", { name: "Short summary" }).id);
+    act(() => {
+      fireEvent.keyDown(menu, { key: "ArrowDown" });
+    });
+    expect(menu).toHaveAttribute("aria-activedescendant", getByRole("menuitem", { name: "Detailed summary" }).id);
   });
 });

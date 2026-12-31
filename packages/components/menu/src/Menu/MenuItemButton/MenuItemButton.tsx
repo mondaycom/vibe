@@ -1,5 +1,5 @@
 import cx from "classnames";
-import React, { useRef } from "react";
+import React, { type AriaAttributes, useRef } from "react";
 import {
   ComponentDefaultTestId,
   getTestId,
@@ -84,6 +84,10 @@ export interface MenuItemButtonProps extends VibeComponentProps {
    * The content of the button.
    */
   children?: ElementContent | ElementContent[];
+  /**
+   * The id of an element that describes the menu item, for assistive technologies.
+   */
+  "aria-describedby"?: AriaAttributes["aria-describedby"];
 }
 
 const MenuItemButton = ({
@@ -106,7 +110,8 @@ const MenuItemButton = ({
   closeMenu,
   useDocumentEventListeners,
   id,
-  "data-testid": dataTestId
+  "data-testid": dataTestId,
+  "aria-describedby": ariaDescribedBy
 }: MenuItemButtonProps) => {
   const ref = useRef(null);
   const referenceElementRef = useRef(null);
@@ -157,6 +162,7 @@ const MenuItemButton = ({
         ref={mergedRef}
         role="menuitem"
         aria-current={isActive}
+        aria-describedby={ariaDescribedBy}
       >
         <Button
           className={styles.buttonComponent}
