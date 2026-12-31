@@ -12,33 +12,21 @@ exports[`AvatarGroup renders correctly > renders correctly with counter 1`] = `
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -102,42 +90,31 @@ exports[`AvatarGroup renders correctly > renders correctly with counter aria-lab
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
+      aria-hidden={false}
+      aria-label="Person 1"
+      className="circle circleText"
+      onBlur={[Function]}
       onClick={[Function]}
+      onContextMenu={[Function]}
+      onFocus={[Function]}
       onKeyDown={[Function]}
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
       role="button"
-      tabIndex={-1}
-    >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        onBlur={[Function]}
-        onClick={[Function]}
-        onContextMenu={[Function]}
-        onFocus={[Function]}
-        onKeyDown={[Function]}
-        onMouseDown={[Function]}
-        onMouseEnter={[Function]}
-        onMouseLeave={[Function]}
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
         }
-        tabIndex={0}
+      }
+      tabIndex={0}
+    >
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          aria-label="Person 1"
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -201,41 +178,30 @@ exports[`AvatarGroup renders correctly > renders correctly with counter default-
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
+      aria-hidden={false}
+      className="circle circleText"
+      onBlur={[Function]}
       onClick={[Function]}
+      onContextMenu={[Function]}
+      onFocus={[Function]}
       onKeyDown={[Function]}
       onMouseDown={[Function]}
       onMouseEnter={[Function]}
       onMouseLeave={[Function]}
       role="button"
-      tabIndex={-1}
-    >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        onBlur={[Function]}
-        onClick={[Function]}
-        onContextMenu={[Function]}
-        onFocus={[Function]}
-        onKeyDown={[Function]}
-        onMouseDown={[Function]}
-        onMouseEnter={[Function]}
-        onMouseLeave={[Function]}
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
         }
-        tabIndex={0}
+      }
+      tabIndex={0}
+    >
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -299,33 +265,21 @@ exports[`AvatarGroup renders correctly > renders correctly with custom counter t
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -389,33 +343,21 @@ exports[`AvatarGroup renders correctly > renders correctly with custom counter v
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -425,33 +367,21 @@ exports[`AvatarGroup renders correctly > renders correctly with custom counter v
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P2
-        </span>
-      </div>
+        P2
+      </span>
     </div>
   </div>
 </div>
@@ -469,33 +399,21 @@ exports[`AvatarGroup renders correctly > renders correctly with dummy class name
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
 </div>
@@ -513,33 +431,21 @@ exports[`AvatarGroup renders correctly > renders correctly with large size 1`] =
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -603,33 +509,21 @@ exports[`AvatarGroup renders correctly > renders correctly with xs size 1`] = `
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextXs"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextXs"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -693,33 +587,21 @@ exports[`AvatarGroup renders correctly > renders correctly without counter 1`] =
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P1
-        </span>
-      </div>
+        P1
+      </span>
     </div>
   </div>
   <div
@@ -729,33 +611,21 @@ exports[`AvatarGroup renders correctly > renders correctly without counter 1`] =
     style={{}}
   >
     <div
-      className="clickable clickableWrapper disableTextSelection"
-      data-testid="clickable"
-      onClick={[Function]}
-      onKeyDown={[Function]}
-      onMouseDown={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      role="button"
+      aria-hidden={false}
+      className="circle circleText"
+      style={
+        {
+          "backgroundColor": "var(--color-chili-blue)",
+        }
+      }
       tabIndex={-1}
     >
-      <div
-        aria-hidden={false}
-        className="circle circleText"
-        style={
-          {
-            "backgroundColor": "var(--color-chili-blue)",
-          }
-        }
-        tabIndex={0}
+      <span
+        className="contentText contentTextLarge"
+        data-testid="avatar-content"
       >
-        <span
-          className="contentText contentTextLarge"
-          data-testid="avatar-content"
-        >
-          P2
-        </span>
-      </div>
+        P2
+      </span>
     </div>
   </div>
 </div>

@@ -41,8 +41,14 @@ import { Tabs, TabPanel, TabPanels, TabList, Tab, TabsContext } from "@vibe/core
 <UsageGuidelines
   guidelines={[
     <>
-      Provide an <code>id</code> for the <code>TabList</code> and individual <code>Tab</code> components to enable
-      proper accessibility associations and unique identification.
+      Give the <code>TabList</code> an accessible name with <code>aria-label</code>, or with{" "}
+      <code>aria-labelledby</code> pointing at a visible heading. Both are applied to the <code>role="tablist"</code>{" "}
+      element; the <code>TabList</code> <code>id</code> is applied to its wrapper, not to the tablist.
+    </>,
+    <>
+      Provide a unique <code>id</code> for each <code>Tab</code>. Inside <code>TabsContext</code>, each{" "}
+      <code>TabPanel</code> is automatically labelled by its matching <code>Tab</code> via <code>aria-labelledby</code>.
+      Pass <code>aria-labelledby</code> to a <code>TabPanel</code> to override it.
     </>,
     <>
       Ensure each <code>Tab</code> has clear, descriptive text content or appropriate icon with accessible name to

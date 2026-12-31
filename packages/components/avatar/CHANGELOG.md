@@ -3,6 +3,63 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.26](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.25...@vibe/avatar@4.0.26) (2026-12-29)
+
+
+### Bug Fixes
+
+* **AvatarGroup:** pass onClick only to avatars that have one ([#3593](https://github.com/mondaycom/vibe/issues/3593)) ([14dfedf](https://github.com/mondaycom/vibe/commit/14dfedf79b686213e10ed9693a6477a6e445a93a))
+
+
+
+
+
+## [4.0.25](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.24...@vibe/avatar@4.0.25) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/avatar
+
+
+
+
+
+## [4.0.24](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.23...@vibe/avatar@4.0.24) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/avatar
+
+
+
+
+
+## [4.0.23](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.22...@vibe/avatar@4.0.23) (2026-12-22)
+
+
+### Bug Fixes
+
+* **a11y:** Avatar (type="icon") — AvatarContent passes aria-label to Icon, which only reads `label`, so the icon renders  ([#3594](https://github.com/mondaycom/vibe/issues/3594)) ([b336693](https://github.com/mondaycom/vibe/commit/b3366934eace249996bcfc380bbdae2cbd190956))
+
+
+
+
+
+## [4.0.22](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.21...@vibe/avatar@4.0.22) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/avatar
+
+
+
+
+
+## [4.0.21](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.20...@vibe/avatar@4.0.21) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Avatar:** name the focused element and give it a role by default ([#3575](https://github.com/mondaycom/vibe/issues/3575)) ([46db1dd](https://github.com/mondaycom/vibe/commit/46db1ddb4f1368af795d000bd36920b14ccc303c))
+
+
+
+
+
 ## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/avatar@4.0.19...@vibe/avatar@4.0.20) (2026-12-17)
 
 **Note:** Version bump only for package @vibe/avatar

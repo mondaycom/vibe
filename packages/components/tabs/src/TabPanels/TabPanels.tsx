@@ -17,6 +17,10 @@ export interface TabPanelsProps extends VibeComponentProps {
    */
   animationDirection?: TabPanelsAnimationDirection;
   /**
+   * Array of corresponding Tab ids, used as each TabPanel's default aria-labelledby.
+   */
+  tabIds?: string[];
+  /**
    * The child elements representing tab panels.
    */
   children?: ReactElement<TabPanelProps> | ReactElement<TabPanelProps>[];
@@ -24,7 +28,15 @@ export interface TabPanelsProps extends VibeComponentProps {
 
 const TabPanels = forwardRef(
   (
-    { className, id, activeTabId = 0, animationDirection = "rtl", children, "data-testid": dataTestId }: TabPanelsProps,
+    {
+      className,
+      id,
+      activeTabId = 0,
+      animationDirection = "rtl",
+      tabIds = [],
+      children,
+      "data-testid": dataTestId
+    }: TabPanelsProps,
     ref: React.ForwardedRef<HTMLElement>
   ) => {
     const componentRef = useRef(null);
@@ -38,6 +50,7 @@ const TabPanels = forwardRef(
         return React.cloneElement(child, {
           index,
           ...child.props,
+          "aria-labelledby": child.props["aria-labelledby"] || tabIds[index],
           className: cx(
             styles.tabPanel,
             [getStyle(styles, activeClass)],
@@ -46,7 +59,7 @@ const TabPanels = forwardRef(
           )
         });
       }).filter(Boolean);
-    }, [children, activeTabId, animationDirection]);
+    }, [children, activeTabId, animationDirection, tabIds]);
 
     return (
       <div

@@ -3,6 +3,54 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.19](https://github.com/mondaycom/vibe/compare/@vibe/split-button@4.0.18...@vibe/split-button@4.0.19) (2026-12-29)
+
+**Note:** Version bump only for package @vibe/split-button
+
+
+
+
+
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/split-button@4.0.17...@vibe/split-button@4.0.18) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/split-button
+
+
+
+
+
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/split-button@4.0.16...@vibe/split-button@4.0.17) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/split-button
+
+
+
+
+
+## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/split-button@4.0.15...@vibe/split-button@4.0.16) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/split-button
+
+
+
+
+
+## [4.0.15](https://github.com/mondaycom/vibe/compare/@vibe/split-button@4.0.14...@vibe/split-button@4.0.15) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/split-button
+
+
+
+
+
+## [4.0.14](https://github.com/mondaycom/vibe/compare/@vibe/split-button@4.0.13...@vibe/split-button@4.0.14) (2026-12-22)
+
+**Note:** Version bump only for package @vibe/split-button
+
+
+
+
+
 ## [4.0.13](https://github.com/mondaycom/vibe/compare/@vibe/split-button@4.0.12...@vibe/split-button@4.0.13) (2026-12-17)
 
 **Note:** Version bump only for package @vibe/split-button

@@ -43,8 +43,12 @@ import { Chips } from "@vibe/core";
       the remove button (defaults to "Remove", but should be more specific like "Remove John Smith" or "Delete tag").
     </>,
     <>
-      Use the <code>ariaLabel</code> prop when the visible <code>label</code> text alone doesn't provide enough context
-      for screen readers to understand the chip's purpose or when chips contain complex content.
+      On clickable chips, use the <code>aria-label</code> prop when the visible <code>label</code> text alone doesn't
+      provide enough context for screen readers to understand the chip's purpose or when chips contain complex content.
+    </>,
+    <>
+      On non-clickable chips, put any extra context in the visible <code>label</code>. Their root element has no role,
+      so ARIA doesn't allow naming it and screen readers may ignore an <code>aria-label</code>.
     </>,
     <>
       For clickable chips, ensure the <code>ariaLabel</code> describes the action that will occur when clicked.

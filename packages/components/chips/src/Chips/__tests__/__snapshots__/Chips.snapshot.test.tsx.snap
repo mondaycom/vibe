@@ -2,7 +2,6 @@
 
 exports[`Chips renders correctly > renders correctly disabled chip 1`] = `
 <div
-  aria-label=""
   className="chips disabled noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -53,7 +52,6 @@ exports[`Chips renders correctly > renders correctly with a custom label 1`] = `
 
 exports[`Chips renders correctly > renders correctly with color 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -115,7 +113,6 @@ exports[`Chips renders correctly > renders correctly with color 1`] = `
 
 exports[`Chips renders correctly > renders correctly with empty props 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -177,7 +174,6 @@ exports[`Chips renders correctly > renders correctly with empty props 1`] = `
 
 exports[`Chips renders correctly > renders correctly with left avatar 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -202,7 +198,7 @@ exports[`Chips renders correctly > renders correctly with left avatar 1`] = `
     }
   >
     <div
-      aria-hidden={false}
+      aria-hidden={true}
       className="circle circleImg withoutBorder"
       style={{}}
       tabIndex={-1}
@@ -225,7 +221,6 @@ exports[`Chips renders correctly > renders correctly with left avatar 1`] = `
 
 exports[`Chips renders correctly > renders correctly with left custom renderer 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -294,7 +289,6 @@ exports[`Chips renders correctly > renders correctly with left custom renderer 1
 
 exports[`Chips renders correctly > renders correctly with left icon 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -335,7 +329,6 @@ exports[`Chips renders correctly > renders correctly with left icon 1`] = `
 
 exports[`Chips renders correctly > renders correctly with right avatar 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -366,7 +359,7 @@ exports[`Chips renders correctly > renders correctly with right avatar 1`] = `
     }
   >
     <div
-      aria-hidden={false}
+      aria-hidden={true}
       className="circle circleImg withoutBorder"
       style={{}}
       tabIndex={-1}
@@ -383,7 +376,6 @@ exports[`Chips renders correctly > renders correctly with right avatar 1`] = `
 
 exports[`Chips renders correctly > renders correctly with right custom renderer 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -452,7 +444,6 @@ exports[`Chips renders correctly > renders correctly with right custom renderer 
 
 exports[`Chips renders correctly > renders correctly with right icon 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -493,7 +484,6 @@ exports[`Chips renders correctly > renders correctly with right icon 1`] = `
 
 exports[`Chips renders correctly > renders correctly with small size 1`] = `
 <div
-  aria-label="small chip"
   className="chips noAnimation small"
   data-testid="chip"
   data-vibe="Chips"
@@ -555,7 +545,6 @@ exports[`Chips renders correctly > renders correctly with small size 1`] = `
 
 exports[`Chips renders correctly > renders correctly with text 1`] = `
 <div
-  aria-label="text"
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"
@@ -617,7 +606,6 @@ exports[`Chips renders correctly > renders correctly with text 1`] = `
 
 exports[`Chips renders correctly > renders correctly without close button 1`] = `
 <div
-  aria-label=""
   className="chips noAnimation"
   data-testid="chip"
   data-vibe="Chips"

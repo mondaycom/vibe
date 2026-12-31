@@ -3,6 +3,45 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.20](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.19...@vibe/text-inputs@4.0.20) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/text-inputs
+
+
+
+
+
+## [4.0.19](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.18...@vibe/text-inputs@4.0.19) (2026-12-23)
+
+
+### Bug Fixes
+
+* **TextField:** describe the input with its character count and limit ([#3587](https://github.com/mondaycom/vibe/issues/3587)) ([ba8d858](https://github.com/mondaycom/vibe/commit/ba8d8587709ea8e8b2cf41325b8976b9c5272734))
+
+
+
+
+
+## [4.0.18](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.17...@vibe/text-inputs@4.0.18) (2026-12-23)
+
+**Note:** Version bump only for package @vibe/text-inputs
+
+
+
+
+
+## [4.0.17](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.16...@vibe/text-inputs@4.0.17) (2026-12-22)
+
+
+### Bug Fixes
+
+* **a11y:** FieldLabel — id defaults to "" and is always emitted, so every titled TextField renders label id="" (TextField ([#3596](https://github.com/mondaycom/vibe/issues/3596)) ([e64ca62](https://github.com/mondaycom/vibe/commit/e64ca6283d105ba5b2cfc1c0b6bd8f032f77064b))
+* **a11y:** TextField / Clickable — Space on the clear (X) icon empties the field, then types a space into it: useKeyboard ([#3606](https://github.com/mondaycom/vibe/issues/3606)) ([168cc5b](https://github.com/mondaycom/vibe/commit/168cc5b1de191585dfa5d0b23bb5d3a6eaf84521))
+
+
+
+
+
 ## [4.0.16](https://github.com/mondaycom/vibe/compare/@vibe/text-inputs@4.0.15...@vibe/text-inputs@4.0.16) (2026-12-20)
 
 

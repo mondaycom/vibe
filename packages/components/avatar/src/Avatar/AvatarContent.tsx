@@ -73,8 +73,10 @@ const AvatarContent = ({
       return (
         <Icon
           icon={icon}
-          aria-label={ariaLabel}
+          label={ariaLabel}
           // role={role}
+          // Icon makes a labelled icon a tab stop by default; the avatar circle is already the focus target
+          tabindex={ariaLabel ? -1 : undefined}
           className={className}
           aria-hidden={false}
           id={id}
@@ -85,7 +87,7 @@ const AvatarContent = ({
       return (
         <span
           aria-label={ariaLabel}
-          role={role}
+          role={role ?? (ariaLabel ? "img" : undefined)}
           className={cx(className, textClassName)}
           id={id}
           data-testid={dataTestId || getTestId(ComponentDefaultTestId.AVATAR_CONTENT, id)}

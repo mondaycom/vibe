@@ -1,10 +1,8 @@
 import cx from "classnames";
 import React, { useEffect, useRef } from "react";
-import {
-  type DayContentProps as DatePickerDayContentProps,
-  DayContent as DatePickerDayContent
-} from "react-day-picker";
+import { type DayContentProps as DatePickerDayContentProps } from "react-day-picker";
 import { useDayContentHoverContext } from "./DateContentHoverContext";
+import { DayLabel } from "./DatePickerA11y";
 import styles from "./DatePicker.module.scss";
 
 export const RangeDayContent = (props: DatePickerDayContentProps) => {
@@ -28,7 +26,7 @@ export const RangeDayContent = (props: DatePickerDayContentProps) => {
 
   return (
     <div ref={ref} className={cx(styles.datePickerDayContent, activeModifiers)}>
-      <DatePickerDayContent {...props} />
+      <DayLabel {...props} />
     </div>
   );
 };
