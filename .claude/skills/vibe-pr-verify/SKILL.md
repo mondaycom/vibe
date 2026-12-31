@@ -7,7 +7,7 @@ description: Reviews a Vibe PR or branch end to end. Reviews the code, checks th
 
 Input: a PR number or URL, a branch, or the current working tree. Output: a short report (template at the end) with the snippet and before and after evidence.
 
-Set `SKILL_DIR` to this skill's folder (the main checkout's `.claude/skills/vibe-pr-verify`); the worktree may not contain the skill. Set `VERIFY_DIR` to a folder outside `/tmp`; macOS deletes old files in `/tmp`, and a PR can take days. Never change the code under review; if you find a problem, report it. Only write fixes if the user asks (see "If asked to fix").
+Set `SKILL_DIR` to this skill's folder (the main checkout's `.claude/skills/vibe-pr-verify`); the worktree may not contain the skill. Set `VERIFY_DIR` to a folder outside `/tmp`; macOS deletes old files in `/tmp`, and a PR can take days. Never change the code under review; if you find a problem, report it. Only write fixes if the user asks (see "If asked to fix"). After changing the scripts, run their tests from a Vibe checkout: `node --test $SKILL_DIR/scripts/*.test.js` (the axtree test needs `yarn install` and Chrome, and skips without them).
 
 ## 1. Get the change
 
@@ -105,7 +105,7 @@ The live site (https://vibe.monday.com/playground) runs the latest published `@v
 
 The playground has no working `?snippet=` share link (the addon's `share` option is off in Vibe). It loads code from the browser's localStorage key `storybook-playground-v1`, so the skill injects the snippet there.
 
-Automated (headless Chrome; prints the rendered text, saves a screenshot of the preview, and with `--tree` an axe-core accessibility tree that respects `aria-hidden`):
+Automated (headless Chrome; prints the rendered text, saves a screenshot of the preview grown to the snippet's full height, and with `--tree` an axe-core accessibility tree that respects `aria-hidden`):
 
 ```bash
 E=$VERIFY_DIR/<n>-evidence
@@ -113,7 +113,7 @@ VIBE_ROOT=$VERIFY_DIR/<n> node $SKILL_DIR/scripts/playground.js shot $E/snippet.
   --focus probe-dropdown --tree "#storybook-root" [--dom "<js using d, the preview document>"]
 ```
 
-`--focus` gives the element real keyboard focus before the capture. `--tree` writes `before.ax.txt` (role, name, description, focus). Use `--dom` when the markup itself is the fix, for example `"[...d.querySelector('nav ol').children].map(c => c.tagName).join(', ')"`; it writes `before.dom.txt`. `PW_CHANNEL=` (empty) uses Playwright's bundled Chromium instead of installed Chrome.
+The preview is 1000 px wide, so content wider than that is cut off; keep snippets narrower. `--focus` gives the element real keyboard focus before the capture. `--tree` writes `before.ax.txt` (role, name, description, focus). Use `--dom` when the markup itself is the fix, for example `"[...d.querySelector('nav ol').children].map(c => c.tagName).join(', ')"`; it writes `before.dom.txt`. `PW_CHANNEL=` (empty) uses Playwright's bundled Chromium instead of installed Chrome.
 
 Manual (for a person, or when headless Chrome is unavailable): open the playground, paste the output of `node $SKILL_DIR/scripts/playground.js console $E/snippet.jsx` into the DevTools console. It stores the snippet and reloads. Pasting the snippet into the JSX tab works too.
 
@@ -146,10 +146,10 @@ Compare the before and after output and trees side by side. Also open the change
 ## 8. Visual check
 
 ```bash
-node $SKILL_DIR/scripts/pixdiff.js $E/before.png $E/after.png     # exit 1 when any pixel changed
+node $SKILL_DIR/scripts/pixdiff.js $E/before.png $E/after.png     # exit 1 when any pixel changed or the sizes differ
 ```
 
-Diff two captures taken with the same flags. If a focused capture differs only by tooltip position or timing, diff an unfocused pair. For an accessibility or markup fix the bar is 0 changed pixels; explain every changed region otherwise. If the PR changes visuals on purpose, say which change is intended.
+Diff two captures taken with the same flags. Any colour difference counts. Raise `--threshold` (for example `--threshold 16`) only to ignore antialiasing noise, and say so in the report. A size difference fails; to compare one region anyway, pass `--crop x,y,w,h` inside both images. If a focused capture differs only by tooltip position or timing, diff an unfocused pair. For an accessibility or markup fix the bar is 0 changed pixels; explain every changed region otherwise. If the PR changes visuals on purpose, say which change is intended.
 
 ## 9. Screen reader check (macOS, VoiceOver)
 
@@ -168,7 +168,7 @@ for b in Safari "Google Chrome"; do for t in prod local; do
 done; done
 ```
 
-Each case focuses `from`, presses the keys, and records what VoiceOver says and which element has focus. Run a flaky result again before reporting it. If prod already reads correctly, say that the fix changes the markup, not what is announced. axe passing is not proof: it may not flag the bug at all.
+Each case focuses `from`, presses the keys (`tab`, `return`, `space`, `escape`, `left`, `right`, `down`, `up`), and records what VoiceOver says and which element has focus. Run a flaky result again before reporting it. If prod already reads correctly, say that the fix changes the markup, not what is announced. axe passing is not proof: it may not flag the bug at all.
 
 ## 10. Automated checks
 
@@ -207,10 +207,12 @@ Every verification that goes on a PR includes before and after screenshots, each
 
 ## If asked to fix
 
-Make the change in the worktree and follow the step 2 rules. Run step 3's default-on check before you remove an opt-in, and repeat steps 7 to 10 on the result. Push to the PR branch, then:
+Make the change in the worktree and follow the step 2 rules. Run step 3's default-on check before you remove an opt-in, and repeat steps 7 to 10 on the result. Show the user the diff and results.
+
+Each of these is visible to others; do it only when the user asks for that step:
+- Push to the PR branch, then watch CI as in step 10.
 - Update the PR title and body to the shipped behavior: Description, Verified with (screen reader and browsers, with the phrases heard), Behavior change for consumers, Tests.
 - Post the report as a comment, then the evidence comment.
-- Watch CI as in step 10.
 
 Do not approve or merge unless the user asks. A Vibe code-owner review is still required to merge.
 

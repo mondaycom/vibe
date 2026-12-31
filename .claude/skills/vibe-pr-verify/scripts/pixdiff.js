@@ -53,32 +53,54 @@ function decodePng(file) {
   return { width, height, rgb };
 }
 
-const args = process.argv.slice(2);
-const opt = name => {
-  const i = args.indexOf(name);
-  return i >= 0 ? args.splice(i, 2)[1] : undefined;
-};
-const threshold = Number(opt("--threshold") ?? 16);
-const crop = (opt("--crop") || "").split(",").filter(Boolean).map(Number);
-const [fa, fb] = args;
-if (!fa || !fb) {
-  console.error("usage: pixdiff.js <before.png> <after.png> [--crop x,y,w,h] [--threshold 16]");
-  process.exit(2);
-}
-const A = decodePng(fa);
-const B = decodePng(fb);
-if (A.width !== B.width || A.height !== B.height) console.log(`size differs: ${A.width}x${A.height} vs ${B.width}x${B.height}`);
-const [cx, cy, cw, ch] = crop.length === 4 ? crop : [0, 0, Math.min(A.width, B.width), Math.min(A.height, B.height)];
-let changed = 0;
-let box = null;
-for (let y = cy; y < cy + ch; y++) {
-  for (let x = cx; x < cx + cw; x++) {
-    const p = A.rgb(x, y), q = B.rgb(x, y);
-    if (Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])) > threshold) {
-      changed++;
-      box = box ? [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)] : [x, y, x, y];
+function diff(A, B, { threshold = 0, crop } = {}) {
+  const sameSize = A.width === B.width && A.height === B.height;
+  const [cx, cy, cw, ch] = crop || [0, 0, Math.min(A.width, B.width), Math.min(A.height, B.height)];
+  if (crop && (cx < 0 || cy < 0 || cx + cw > Math.min(A.width, B.width) || cy + ch > Math.min(A.height, B.height)))
+    throw new Error(`crop ${crop.join(",")} is outside ${A.width}x${A.height} or ${B.width}x${B.height}`);
+  let changed = 0;
+  let box = null;
+  for (let y = cy; y < cy + ch; y++) {
+    for (let x = cx; x < cx + cw; x++) {
+      const p = A.rgb(x, y), q = B.rgb(x, y);
+      if (Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])) > threshold) {
+        changed++;
+        box = box ? [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)] : [x, y, x, y];
+      }
     }
   }
+  return { sameSize, changed, total: cw * ch, box, failed: changed > 0 || (!sameSize && !crop) };
 }
-console.log(`changed pixels: ${changed} of ${cw * ch}` + (box ? ` (bbox ${box.join(",")})` : ""));
-process.exit(changed ? 1 : 0);
+
+function main(argv) {
+  const args = argv.slice();
+  const opt = name => {
+    const i = args.indexOf(name);
+    return i >= 0 ? args.splice(i, 2)[1] : undefined;
+  };
+  const threshold = Number(opt("--threshold") ?? 0);
+  const crop = (opt("--crop") || "").split(",").filter(Boolean).map(Number);
+  const [fa, fb] = args;
+  if (!fa || !fb || Number.isNaN(threshold) || (crop.length && crop.length !== 4)) {
+    console.error("usage: pixdiff.js <before.png> <after.png> [--crop x,y,w,h] [--threshold 0]");
+    return 2;
+  }
+  const A = decodePng(fa);
+  const B = decodePng(fb);
+  const r = diff(A, B, { threshold, crop: crop.length === 4 ? crop : undefined });
+  const note = crop.length ? "" : " (fails; pass --crop to compare a region)";
+  if (!r.sameSize) console.log(`size differs: ${A.width}x${A.height} vs ${B.width}x${B.height}${note}`);
+  console.log(`changed pixels: ${r.changed} of ${r.total}` + (r.box ? ` (bbox ${r.box.join(",")})` : ""));
+  return r.failed ? 1 : 0;
+}
+
+if (require.main === module) {
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 2;
+  }
+}
+
+module.exports = { decodePng, diff, main };

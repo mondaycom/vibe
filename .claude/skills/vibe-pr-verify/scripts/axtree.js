@@ -18,12 +18,12 @@ function axTree(win, scope) {
     const el = vn.actualNode;
     if (el.nodeType !== 1 || !axe.commons.dom.isVisibleToScreenReaders(vn)) return;
     const role = axe.commons.aria.getRole(vn, { noPresentational: true });
-    const focusable = el.getAttribute("tabindex") !== null && el.tabIndex >= 0;
+    const focusable = axe.commons.dom.isFocusable(el) && el.tabIndex >= 0;
     let next = depth;
     if (!isGeneric(role) || focusable) {
       const name = isGeneric(role) ? "" : axe.commons.text.accessibleTextVirtual(vn).trim();
       const desc = describedBy(el);
-      const focused = doc.activeElement === el || el.hasAttribute("data-evidence-focused");
+      const focused = doc.activeElement === el;
       out.push(
         "  ".repeat(depth) +
           (isGeneric(role) ? "generic (no role)" : role) +

@@ -2,7 +2,8 @@
 if [ $# -lt 2 ]; then echo "usage: test-all.sh <vibe-root> <out-dir> [timeout-seconds]   env: ONLY_PACKAGES, SKIP_PACKAGES" >&2; exit 2; fi
 ROOT=$1; OUT=$2; LIMIT=${3:-600}
 SKIP=" ${SKIP_PACKAGES-} "
-mkdir -p "$OUT"; : > "$OUT/summary.txt"
+mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd) || exit 2
+: > "$OUT/summary.txt"
 cd "$ROOT" || exit 2
 for d in packages/*/ packages/components/*/; do
   d=${d%/}; n=$(basename "$d")

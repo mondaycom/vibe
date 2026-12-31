@@ -20,7 +20,7 @@ for (const name of ["--focus", "--tree", "--dom", "--wait"]) {
 }
 const fullIndex = args.indexOf("--full");
 if (fullIndex >= 0) flags.full = !!args.splice(fullIndex, 1);
-const [mode, snippetFile, target = "prod", out = "/tmp/vibe-playground.png"] = args;
+const [mode, snippetFile, target = "prod", out = "vibe-playground.png"] = args;
 if (!["console", "shot"].includes(mode) || !snippetFile) {
   console.error(USAGE);
   process.exit(1);
@@ -74,6 +74,13 @@ async function run() {
     }
     await page.waitForTimeout(Number(flags.wait ?? 1500));
     const text = await frame.locator("#storybook-root").innerText();
+    const box = await page.locator('iframe[src*="iframe.html"]').boundingBox();
+    const contentHeight = await frame.evaluate(() => document.documentElement.scrollHeight);
+    if (box && contentHeight > box.height) {
+      const { width, height } = page.viewportSize();
+      await page.setViewportSize({ width, height: Math.ceil(height + contentHeight - box.height) });
+      await page.waitForTimeout(500);
+    }
     if (flags.full) await page.screenshot({ path: out });
     else await page.locator('iframe[src*="iframe.html"]').screenshot({ path: out });
     console.log(text);
